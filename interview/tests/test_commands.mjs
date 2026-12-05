@@ -87,7 +87,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
     try {
         await import('../../js/interview.js');
         await new Promise(resolve => setImmediate(resolve));
-        assert.equal(get('topic-list').children.length, 1);
+        assert.equal(get('topic-list').children.length, 2);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
         assert.equal(get('question-list').children.length, 1);
@@ -202,6 +202,82 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         highlightCode(code, source, 'unknown-language');
         assert.equal(code.textContent, source);
         assert.equal(code.children.length, 1);
+
+        // CV uses single-select answers and ungraded Python writing spaces.
+        await get('topic-list').children[1].events.click();
+        assert.equal(get('questions-title').textContent, 'Computer Vision');
+        assert.equal(get('question-count').textContent, '90 questions');
+        assert.equal(get('question-navigation').children.length, 2);
+        assert.equal(buttons().length, 90);
+        assert.equal(get('question-navigation').children[0].children[0].textContent, 'Multiple choice');
+        const cvQuestions = JSON.parse(fs.readFileSync(new URL('../data/questions/cv.json', import.meta.url))).questions;
+        const cvJump = index => {
+            buttons()[index].events.click();
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 90`);
+            return get('question-list').children[0];
+        };
+        for (let index = 0; index < 60; index++) {
+            const item = cvJump(index);
+            assert.equal(item.className, 'multiple-choice-question');
+            const [choiceForm] = item.children;
+            assert.equal(choiceForm.children.length, 2);
+            const [fieldset, result] = choiceForm.children;
+            assert.equal(fieldset.tagName, 'fieldset');
+            assert.equal(fieldset.children[0].tagName, 'legend');
+            assert.equal(fieldset.children[0].textContent, cvQuestions[index].question);
+            const radios = fieldset.children.slice(1).map(label => label.children[0]);
+            assert.equal(radios.length, 4);
+            assert.ok(radios.every(radio => radio.type === 'radio' && radio.name === cvQuestions[index].id && radio.required));
+            assert.equal(result.textContent, '');
+            assert.equal(result.dataset.result, undefined);
+            const wrong = cvQuestions[index].choices.findIndex(choice => !choice.is_correct);
+            radios[wrong].checked = true;
+            choiceForm.events.change();
+            assert.equal(result.dataset.result, 'incorrect');
+            assert.equal(result.textContent, 'Incorrect. Try again.');
+            radios[wrong].checked = false;
+            const correct = cvQuestions[index].choices.findIndex(choice => choice.is_correct === 1);
+            radios[correct].checked = true;
+            choiceForm.events.change();
+            assert.equal(result.textContent, 'Correct.');
+            assert.equal(result.dataset.result, 'correct');
+            radios[correct].checked = false;
+            radios[wrong].checked = true;
+            choiceForm.events.change();
+            assert.equal(result.dataset.result, 'incorrect');
+            radios[wrong].checked = false;
+            radios[correct].checked = true;
+            choiceForm.events.change();
+            cvJump(60);
+            assert.equal(cvJump(index), item);
+            assert.equal(radios[correct].checked, true);
+            assert.equal(result.dataset.result, 'correct');
+        }
+        for (let index = 60; index < 90; index++) {
+            const item = cvJump(index);
+            assert.equal(item.children.length, 3);
+            const [label, snippet, textarea] = item.children;
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.tagName, 'textarea');
+            assert.equal(snippet.children[0].textContent, cvQuestions[index].code);
+            assert.equal(snippet.children[0].className, 'language-python');
+            assert.ok(snippet.children[0].children.some(child => child.tagName === 'span'));
+        }
+        const cvInput = cvJump(60).children[2];
+        cvInput.value = 'My OpenCV explanation';
+        cvJump(89);
+        assert.equal(get('next-question').disabled, true);
+        assert.equal(cvJump(60).children[2].value, 'My OpenCV explanation');
+        get('change-topic').events.click();
+        await get('topic-list').children[1].events.click();
+        assert.equal(cvJump(60).children[2].value, '');
+        assert.notEqual(cvJump(60).children[2], cvInput);
+        const freshRadio = cvJump(0).children[0].children[0].children[1].children[0];
+        assert.ok(!freshRadio.checked);
+        // Switching back keeps the Docker renderer and its bank intact.
+        await get('topic-list').children[0].events.click();
+        assert.equal(get('question-count').textContent, '95 questions');
+        assert.equal(jump(0).className, 'theory-question');
     } finally {
         globalThis.document = previousDocument;
         globalThis.fetch = previousFetch;

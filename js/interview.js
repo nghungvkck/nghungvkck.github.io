@@ -1,10 +1,9 @@
 import { checkCommand } from './command-checker.mjs?v=20261205-1';
-import { highlightCode } from './syntax-highlight.mjs?v=20261205-1';
+import { highlightCode } from './syntax-highlight.mjs?v=20261205-2';
 
 const $ = id => document.getElementById(id);
 const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
-// Temporary scope: add topic IDs here when reconnecting other sources.
-const ENABLED_TOPIC_IDS = new Set(['docker']);
+const ENABLED_TOPIC_IDS = new Set(['docker', 'cv']);
 let activeTopic = null;
 
 function createTheoryQuestion(question) {
@@ -32,6 +31,48 @@ function createTheoryQuestion(question) {
         item.append(snippet);
     }
     item.append(input);
+    return item;
+}
+
+function createMultipleChoiceQuestion(question) {
+    const item = document.createElement('li');
+    const form = document.createElement('form');
+    const fieldset = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    const feedback = document.createElement('p');
+    item.className = 'multiple-choice-question';
+    form.className = 'multiple-choice-form';
+    legend.textContent = question.question;
+    fieldset.append(legend);
+    feedback.id = `${question.id}-feedback`;
+    feedback.className = 'command-feedback';
+    feedback.setAttribute('role', 'status');
+    fieldset.setAttribute('aria-describedby', feedback.id);
+    const options = question.choices.map(choice => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        const text = document.createElement('span');
+        label.className = 'multiple-choice-option';
+        input.type = 'radio';
+        input.name = question.id;
+        input.value = choice.label;
+        input.required = true;
+        input.autocomplete = 'off';
+        text.textContent = `${choice.label.toUpperCase()}. ${choice.text}`;
+        label.append(input, text);
+        fieldset.append(label);
+        return { input, choice };
+    });
+    form.append(fieldset, feedback);
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('change', () => {
+        const selected = options.find(option => option.input.checked);
+        if (!selected) return;
+        const correct = selected.choice.is_correct === 1;
+        feedback.textContent = correct ? 'Correct.' : 'Incorrect. Try again.';
+        feedback.dataset.result = correct ? 'correct' : 'incorrect';
+    });
+    item.append(form);
     return item;
 }
 
@@ -97,6 +138,7 @@ async function showTopic(topic, button) {
         $('question-count').textContent = `${doc.questions.length} ${doc.questions.length === 1 ? 'question' : 'questions'}`;
         const items = doc.questions.map(question => {
             if (question.kind === 'command') return createCommandQuestion(question);
+            if (question.kind === 'multiple_choice') return createMultipleChoiceQuestion(question);
             return createTheoryQuestion(question);
         });
         let currentIndex = 0;
@@ -119,7 +161,7 @@ async function showTopic(topic, button) {
         }
         $('question-navigation').replaceChildren();
         const groups = new Map();
-        const labels = { open_ended: 'Theory', command: 'Commands', code_reading: 'Code reading' };
+        const labels = { open_ended: 'Theory', multiple_choice: 'Multiple choice', command: 'Commands', code_reading: 'Code reading' };
         doc.questions.forEach((question, index) => {
             if (!groups.has(question.kind)) {
                 const group = document.createElement('div');

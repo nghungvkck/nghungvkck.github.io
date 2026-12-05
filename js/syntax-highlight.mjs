@@ -1,6 +1,6 @@
-import Prism from './vendor/prism.mjs';
+import Prism from './vendor/prism-python.mjs';
 
-const LANGUAGES = { dockerfile: 'docker', yaml: 'yaml', sh: 'bash' };
+const LANGUAGES = { dockerfile: 'docker', yaml: 'yaml', sh: 'bash', python: 'python' };
 
 export function highlightCode(element, source, language) {
     const grammar = Prism.languages[LANGUAGES[language]];

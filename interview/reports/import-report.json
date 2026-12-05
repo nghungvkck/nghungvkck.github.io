@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "collection_year": 2026,
-  "topics": 1,
-  "sources": 1,
-  "pages": 21,
-  "questions": 35,
-  "duplicate_content_groups": 0,
+  "topics": 2,
+  "sources": 2,
+  "pages": 46,
+  "questions": 95,
+  "duplicate_content_groups": 1,
   "answer_status": {
-    "missing": 35
+    "missing": 35,
+    "source_unverified": 60
   },
   "by_topic": [
     {
@@ -17,6 +18,15 @@
       "question_count": 35,
       "answer_status": {
         "missing": 35
+      }
+    },
+    {
+      "id": "cv",
+      "name": "Computer Vision",
+      "collection_year": 2026,
+      "question_count": 60,
+      "answer_status": {
+        "source_unverified": 60
       }
     }
   ]

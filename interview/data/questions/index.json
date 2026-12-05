@@ -8,6 +8,13 @@
       "collection_year": 2026,
       "file": "docker.json",
       "question_count": 95
+    },
+    {
+      "id": "cv",
+      "name": "Computer Vision",
+      "collection_year": 2026,
+      "file": "cv.json",
+      "question_count": 90
     }
   ]
 }

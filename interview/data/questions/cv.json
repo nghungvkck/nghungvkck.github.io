@@ -1,0 +1,2395 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "cv",
+    "name": "Computer Vision",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "cv-pdf",
+    "topic_id": "cv",
+    "path": "interview/sources/CV.pdf",
+    "sha256": "ea4b31daa2aa49cf967484745027e3a83d3cccd6f82bc24f7aa44253ae4d8a9a",
+    "page_count": 25,
+    "extraction_method": "pypdf"
+  },
+  "questions": [
+    {
+      "id": "cv-0001",
+      "kind": "multiple_choice",
+      "question": "What is the primary goal of Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To mimic human thought processes",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To enable machines to see and analyze images",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To develop new programming languages",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To create artificial life forms",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To enable machines to see and analyze images",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Computer Vision is a domain of Artificial Intelligence that allows machines to process and analyze visual data using algorithms."
+    },
+    {
+      "id": "cv-0002",
+      "kind": "multiple_choice",
+      "question": "Which of the following is NOT an application of Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Facial recognition",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Self-driving cars",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Cooking food",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Medical imaging",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Cooking food",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Computer Vision is widely used in various fields like security (facial recognition), transportation (self-driving cars), and healthcare (medical imaging), but it is not used for cooking food."
+    },
+    {
+      "id": "cv-0003",
+      "kind": "multiple_choice",
+      "question": "What is the role of the Convolutional Layer in a Convolutional Neural Network (CNN)?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To extract high-level features like edges and shapes",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "To reduce image resolution",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "To classify images directly",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To store images for future use",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To extract high-level features like edges and shapes",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "The Convolutional Layer is responsible for detecting features such as edges, gradients, and textures from the input image."
+    },
+    {
+      "id": "cv-0004",
+      "kind": "multiple_choice",
+      "question": "In an RGB image, how is color information stored?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Using a single grayscale channel",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Using three separate color channels: Red, Green, and Blue",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Using a hexadecimal color code",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Using a binary color system",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Using three separate color channels: Red, Green, and Blue",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "In an RGB image, each pixel has three values corresponding to Red, Green, and Blue intensities, which combine to form different colors."
+    },
+    {
+      "id": "cv-0005",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of the Rectified Linear Unit (ReLU) in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To convert the image into grayscale",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To remove all negative values from the feature map",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To reduce the size of the image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To classify images into categories",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To remove all negative values from the feature map",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "ReLU introduces non-linearity by replacing all negative values with zero, making the feature extraction process more effective."
+    },
+    {
+      "id": "cv-0006",
+      "kind": "multiple_choice",
+      "question": "What does \"Object Detection\" in Computer Vision involve?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Assigning a single label to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Identifying and locating multiple objects within an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Enhancing image brightness",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Converting images into text",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Identifying and locating multiple objects within an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Object detection involves recognizing multiple objects in an image and determining their positions."
+    },
+    {
+      "id": "cv-0007",
+      "kind": "multiple_choice",
+      "question": "What is a key advantage of Max Pooling in CNNs?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It increases the image resolution",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It retains only the most important features while reducing dimensionality",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It converts images into 3D models",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It replaces grayscale images with color images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It retains only the most important features while reducing dimensionality",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Max Pooling selects the maximum value from a region in the feature map, preserving essential information while reducing computation."
+    },
+    {
+      "id": "cv-0008",
+      "kind": "multiple_choice",
+      "question": "How does Google Translate use Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By recognizing and translating text from images",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "By predicting future translations",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "By modifying image pixels",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By analyzing video content",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By recognizing and translating text from images",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Google Translate uses optical character recognition (OCR) to identify text in an image and translate it into another language."
+    },
+    {
+      "id": "cv-0009",
+      "kind": "multiple_choice",
+      "question": "What is the significance of Pixel Value in an image?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It determines the file format of the image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It represents the brightness and/or color of a pixel",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It defines the image compression ratio",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It decides the physical size of the image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It represents the brightness and/or color of a pixel",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Each pixel in an image has a numerical value that represents its color and brightness."
+    },
+    {
+      "id": "cv-0010",
+      "kind": "multiple_choice",
+      "question": "Why are corners considered better features in an image than edges?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Because they are larger in size",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Because they have unique intensity variations in multiple directions",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Because they are smoother",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Because they contain more pixels",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Because they have unique intensity variations in multiple directions",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Corners are more distinguishable compared to edges, as they remain unique when moved in different directions."
+    },
+    {
+      "id": "cv-0011",
+      "kind": "multiple_choice",
+      "question": "What is the primary function of Image Classification in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Assigning an image one label from a set of predefined categories",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Identifying and locating multiple objects in an image",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Converting images into 3D models",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Enhancing the brightness of an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Assigning an image one label from a set of predefined categories",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Image Classification is a fundamental task in Computer Vision where an image is categorized into one of the predefined classes."
+    },
+    {
+      "id": "cv-0012",
+      "kind": "multiple_choice",
+      "question": "How does Google’s \"Search by Image\" feature utilize Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By using textual data to find similar images",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "By analyzing image features and comparing them to a database",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "By converting images into text",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By generating new images from existing ones",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By analyzing image features and comparing them to a database",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Google’s \"Search by Image\" feature uses Computer Vision techniques to compare different image features and retrieve similar images."
+    },
+    {
+      "id": "cv-0013",
+      "kind": "multiple_choice",
+      "question": "What does \"Instance Segmentation\" in Computer Vision do?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Identifies objects in an image without marking their location",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Detects and assigns a unique label to each pixel of different objects in an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Increases image resolution",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Converts grayscale images into colored images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Detects and assigns a unique label to each pixel of different objects in an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Instance Segmentation is the process of detecting objects, categorizing them, and labeling each pixel of the objects in an image."
+    },
+    {
+      "id": "cv-0014",
+      "kind": "multiple_choice",
+      "question": "Why do self-driving cars rely on Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To generate new road maps",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To detect objects, recognize signals, and navigate routes",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To control the speed of the car",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To communicate with other vehicles",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To detect objects, recognize signals, and navigate routes",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Self-driving cars use Computer Vision to identify objects like pedestrians, traffic signals, and obstacles to navigate safely."
+    },
+    {
+      "id": "cv-0015",
+      "kind": "multiple_choice",
+      "question": "What is the significance of \"Grayscale Images\" in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "They allow for color enhancement",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "They are easier to process as they contain only intensity values ranging from 0 to 255",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "They increase the size of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "They store more color information than RGB images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "They are easier to process as they contain only intensity values ranging from 0 to 255",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Grayscale images reduce computational complexity since they only have one channel instead of three (R, G, and B)."
+    },
+    {
+      "id": "cv-0016",
+      "kind": "multiple_choice",
+      "question": "What is a Kernel in image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A high-resolution image format",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A matrix used in convolution operations to process an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "A data storage unit for images",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A color-coding technique",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A matrix used in convolution operations to process an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "A Kernel is a small matrix used to filter images, extract features, and apply effects like blurring or sharpening."
+    },
+    {
+      "id": "cv-0017",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of the Pooling Layer in Convolutional Neural Networks (CNNs)?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To reduce computational load and extract dominant features",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "To add more pixels to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "To transform images into 3D representations",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To change image colors",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To reduce computational load and extract dominant features",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "The Pooling Layer reduces the spatial dimensions of feature maps, making computations faster while preserving key features."
+    },
+    {
+      "id": "cv-0018",
+      "kind": "multiple_choice",
+      "question": "Why do images have a maximum pixel value of 255 in an 8-bit system?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Because 255 is the largest decimal number in binary coding",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Because images cannot store values beyond 255",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Because the computer cannot handle more than 255 colors",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Because every image pixel must be black or white",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Because 255 is the largest decimal number in binary coding",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "In an 8-bit system, each pixel is represented using 8 bits, allowing for 256 possible values (0 to 255)."
+    },
+    {
+      "id": "cv-0019",
+      "kind": "multiple_choice",
+      "question": "How does facial recognition work using Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By matching an image with stored text data",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "By detecting and analyzing facial features to recognize individuals",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "By comparing hair colors in an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By estimating the height of a person in an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By detecting and analyzing facial features to recognize individuals",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Facial recognition technology analyzes facial features like the distance between the eyes and nose to identify individuals."
+    },
+    {
+      "id": "cv-0020",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of OpenCV in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To store high-resolution images",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To provide an open-source library for image processing and analysis",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To convert text into images",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To create 3D animations",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To provide an open-source library for image processing and analysis",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "OpenCV (Open Source Computer Vision Library) is widely used for processing images, object detection, and facial recognition."
+    },
+    {
+      "id": "cv-0021",
+      "kind": "multiple_choice",
+      "question": "What is the primary difference between Classification and Object Detection in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Classification identifies multiple objects, whereas Object Detection assigns a single label to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Classification assigns a single label to an image, while Object Detection identifies and locates multiple objects",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Both perform the same function in different ways",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Classification is used for videos, and Object Detection is used for images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Classification assigns a single label to an image, while Object Detection identifies and locates multiple objects",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Classification determines what an image represents, while Object Detection finds multiple objects and their locations in an image."
+    },
+    {
+      "id": "cv-0022",
+      "kind": "multiple_choice",
+      "question": "What is the role of \"Feature Maps\" in Convolutional Neural Networks (CNNs)?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To store high-resolution image data",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To capture essential features from an image after applying convolution",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To convert images into text format",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To directly classify objects in an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To capture essential features from an image after applying convolution",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Feature maps contain extracted information such as edges, textures, and patterns after convolution is applied to an image."
+    },
+    {
+      "id": "cv-0023",
+      "kind": "multiple_choice",
+      "question": "What is the main function of the Fully Connected Layer in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To downsample the image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To classify the extracted features into specific categories",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To detect the edges of objects in an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To apply different color filters",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To classify the extracted features into specific categories",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "The Fully Connected Layer takes the feature maps from previous layers and classifies them into specific object categories."
+    },
+    {
+      "id": "cv-0024",
+      "kind": "multiple_choice",
+      "question": "What is the primary advantage of using Convolutional Neural Networks (CNNs) for image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "They store images in grayscale format",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "They automatically learn spatial hierarchies of features",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "They require manual feature selection for classification",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "They do not require any labeled data for training",
+          "is_correct": 0
+        }
+      ],
+      "answer": "They automatically learn spatial hierarchies of features",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "CNNs efficiently learn and extract features from images through convolutional layers without the need for manual feature selection."
+    },
+    {
+      "id": "cv-0025",
+      "kind": "multiple_choice",
+      "question": "In a CNN, what does the Rectified Linear Unit (ReLU) activation function do?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It normalizes pixel values in an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It removes negative values from the feature map, introducing non-linearity",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It converts an image into binary form",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It merges multiple layers in a CNN",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It removes negative values from the feature map, introducing non-linearity",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "ReLU replaces negative values with zero, ensuring non-linearity in the neural network for better learning of complex patterns."
+    },
+    {
+      "id": "cv-0026",
+      "kind": "multiple_choice",
+      "question": "Which of the following statements about Convolution in image processing is correct?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Convolution applies a filter (kernel) over an image to extract features",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Convolution increases the size of the image",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Convolution removes colors from an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Convolution is only used for reducing noise in images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Convolution applies a filter (kernel) over an image to extract features",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Convolution involves sliding a kernel over an image to detect features such as edges, textures, and patterns."
+    },
+    {
+      "id": "cv-0027",
+      "kind": "multiple_choice",
+      "question": "What happens to an image when it undergoes Max Pooling in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "The image becomes larger in size",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Only the most important features are retained while reducing dimensionality",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "The colors in the image change",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "The image becomes more detailed",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Only the most important features are retained while reducing dimensionality",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Max Pooling helps reduce the size of the feature map while keeping the most essential features, improving efficiency in processing."
+    },
+    {
+      "id": "cv-0028",
+      "kind": "multiple_choice",
+      "question": "In an 8-bit grayscale image, what does a pixel value of 0 represent?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "White",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Black",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Gray",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Transparent",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Black",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "In grayscale images, a pixel value of 0 represents black, while 255 represents white, with values in between representing shades of gray."
+    },
+    {
+      "id": "cv-0029",
+      "kind": "multiple_choice",
+      "question": "How does OpenCV help in Computer Vision applications?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It provides an open-source library for image and video processing",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "It only works with grayscale images",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "It stores high-resolution image data",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It converts videos into 3D models",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It provides an open-source library for image and video processing",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "OpenCV is a widely used open-source library that provides tools for image processing, object detection, and facial recognition."
+    },
+    {
+      "id": "cv-0030",
+      "kind": "multiple_choice",
+      "question": "Why are corners considered good features for object detection?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "They have unique intensity variations in multiple directions",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "They are easier to blur",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "They appear more frequently in images",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "They provide information about an object’s background",
+          "is_correct": 0
+        }
+      ],
+      "answer": "They have unique intensity variations in multiple directions",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Corners are easy to detect and track because their intensity values change distinctly in multiple directions, making them good features for object detection."
+    },
+    {
+      "id": "cv-0031",
+      "kind": "multiple_choice",
+      "question": "Which of the following is an example of Computer Vision in retail?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Image compression",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Customer movement tracking and inventory management",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Creating 3D models of stores",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Predicting customer purchases using text analysis",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Customer movement tracking and inventory management",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Computer Vision is used in retail to analyze customer movement patterns and manage inventory by tracking stock levels using image data."
+    },
+    {
+      "id": "cv-0032",
+      "kind": "multiple_choice",
+      "question": "What is the primary reason for using Convolutional Neural Networks (CNNs) in image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "CNNs require less memory than traditional neural networks",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "CNNs automatically extract important features from images",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "CNNs can only process grayscale images",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "CNNs store images in binary format",
+          "is_correct": 0
+        }
+      ],
+      "answer": "CNNs automatically extract important features from images",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "CNNs use convolution layers to detect patterns like edges, textures, and shapes, reducing the need for manual feature selection."
+    },
+    {
+      "id": "cv-0033",
+      "kind": "multiple_choice",
+      "question": "How does Google Translate use Computer Vision for real-time translation?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By using voice input to recognize languages",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "By identifying and translating text in images using Optical Character Recognition (OCR)",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "By analyzing hand gestures",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By converting text into speech for translation",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By identifying and translating text in images using Optical Character Recognition (OCR)",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Google Translate uses OCR to extract text from images and then translates it into the desired language."
+    },
+    {
+      "id": "cv-0034",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of the Convolution operation in image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To add noise to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To apply filters that extract important features from an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To convert images into text format",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To increase the resolution of an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To apply filters that extract important features from an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Convolution applies a kernel (filter) to an image to highlight features like edges, patterns, and textures."
+    },
+    {
+      "id": "cv-0035",
+      "kind": "multiple_choice",
+      "question": "In a grayscale image, what does a pixel value of 255 represent?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Black",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "White",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "A completely transparent pixel",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A random noise value",
+          "is_correct": 0
+        }
+      ],
+      "answer": "White",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "In an 8-bit grayscale image, pixel values range from 0 (black) to 255 (white), with intermediate values representing different shades of gray."
+    },
+    {
+      "id": "cv-0036",
+      "kind": "multiple_choice",
+      "question": "What is the main advantage of using Pooling layers in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "They increase image resolution",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "They make the model more computationally efficient by reducing spatial dimensions",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "They add color information to images",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "They remove background noise from images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "They make the model more computationally efficient by reducing spatial dimensions",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Pooling layers downsample feature maps, retaining essential features while reducing computational complexity."
+    },
+    {
+      "id": "cv-0037",
+      "kind": "multiple_choice",
+      "question": "Which of the following is a correct statement about RGB images?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Each pixel has three values corresponding to Red, Green, and Blue intensities",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "RGB images only contain shades of gray",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "The pixel values in an RGB image range from 0 to 100",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "RGB images are stored as a single-layer grayscale image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Each pixel has three values corresponding to Red, Green, and Blue intensities",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "In an RGB image, each pixel is represented by three values (R, G, and B), which define its color intensity."
+    },
+    {
+      "id": "cv-0038",
+      "kind": "multiple_choice",
+      "question": "What is a key difference between Max Pooling and Average Pooling in CNNs?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Max Pooling selects the maximum pixel value from a region, while Average Pooling calculates the average pixel value",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Max Pooling increases the image size, while Average Pooling reduces it",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Max Pooling blurs the image, while Average Pooling sharpens it",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Max Pooling only works on grayscale images, while Average Pooling works on color images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Max Pooling selects the maximum pixel value from a region, while Average Pooling calculates the average pixel value",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Max Pooling retains the most significant features by selecting the highest value in a region, while Average Pooling smooths out the values."
+    },
+    {
+      "id": "cv-0039",
+      "kind": "multiple_choice",
+      "question": "Why is Convolution useful in Computer Vision applications like facial recognition?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It helps in resizing images to a fixed dimension",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It extracts important patterns like edges and shapes from faces",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It reduces the color depth of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It converts a 2D image into a 3D model",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It extracts important patterns like edges and shapes from faces",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Convolution applies filters to images to detect patterns like facial features, making it essential for facial recognition."
+    },
+    {
+      "id": "cv-0040",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of edge detection in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To reduce image file size",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To identify boundaries and shapes within an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To convert images into grayscale",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To smooth out color transitions in an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To identify boundaries and shapes within an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Edge detection highlights transitions between different objects or features in an image, helping in object detection and segmentation."
+    },
+    {
+      "id": "cv-0041",
+      "kind": "multiple_choice",
+      "question": "What does the term \"Pixel\" stand for in digital imaging?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A 3D representation of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "The smallest unit of a digital image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "A special type of image filter",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A method of image encryption",
+          "is_correct": 0
+        }
+      ],
+      "answer": "The smallest unit of a digital image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "A pixel (short for \"picture element\") is the smallest unit of a digital image that contributes to forming the overall picture."
+    },
+    {
+      "id": "cv-0042",
+      "kind": "multiple_choice",
+      "question": "How does Facial Recognition technology use Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By comparing text descriptions of faces",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "By detecting and analyzing facial features for identification",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "By changing facial expressions in photos",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By converting faces into animated images",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By detecting and analyzing facial features for identification",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Facial recognition technology uses Computer Vision to identify and verify people based on their facial features."
+    },
+    {
+      "id": "cv-0043",
+      "kind": "multiple_choice",
+      "question": "What is the main purpose of Image Segmentation in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To convert images into text",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To divide an image into meaningful regions for analysis",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To apply random colors to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To increase the resolution of an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To divide an image into meaningful regions for analysis",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Image Segmentation is used to partition an image into multiple segments to simplify analysis and object detection."
+    },
+    {
+      "id": "cv-0044",
+      "kind": "multiple_choice",
+      "question": "Why is OpenCV widely used in Computer Vision applications?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It provides tools for image processing and analysis",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "It is the only software available for image editing",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "It is a paid software for advanced graphics rendering",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It is mainly used for creating animated videos",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It provides tools for image processing and analysis",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "OpenCV (Open Source Computer Vision Library) is a widely used open-source library for image processing, object detection, and video analysis."
+    },
+    {
+      "id": "cv-0045",
+      "kind": "multiple_choice",
+      "question": "What does Instance Segmentation do differently from Object Detection?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It identifies the presence of an object without detecting its shape",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It assigns a pixel-wise mask to each detected object in an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It blurs out unwanted parts of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It converts an image into a 3D model",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It assigns a pixel-wise mask to each detected object in an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Unlike Object Detection, Instance Segmentation detects objects and provides a precise mask for each object in the image."
+    },
+    {
+      "id": "cv-0046",
+      "kind": "multiple_choice",
+      "question": "What is the primary purpose of the Kernel in a Convolutional Neural Network (CNN)?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To add random noise to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To extract specific features from an image during the convolution operation",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To convert an image into a grayscale format",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To increase the size of an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To extract specific features from an image during the convolution operation",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "A kernel (or filter) slides over an image and extracts features such as edges, textures, and patterns."
+    },
+    {
+      "id": "cv-0047",
+      "kind": "multiple_choice",
+      "question": "Why are Grayscale images used in many Computer Vision applications?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "They contain more color information",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "They are easier to process since they only contain intensity values",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "They make images larger and more detailed",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "They automatically enhance image quality",
+          "is_correct": 0
+        }
+      ],
+      "answer": "They are easier to process since they only contain intensity values",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Grayscale images are computationally efficient because they contain only one intensity value per pixel instead of three (R, G, B)."
+    },
+    {
+      "id": "cv-0048",
+      "kind": "multiple_choice",
+      "question": "What is the main function of the Fully Connected Layer in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To classify the extracted features into specific categories",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "To apply filters to an image",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "To detect object edges in an image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To reduce image noise",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To classify the extracted features into specific categories",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "The Fully Connected Layer takes feature maps from previous layers and maps them to specific object categories."
+    },
+    {
+      "id": "cv-0049",
+      "kind": "multiple_choice",
+      "question": "How does Convolution help in image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By applying a filter to highlight important features in an image",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "By increasing the resolution of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "By converting images into 3D models",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By removing all color information from an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By applying a filter to highlight important features in an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Convolution applies a filter (kernel) to extract important features such as edges and textures."
+    },
+    {
+      "id": "cv-0050",
+      "kind": "multiple_choice",
+      "question": "What role does the Pooling Layer play in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It increases image brightness",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It reduces the size of feature maps while retaining important information",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It converts images into text format",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It generates new colors in an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It reduces the size of feature maps while retaining important information",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "The Pooling Layer downsamples feature maps, making computations more efficient while preserving key image features."
+    },
+    {
+      "id": "cv-0051",
+      "kind": "multiple_choice",
+      "question": "What is the significance of the term \"Resolution\" in digital images?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "The number of colors an image can display",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "The total number of pixels in an image",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "The speed at which an image loads",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "The amount of time taken to process an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "The total number of pixels in an image",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Resolution refers to the number of pixels in an image, usually expressed as width × height, such as 1280 × 1024 pixels."
+    },
+    {
+      "id": "cv-0052",
+      "kind": "multiple_choice",
+      "question": "What is the difference between Classification and Classification + Localization in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Classification only identifies the object, while Classification + Localization identifies both the object and its location",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Classification detects multiple objects, while Classification + Localization detects only one object",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Classification + Localization is a simpler form of Classification",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "There is no difference between the two",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Classification only identifies the object, while Classification + Localization identifies both the object and its location",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Classification assigns a label to an image, while Classification + Localization identifies the object and marks its position within the image."
+    },
+    {
+      "id": "cv-0053",
+      "kind": "multiple_choice",
+      "question": "How does a computer represent colors in an RGB image?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Using a single grayscale value for each pixel",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Using three separate color channels: Red, Green, and Blue",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Using a hexadecimal color code",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By assigning a single numerical value to each image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Using three separate color channels: Red, Green, and Blue",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "RGB images are stored as three separate layers for Red, Green, and Blue, with each pixel having three values corresponding to these colors."
+    },
+    {
+      "id": "cv-0054",
+      "kind": "multiple_choice",
+      "question": "What is the main advantage of using Convolutional Neural Networks (CNNs) over traditional Machine Learning models for image processing?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "CNNs require less data for training",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "CNNs automatically extract and learn features from images without manual feature selection",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "CNNs use more computational resources but do not improve accuracy",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "CNNs are only useful for text processing",
+          "is_correct": 0
+        }
+      ],
+      "answer": "CNNs automatically extract and learn features from images without manual feature selection",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "CNNs use convolutional layers to detect patterns in images, eliminating the need for manually defined features."
+    },
+    {
+      "id": "cv-0055",
+      "kind": "multiple_choice",
+      "question": "What happens when the Rectified Linear Unit (ReLU) activation function is applied in a CNN?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It converts all pixel values to grayscale",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It removes negative values from the feature map, keeping only positive values",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It increases the image resolution",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It adds more color intensity to the image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It removes negative values from the feature map, keeping only positive values",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "ReLU introduces non-linearity into the network by setting negative values to zero while keeping positive values unchanged."
+    },
+    {
+      "id": "cv-0056",
+      "kind": "multiple_choice",
+      "question": "What is the function of Edge Detection in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It increases the brightness of an image",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It helps identify object boundaries by detecting changes in intensity",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "It converts colored images into black and white",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "It blurs the image to reduce noise",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It helps identify object boundaries by detecting changes in intensity",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Edge Detection techniques, such as Sobel and Canny filters, help identify the edges of objects by detecting intensity variations in an image."
+    },
+    {
+      "id": "cv-0057",
+      "kind": "multiple_choice",
+      "question": "Why is Max Pooling used in CNNs?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To increase the computational complexity of the model",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To reduce the size of the feature map while retaining essential information",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To add more detail to the image",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To remove all unwanted objects from an image",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To reduce the size of the feature map while retaining essential information",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Max Pooling selects the highest pixel value from a region, reducing image size while preserving the most important features."
+    },
+    {
+      "id": "cv-0058",
+      "kind": "multiple_choice",
+      "question": "How does Google’s Search by Image feature use Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "By comparing different features of an input image with a database of images",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "By scanning images for hidden text only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "By converting images into videos",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "By detecting objects without analyzing their features",
+          "is_correct": 0
+        }
+      ],
+      "answer": "By comparing different features of an input image with a database of images",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Google’s Search by Image feature uses Computer Vision to analyze and compare image features to find similar images online."
+    },
+    {
+      "id": "cv-0059",
+      "kind": "multiple_choice",
+      "question": "Why do self-driving cars rely heavily on Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "To capture high-quality images of roads for future reference",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "To detect objects, recognize road signs, and navigate autonomously",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "To entertain passengers with enhanced visual effects",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "To replace GPS technology",
+          "is_correct": 0
+        }
+      ],
+      "answer": "To detect objects, recognize road signs, and navigate autonomously",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "Self-driving cars use Computer Vision to analyze their surroundings, detect objects like pedestrians and road signs, and make driving decisions."
+    },
+    {
+      "id": "cv-0060",
+      "kind": "multiple_choice",
+      "question": "What is the importance of Optical Character Recognition (OCR) in Computer Vision?",
+      "section": "Objective questions",
+      "difficulty": "basic",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It converts images into audio files",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It detects objects in a video",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "It recognizes and extracts text from images",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "It enhances image brightness",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It recognizes and extracts text from images",
+      "answer_origin": "pdf",
+      "answer_status": "source_unverified",
+      "explanation": "OCR is a Computer Vision technique that allows machines to recognize and extract text from images, making it useful for applications like document scanning and translation."
+    },
+    {
+      "id": "cv-code-0001",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "basic",
+      "question": "What are the shapes and channel orders of image, rgb and gray? Explain why displaying image directly with an RGB viewer can produce incorrect colors.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.zeros((480, 640, 3), dtype=np.uint8)\nimage[:, :, 0] = 255\nrgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)\ngray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)\nprint(image.shape, rgb.shape, gray.shape)"
+    },
+    {
+      "id": "cv-code-0002",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "basic",
+      "question": "Determine the shape of resized and the coordinates of its white rectangle. What do the two values in cv2.resize mean, and when would INTER_AREA be useful?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.zeros((200, 400, 3), dtype=np.uint8)\nimage[50:150, 100:300] = 255\nresized = cv2.resize(image, (200, 100), interpolation=cv2.INTER_AREA)\nprint(resized.shape)"
+    },
+    {
+      "id": "cv-code-0003",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "basic",
+      "question": "After the assignment to crop, which area of image changes? Explain the difference between crop and independent, and how to avoid modifying the original image.",
+      "language": "python",
+      "code": "import numpy as np\n\nimage = np.zeros((100, 160, 3), dtype=np.uint8)\ncrop = image[20:60, 40:100]\nindependent = image[20:60, 40:100].copy()\ncrop[:] = (0, 255, 0)\nprint(image[20, 40], independent[0, 0])"
+    },
+    {
+      "id": "cv-code-0004",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "basic",
+      "question": "Compare wrapped and saturated. Explain how uint8 arithmetic differs from cv2.add, and why this matters when increasing image brightness.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.array([[240, 250]], dtype=np.uint8)\noffset = np.full_like(image, 20)\nwrapped = image + offset\nsaturated = cv2.add(image, offset)\nprint(wrapped.tolist(), saturated.tolist())"
+    },
+    {
+      "id": "cv-code-0005",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Explain the effect of each blur on this noisy image. Which filter would you choose for isolated bright pixels, and how would increasing the kernel size affect edges?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.full((64, 64), 100, dtype=np.uint8)\nimage[::8, ::8] = 255\ngaussian = cv2.GaussianBlur(image, (5, 5), 0)\nmedian = cv2.medianBlur(image, 5)\nprint(gaussian.shape, median.shape)"
+    },
+    {
+      "id": "cv-code-0006",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "basic",
+      "question": "Predict the values in binary and inverse. How does the threshold comparison treat a pixel equal to 127, and what does the first return value represent?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\ngray = np.array([[0, 100, 127, 128, 255]], dtype=np.uint8)\nthreshold, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)\n_, inverse = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY_INV)\nprint(threshold, binary.tolist(), inverse.tolist())"
+    },
+    {
+      "id": "cv-code-0007",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Compare the global and adaptive thresholds for an image with uneven illumination. Explain blockSize and C, and describe a drawback of applying local thresholding to textured backgrounds.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\ngradient = np.linspace(40, 220, 160).astype(np.uint8)\ngray = np.tile(gradient, (80, 1))\ngray[25:55, 30:130] //= 2\n_, global_mask = cv2.threshold(gray, 100, 255, cv2.THRESH_BINARY)\nlocal_mask = cv2.adaptiveThreshold(\n    gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,\n    cv2.THRESH_BINARY, 21, 5\n)"
+    },
+    {
+      "id": "cv-code-0008",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Explain how this HSV mask isolates green regions and how result is constructed. Why would detecting red usually require combining two hue intervals in OpenCV?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.zeros((80, 120, 3), dtype=np.uint8)\nimage[20:60, 30:90] = (0, 255, 0)\nhsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)\nmask = cv2.inRange(hsv, np.array([35, 80, 80]), np.array([85, 255, 255]))\nresult = cv2.bitwise_and(image, image, mask=mask)\nprint(mask.dtype, result.shape)"
+    },
+    {
+      "id": "cv-code-0009",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "What happens to the isolated pixel and the small hole after opening and closing? Explain the order of erosion and dilation in each operation.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nmask = np.zeros((40, 40), dtype=np.uint8)\nmask[10:30, 10:30] = 255\nmask[5, 5] = 255\nmask[18:20, 18:20] = 0\nkernel = np.ones((3, 3), dtype=np.uint8)\nopened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)\nclosed = cv2.morphologyEx(opened, cv2.MORPH_CLOSE, kernel)"
+    },
+    {
+      "id": "cv-code-0010",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Why is a signed or floating output depth useful for Sobel? Explain abs_gradient, and how reversing the brightness transition changes the signed gradient.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\ngray = np.zeros((32, 64), dtype=np.uint8)\ngray[:, 32:] = 255\ngradient = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)\nabs_gradient = cv2.convertScaleAbs(gradient)\nprint(gradient.min(), gradient.max(), abs_gradient.dtype)"
+    },
+    {
+      "id": "cv-code-0011",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Describe the role of Gaussian blur and the two Canny thresholds. How could noise and a large blur kernel affect the detected boundaries?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\ngray = np.zeros((100, 100), dtype=np.uint8)\ncv2.rectangle(gray, (20, 20), (80, 80), 255, -1)\nblurred = cv2.GaussianBlur(gray, (5, 5), 1.0)\nedges = cv2.Canny(blurred, 50, 150)\nprint(edges.shape, np.unique(edges))"
+    },
+    {
+      "id": "cv-code-0012",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "How many external contours are found, and what does each printed tuple describe? Explain why contourArea and the number of foreground pixels need not match.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nmask = np.zeros((120, 160), dtype=np.uint8)\nmask[10:40, 20:60] = 255\nmask[70:100, 100:140] = 255\ncontours, hierarchy = cv2.findContours(\n    mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE\n)\nfor contour in contours:\n    print(cv2.boundingRect(contour), cv2.contourArea(contour))"
+    },
+    {
+      "id": "cv-code-0013",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Explain the meaning of count, labels, stats and centroids. Which label is the background, and how would you keep only components whose area is at least 100 pixels?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nmask = np.zeros((80, 100), dtype=np.uint8)\nmask[10:30, 10:30] = 255\nmask[50:55, 70:75] = 255\ncount, labels, stats, centroids = cv2.connectedComponentsWithStats(\n    mask, connectivity=8\n)\nprint(count, stats[:, cv2.CC_STAT_AREA], centroids)"
+    },
+    {
+      "id": "cv-code-0014",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "intermediate",
+      "question": "Where does the white square move, and which side receives padding? Explain the coordinate convention in the affine matrix and why output dimensions use width before height.",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.zeros((80, 120), dtype=np.uint8)\nimage[20:40, 30:50] = 255\nmatrix = np.float32([[1, 0, 15], [0, 1, -10]])\nmoved = cv2.warpAffine(\n    image, matrix, (120, 80), flags=cv2.INTER_NEAREST,\n    borderMode=cv2.BORDER_CONSTANT, borderValue=0\n)"
+    },
+    {
+      "id": "cv-code-0015",
+      "kind": "code_reading",
+      "section": "OpenCV",
+      "difficulty": "advanced",
+      "question": "Explain the transformation from source to destination, including the order of the four corners. What visual errors can occur if two source corners are swapped?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\n\nimage = np.zeros((240, 320, 3), dtype=np.uint8)\nsource = np.float32([[40, 30], [280, 50], [260, 210], [60, 200]])\ndestination = np.float32([[0, 0], [199, 0], [199, 99], [0, 99]])\nmatrix = cv2.getPerspectiveTransform(source, destination)\nrectified = cv2.warpPerspective(image, matrix, (200, 100))\nprint(rectified.shape)"
+    },
+    {
+      "id": "cv-code-0016",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "basic",
+      "question": "Track the shape and dtype through this OpenCV-to-PyTorch preprocessing pipeline. Why are BGR-to-RGB conversion, permute, division by 255 and unsqueeze needed?",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\nimport torch\n\nbgr = np.zeros((120, 160, 3), dtype=np.uint8)\nrgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)\ntensor = torch.from_numpy(rgb).permute(2, 0, 1).float() / 255.0\nbatch = tensor.unsqueeze(0)\nprint(tensor.shape, batch.shape, batch.dtype)"
+    },
+    {
+      "id": "cv-code-0017",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "basic",
+      "question": "Explain the broadcasting in this normalization. What values will the three channels contain, and how would you reverse the normalization before displaying the image?",
+      "language": "python",
+      "code": "import torch\n\nimage = torch.ones(3, 32, 32)\nmean = torch.tensor([0.5, 0.4, 0.3]).view(3, 1, 1)\nstd = torch.tensor([0.2, 0.2, 0.1]).view(3, 1, 1)\nnormalized = (image - mean) / std\nprint(normalized[:, 0, 0])"
+    },
+    {
+      "id": "cv-code-0018",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Calculate the output shape and the number of trainable parameters, including biases. How would the spatial output change if padding were set to zero?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nimages = torch.randn(4, 3, 64, 64)\nconvolution = nn.Conv2d(3, 16, kernel_size=3, stride=2, padding=1)\nfeatures = convolution(images)\nprint(features.shape)\nprint(sum(parameter.numel() for parameter in convolution.parameters()))"
+    },
+    {
+      "id": "cv-code-0019",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "basic",
+      "question": "Predict the values and shapes returned by MaxPool2d and AvgPool2d. What information is lost by this downsampling?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nimage = torch.arange(16, dtype=torch.float32).reshape(1, 1, 4, 4)\nmax_pool = nn.MaxPool2d(kernel_size=2)\naverage_pool = nn.AvgPool2d(kernel_size=2)\nprint(max_pool(image))\nprint(average_pool(image))"
+    },
+    {
+      "id": "cv-code-0020",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Track the tensor shape through every layer and explain why Linear has 8 * 16 * 16 input features. What would break if the input resolution changed to 64 by 64?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nmodel = nn.Sequential(\n    nn.Conv2d(3, 8, kernel_size=3, padding=1),\n    nn.ReLU(),\n    nn.MaxPool2d(2),\n    nn.Flatten(),\n    nn.Linear(8 * 16 * 16, 10),\n)\nprint(model(torch.randn(2, 3, 32, 32)).shape)"
+    },
+    {
+      "id": "cv-code-0021",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Why does this classifier accept both input resolutions? Explain AdaptiveAvgPool2d and identify one tradeoff of reducing every feature map to a single value.",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nmodel = nn.Sequential(\n    nn.Conv2d(3, 16, 3, padding=1),\n    nn.ReLU(),\n    nn.AdaptiveAvgPool2d((1, 1)),\n    nn.Flatten(1),\n    nn.Linear(16, 5),\n)\nfor size in (32, 96):\n    print(model(torch.randn(2, 3, size, size)).shape)"
+    },
+    {
+      "id": "cv-code-0022",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Explain the expected shapes and dtypes of logits and targets. Why does CrossEntropyLoss receive raw logits, and what changes for a per-pixel segmentation target?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nlogits = torch.tensor([[2.0, 0.5, -1.0], [0.2, 1.4, -0.3]], requires_grad=True)\ntargets = torch.tensor([0, 1], dtype=torch.long)\nloss = nn.CrossEntropyLoss()(logits, targets)\nloss.backward()\nprint(loss.item(), logits.grad.shape)"
+    },
+    {
+      "id": "cv-code-0023",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Explain each step in this training loop. What happens to gradients if zero_grad is omitted, and why must optimizer.step run after backward?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nmodel = nn.Sequential(nn.Flatten(), nn.Linear(3 * 16 * 16, 4))\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nmodel.train()\nfor _ in range(2):\n    images = torch.randn(8, 3, 16, 16)\n    targets = torch.randint(0, 4, (8,))\n    optimizer.zero_grad(set_to_none=True)\n    loss = nn.CrossEntropyLoss()(model(images), targets)\n    loss.backward()\n    optimizer.step()"
+    },
+    {
+      "id": "cv-code-0024",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Explain the separate roles of eval and inference_mode. Which layers change behavior with eval, and why does eval alone not disable gradient tracking?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nmodel = nn.Sequential(\n    nn.Conv2d(3, 8, 3, padding=1),\n    nn.BatchNorm2d(8), nn.ReLU(), nn.Dropout2d(0.5),\n    nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(8, 3),\n)\nmodel.eval()\nwith torch.inference_mode():\n    logits = model(torch.randn(4, 3, 32, 32))\n    predictions = logits.argmax(dim=1)\nprint(predictions.shape, logits.requires_grad)"
+    },
+    {
+      "id": "cv-code-0025",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "On a CUDA-enabled machine, why does this code fail? Describe how to place model, images and targets consistently on the same device and move predictions back for NumPy visualization.",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nmodel = nn.Sequential(nn.Flatten(), nn.Linear(3 * 16 * 16, 2)).to(device)\nimages = torch.randn(4, 3, 16, 16)\ntargets = torch.tensor([0, 1, 0, 1])\nlogits = model(images)\nloss = nn.CrossEntropyLoss()(logits, targets)"
+    },
+    {
+      "id": "cv-code-0026",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "basic",
+      "question": "What are the shapes of images and labels in each batch, including the last batch? Explain shuffle and how drop_last=True would change the iteration.",
+      "language": "python",
+      "code": "import torch\nfrom torch.utils.data import DataLoader, TensorDataset\n\ndataset = TensorDataset(torch.randn(10, 3, 32, 32), torch.arange(10) % 2)\nloader = DataLoader(dataset, batch_size=4, shuffle=True, drop_last=False)\nfor images, labels in loader:\n    print(images.shape, labels.shape)"
+    },
+    {
+      "id": "cv-code-0027",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Why must the same random flip be applied to the image and mask? Explain the dimension choices, and describe how bilinear resizing could damage integer class labels in a segmentation mask.",
+      "language": "python",
+      "code": "import torch\n\nimage = torch.arange(3 * 4 * 6).reshape(3, 4, 6).float()\nmask = torch.zeros(4, 6, dtype=torch.long)\nmask[:, :3] = 1\nif torch.rand(()) < 0.5:\n    image = torch.flip(image, dims=[2])\n    mask = torch.flip(mask, dims=[1])\nprint(image.shape, mask.shape, mask.dtype)"
+    },
+    {
+      "id": "cv-code-0028",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Explain this binary segmentation loss and how to obtain a boolean mask using a probability threshold of 0.5. How would the targets and loss differ for mutually exclusive multiclass segmentation?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nmodel = nn.Conv2d(3, 1, kernel_size=1)\nimages = torch.randn(2, 3, 32, 32)\ntargets = torch.randint(0, 2, (2, 1, 32, 32)).float()\nlogits = model(images)\nloss = nn.BCEWithLogitsLoss()(logits, targets)\nprint(logits.shape, loss.item())"
+    },
+    {
+      "id": "cv-code-0029",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "advanced",
+      "question": "Which parameters receive gradients, and which are updated by the optimizer? Explain why freezing parameters does not automatically freeze BatchNorm running statistics during training.",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\nbackbone = nn.Sequential(\n    nn.Conv2d(3, 8, 3, padding=1), nn.BatchNorm2d(8),\n    nn.ReLU(), nn.AdaptiveAvgPool2d(1), nn.Flatten(),\n)\nfor parameter in backbone.parameters():\n    parameter.requires_grad = False\nmodel = nn.Sequential(backbone, nn.Linear(8, 3))\noptimizer = torch.optim.Adam(model[1].parameters(), lr=0.001)\nmodel.train()\nloss = nn.CrossEntropyLoss()(model(torch.randn(4, 3, 32, 32)), torch.tensor([0, 1, 2, 0]))\nloss.backward()\noptimizer.step()"
+    },
+    {
+      "id": "cv-code-0030",
+      "kind": "code_reading",
+      "section": "PyTorch",
+      "difficulty": "intermediate",
+      "question": "Explain what state_dict saves and why the restored architecture must match. Why is eval still needed after loading, and what additional state would you save to resume training?",
+      "language": "python",
+      "code": "import torch\nfrom torch import nn\n\ndef create_model():\n    return nn.Sequential(nn.Flatten(), nn.Linear(3 * 16 * 16, 4))\n\nmodel = create_model()\ntorch.save(model.state_dict(), 'classifier.pt')\nrestored = create_model()\nrestored.load_state_dict(torch.load('classifier.pt', map_location='cpu', weights_only=True))\nrestored.eval()\nwith torch.inference_mode():\n    print(restored(torch.randn(1, 3, 16, 16)).argmax(dim=1))"
+    }
+  ],
+  "references": [
+    "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html",
+    "https://docs.opencv.org/4.x/d2/d96/tutorial_py_table_of_contents_imgproc.html",
+    "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+    "https://docs.pytorch.org/docs/stable/nn.html",
+    "https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html"
+  ]
+}

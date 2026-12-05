@@ -49,6 +49,12 @@
 .theory-question::before { content: 'THEORY'; }
 .command-question::before { content: 'COMMAND PRACTICE'; }
 .code-question::before { content: 'CODE READING'; }
+.multiple-choice-question::before { content: 'MULTIPLE CHOICE'; }
+.multiple-choice-form fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.multiple-choice-form legend { width: 100%; margin-bottom: 16px; font-weight: 500; white-space: pre-line; }
+.question-list .multiple-choice-option { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.multiple-choice-option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.multiple-choice-option input { flex: 0 0 auto; accent-color: var(--accent); }
 .question-list .code-question::before { margin-bottom: 6px; }
 .code-question label { font-size: .94rem; line-height: 1.55; }
 .question-code { max-width: 100%; overflow-x: auto; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); white-space: pre; overflow-wrap: normal; tab-size: 4; font: .75rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }

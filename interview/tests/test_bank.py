@@ -1,5 +1,6 @@
 """Run: python -m unittest discover -s interview/tests -p 'test_*.py'"""
 import contextlib
+import ast
 import io
 import tempfile
 import shutil
@@ -22,12 +23,14 @@ spec.loader.exec_module(build)
 class RebuildTests(unittest.TestCase):
     def test_rebuild_preserves_authored_exercises_and_produces_stable_unified_bank(self):
         original = json.loads((QUESTIONS_DIR/'docker.json').read_text())
+        original_cv = json.loads((QUESTIONS_DIR/'cv.json').read_text())
         authored = [q for q in original['questions'] if q['kind'] in ('command', 'code_reading')]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             questions = root/'questions'
             questions.mkdir()
             (questions/'docker.json').write_text(json.dumps(original))
+            (questions/'cv.json').write_text(json.dumps(original_cv))
             shutil.copyfile(DATABASE_PATH, root/'bank.sqlite3')
             database_before = (root/'bank.sqlite3').read_bytes()
             original_open = Path.open
@@ -51,8 +54,10 @@ class RebuildTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     build.build()
                     first = (questions/'docker.json').read_bytes()
+                    first_cv = (questions/'cv.json').read_bytes()
                     build.build()
                 self.assertEqual(first, (questions/'docker.json').read_bytes())
+                self.assertEqual(first_cv, (questions/'cv.json').read_bytes())
             self.assertEqual(database_before, (root/'bank.sqlite3').read_bytes())
             rebuilt = json.loads(first)
             self.assertEqual(len(rebuilt['questions']), 95)
@@ -60,7 +65,9 @@ class RebuildTests(unittest.TestCase):
             self.assertEqual(rebuilt['references'], original['references'])
             index = json.loads((questions/'index.json').read_text())
             self.assertEqual(index['topics'][0]['question_count'], 95)
-            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 35)
+            self.assertEqual(json.loads(first_cv), original_cv)
+            self.assertEqual(index['topics'][1]['question_count'], 90)
+            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 95)
 
     def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -122,7 +129,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(set(counts),set(load_active_topics()))
         self.assertTrue(all(n>0 for n in counts.values()))
         # Documentary counts for complete interview collections; detect TOC/list pollution.
-        for topic,n in [('docker',35)]:
+        for topic,n in [('docker',35), ('cv',60)]:
             self.assertEqual(counts[topic],n,topic)
 
     def test_answer_page_references_are_valid(self):
@@ -131,10 +138,10 @@ class DatabaseTests(unittest.TestCase):
         for r in rows:
             self.assertTrue(1<=r['page_start']<=r['page_end']<=r['page_count'],r['id'])
 
-    def test_only_docker_data_remains(self):
-        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker'})
-        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker'})
-        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'index.json'})
+    def test_only_enabled_topic_data_remains(self):
+        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv'})
+        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'index.json'})
         self.assertFalse((INTERVIEW_DIR/'data/extracted').exists())
         self.assertFalse((INTERVIEW_DIR/'data/practice').exists())
         overrides = json.loads((INTERVIEW_DIR/'data/overrides.json').read_text())
@@ -191,6 +198,36 @@ class DatabaseTests(unittest.TestCase):
         count=self.db.execute('SELECT COUNT(*) FROM question_search').fetchone()[0]
         self.assertEqual(count,self.db.execute('SELECT COUNT(*) FROM questions').fetchone()[0])
         self.assertGreater(self.db.execute("SELECT COUNT(*) FROM question_search WHERE question_search MATCH 'docker'").fetchone()[0],0)
+
+    def test_cv_has_sixty_source_questions_and_thirty_ungraded_python_exercises(self):
+        data = json.loads((QUESTIONS_DIR/'cv.json').read_text())
+        self.assertEqual(len(data['questions']), 90)
+        self.assertEqual(len({q['id'] for q in data['questions']}), 90)
+        multiple_choice, exercises = data['questions'][:60], data['questions'][60:]
+        for index, q in enumerate(multiple_choice, 1):
+            self.assertEqual(q['id'], f'cv-{index:04d}')
+            self.assertEqual(q['kind'], 'multiple_choice')
+            self.assertEqual([c['label'] for c in q['choices']], list('abcd'))
+            correct = [c for c in q['choices'] if c['is_correct'] == 1]
+            self.assertEqual(len(correct), 1, q['id'])
+            self.assertEqual(correct[0]['text'], q['answer'])
+            self.assertTrue(q['explanation'].strip())
+            source = self.db.execute('SELECT raw_text,page_start,page_end FROM questions WHERE id=?',
+                                     (q['id'],)).fetchone()
+            self.assertTrue(source['raw_text'].startswith(f'{index}. '))
+            self.assertTrue(1 <= source['page_start'] <= source['page_end'] <= 11)
+        self.assertEqual(multiple_choice[0]['question'], 'What is the primary goal of Computer Vision?')
+        self.assertIn('Optical Character Recognition', multiple_choice[-1]['question'])
+        self.assertEqual(sum(q['section'] == 'OpenCV' for q in exercises), 15)
+        self.assertEqual(sum(q['section'] == 'PyTorch' for q in exercises), 15)
+        for q in exercises:
+            self.assertEqual(q['kind'], 'code_reading')
+            self.assertEqual(q['language'], 'python')
+            self.assertTrue(q['question'].strip())
+            ast.parse(q['code'])
+            for key in ('answer', 'answers', 'choices', 'explanation', 'grading'):
+                self.assertNotIn(key, q)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM question_search WHERE topic_id='cv'").fetchone()[0], 60)
 
 
 if __name__=='__main__':unittest.main()
