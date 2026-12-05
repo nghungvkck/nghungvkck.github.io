@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "collection_year": 2026,
+  "topics": 10,
+  "sources": 10,
+  "pages": 741,
+  "questions": 1682,
+  "duplicate_content_groups": 114,
+  "answer_status": {
+    "source_unverified": 1410,
+    "missing": 260,
+    "incomplete": 12
+  },
+  "by_topic": [
+    {
+      "id": "aws",
+      "name": "AWS / Cloud Computing",
+      "collection_year": 2026,
+      "question_count": 250,
+      "answer_status": {
+        "source_unverified": 250
+      }
+    },
+    {
+      "id": "computer-vision",
+      "name": "Computer Vision",
+      "collection_year": 2026,
+      "question_count": 140,
+      "answer_status": {
+        "source_unverified": 140
+      }
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "collection_year": 2026,
+      "question_count": 431,
+      "answer_status": {
+        "source_unverified": 431
+      }
+    },
+    {
+      "id": "llm",
+      "name": "Large Language Models",
+      "collection_year": 2026,
+      "question_count": 151,
+      "answer_status": {
+        "source_unverified": 151
+      }
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Đại số tuyến tính",
+      "collection_year": 2026,
+      "question_count": 397,
+      "answer_status": {
+        "source_unverified": 137,
+        "missing": 260
+      }
+    },
+    {
+      "id": "nlp",
+      "name": "Natural Language Processing",
+      "collection_year": 2026,
+      "question_count": 98,
+      "answer_status": {
+        "source_unverified": 98
+      }
+    },
+    {
+      "id": "reinforcement-learning",
+      "name": "Reinforcement Learning",
+      "collection_year": 2026,
+      "question_count": 113,
+      "answer_status": {
+        "source_unverified": 102,
+        "incomplete": 11
+      }
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "collection_year": 2026,
+      "question_count": 35,
+      "answer_status": {
+        "source_unverified": 35
+      }
+    },
+    {
+      "id": "oop",
+      "name": "Lập trình hướng đối tượng",
+      "collection_year": 2026,
+      "question_count": 25,
+      "answer_status": {
+        "source_unverified": 24,
+        "incomplete": 1
+      }
+    },
+    {
+      "id": "probability-statistics",
+      "name": "Xác suất và thống kê",
+      "collection_year": 2026,
+      "question_count": 42,
+      "answer_status": {
+        "source_unverified": 42
+      }
+    }
+  ]
+}

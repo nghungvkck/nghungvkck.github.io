@@ -1,0 +1,55 @@
+{
+  "collection_year": 2026,
+  "sources": [
+    {
+      "id": "aws",
+      "name": "AWS / Cloud Computing",
+      "file": "AWS.pdf"
+    },
+    {
+      "id": "computer-vision",
+      "name": "Computer Vision",
+      "file": "CV.pdf"
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "file": "DS.pdf"
+    },
+    {
+      "id": "llm",
+      "name": "Large Language Models",
+      "file": "LLM.pdf"
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Đại số tuyến tính",
+      "file": "Linalg_pdf.pdf"
+    },
+    {
+      "id": "nlp",
+      "name": "Natural Language Processing",
+      "file": "NLP.pdf"
+    },
+    {
+      "id": "reinforcement-learning",
+      "name": "Reinforcement Learning",
+      "file": "RL.pdf"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "file": "docker.pdf"
+    },
+    {
+      "id": "oop",
+      "name": "Lập trình hướng đối tượng",
+      "file": "oop.pdf"
+    },
+    {
+      "id": "probability-statistics",
+      "name": "Xác suất và thống kê",
+      "file": "statistical_probability.pdf"
+    }
+  ]
+}

@@ -21,6 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
+    const navLinks = document.querySelector(".article-page .navbar .nav-links");
+    if (navLinks && !navLinks.querySelector('a[href="../interview.html"]')) {
+        const interviewLink = document.createElement("a");
+        interviewLink.href = "../interview.html";
+        interviewLink.textContent = "Interview";
+        navLinks.insertBefore(interviewLink, navLinks.children[1] || null);
+    }
+
     const layout = document.querySelector(".article-layout");
     const article = document.querySelector(".post-container");
     const tocRoot = document.querySelector(".article-toc");

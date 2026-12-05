@@ -1,0 +1,61 @@
+{
+  "sha256": "4168814c44171e360a9a75ddc9d9447e6e277d07714bfc98a94b48095e965161",
+  "pages": [
+    {
+      "text": "",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 1. What is object-oriented programming (OOPs)?\nObject-Oriented Programming (OOP) is a\nprogramming paradigm that organizes code into\nobjects, which are instances of classes. \nIt focuses on encapsulating data and behavior\ntogether, promoting modularity and reusability.\nAns:\nQ 2. What is encapsulation?\nEncapsulation is the concept of bundling data\n(attributes) and methods (functions) that operate on\nthat data into a single unit (class). It hides the\ninternal details of an object and provides controlled\naccess through methods.\nAns:\nQ 3. What is inheritance?\nInheritance is a mechanism where a new class\n(subclass or derived class) inherits properties and\nbehaviors from an existing class (superclass or base\nclass).\nIt promotes code reuse and supports hierarchical\nrelationships.\nAns:\n01",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 4. What is polymorphism?\nPolymorphism allows objects of different classes to\nbe treated as instances of a common superclass.\nIt enables methods to be invoked on objects without\nknowing their specific types, as long as they adhere\nto the common interface.\nAns:\n02\nQ 5. What is a constructor?\nA constructor is a special method that is\nautomatically called when an object is created. \nIt initializes the object's attributes and prepares the\nobject for use. Constructors often have the same\nname as the class.\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "Method overriding is the process by which a subclass\nprovides a specific implementation for a method that\nis already defined in its superclass.\nThe overridden method in the subclass has the same\nname, return type, and parameters.\nQ 6. What is method overloading?\nMethod overloading is the ability to define multiple\nmethods in a class with the same name but different\nparameter lists.\nThe methods are differentiated based on the number\nor types of parameters they accept.\nAns:\n03\nQ 7. What is method overriding?\nAns:\nQ 8. What is an abstract class?\nAn abstract class is a class that cannot be\ninstantiated on its own.\nIt may contain abstract methods (methods without a\nbody) that must be implemented by its concrete\nsubclasses. Abstract classes provide a common\ninterface.\nAns:\n",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 9. What is an interface?\nAn interface is a contract that defines a set of\nmethods that a class must implement.\nIt allows multiple classes to adhere to the same\ninterface, promoting a form of multiple inheritance. \nInterfaces only declare method signatures, not\nimplementations.\nAns:\n04\nQ 10. What is a static method?\nA static method belongs to the class itself, not to\ninstances of the class. \nIt can be called using the class name and is often\nused for utility functions or operations that don't\nrequire instance-specific data.\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 11. What is a final class?\nA final class is a class that cannot be subclassed. It\nprevents other classes from extending it and\ninheriting its behavior.\nAns:\n05\nQ 12. What is composition?\nComposition is a design principle where a class\ncontains objects of other classes as part of its\nattributes. \nIt allows creating complex structures by combining\nsimpler classes.\nAns:\nQ 13. What is a super keyword?\nThe super keyword is used to refer to the parent\nclass or superclass. It can be used to call methods\nand constructors from the superclass.\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 14. What is method hiding?\nMethod hiding is a concept in object-oriented\nprogramming where a subclass defines a method\nwith the same name as a method in its superclass,\nbut the subclass method doesn't override the\nsuperclass method. \nInstead, it creates a new, independent method with\nthe same name. This can lead to confusion and\nunexpected behavior, so it's generally recommended\nto use method overriding instead.\nAns:\n06\nQ 15. What is a constructor chaining?\nConstructor chaining is the process of calling one\nconstructor from another within the same class or\nbetween a superclass and a subclass.\nIt allows for code reuse and efficient initialization.\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "100 % PLACEMENT\nASSISTANCE\n1:1 PERSONAL\nMENTORSHIP FROM\nINDUSTRY EXPERTS\n200+ SUCCESSFUL\nALUMNI\n147%(AVG.)\nSALARY HIKE\n100 % SUCCESS\nRATE 23 LPA(AVG.)CTC\nLEARN FROM\nSCRATCH CAREER SERVICES\nWhy Choose AlgoTutor? \n+91-7260058093 info@algotutor.iowww.algotutor.io\nEXPLORE MORE",
+      "method": "pypdf"
+    },
+    {
+      "text": "The diamond problem occurs in languages that\nsupport multiple inheritance, where a class inherits\nfrom two classes that have a common base class.\nThis can lead to ambiguity in method resolution.\nSome languages provide mechanisms to handle this,\nlike virtual inheritance.\nQ 16. What is the diamond problem in multiple\ninheritance?\nAns:\n07\nA shallow copy copies the references of objects\ncontained within an object, while a deep copy\ncreates new instances of the objects contained. \nA deep copy results in a completely independent\ncopy of the original object and its contained objects.\nQ 17.  What is a shallow copy and a deep copy?\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "A virtual method is a method declared in a base class\nthat can be overridden by its subclasses. The actual\nimplementation invoked is determined by the\nruntime type of the object, supporting\npolymorphism.\nQ 18. What is a virtual method?\nAns:\n08\nJava achieves multiple inheritance through\ninterfaces. A class can implement multiple\ninterfaces, allowing it to inherit multiple sets of\nmethod declarations.\nQ 19. How does Java achieve multiple inheritance?\nAns:\nThe final keyword can be applied to classes,\nmethods, and variables. A final class cannot be\nsubclassed, a final method cannot be overridden,\nand a final variable cannot be reassigned after its\ninitial assignment.\nQ 20. What is the purpose of the final keyword in\nJava?\nAns:\nDSA with\nSystem Design\n(HLD + LLD)\nDSA & System\nDesign with\nFull Stack\nAdvanced\nData Science\n& Machine\nLearning\nMERN Full\nStack Web\nDevelopment\nWan t to up your Skill?\nJoin o ur Popular courses",
+      "method": "pypdf"
+    },
+    {
+      "text": "The SOLID principle is an acronym for a set of design\nprinciples that promote maintainable and scalable\ncode: \nQ 21. What is the SOLID principle?\nAns:\n09\nAn abstract class can have both abstract and\nconcrete methods, while an interface only has\nmethod signatures (no method implementations).\nA class can implement multiple interfaces, but it can\ninherit from only one abstract class.\nQ 22. What is the difference between an abstract\nclass and an interface?\nAns:",
+      "method": "pypdf"
+    },
+    {
+      "text": "Q 23. How is encapsulation related to data hiding?\nAns:\n10\nInheritance creates a relationship between a\nsubclass and a superclass, allowing the subclass to\ninherit properties and methods.\nComposition involves creating an object within\nanother object to achieve complex behavior without\nthe tight coupling of inheritance.\nQ 24. What is the difference between composition\nand inheritance?\nAns:\nIn C++, a destructor is a special method with the\nsame name as the class, preceded by a tilde (~). It is\ncalled when an object is about to be destroyed,\nallowing for cleanup tasks such as releasing\nresources or memory.\nQ 25. What is the role of a destructor in C++?\nAns:\nEncapsulation involves bundling data and methods\ntogether.\nData hiding is the practice of making the internal\ndata of an object inaccessible to the outside world,\nexcept through well-defined methods. Encapsulation\nhelps achieve data hiding.",
+      "method": "pypdf"
+    },
+    {
+      "text": "07",
+      "method": "pypdf"
+    },
+    {
+      "text": "+91-7260058093 info@algotutor.iowww.algotutor.io",
+      "method": "pypdf"
+    }
+  ]
+}

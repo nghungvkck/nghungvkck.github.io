@@ -1,0 +1,38 @@
+{
+  "data-science-0120": {
+    "answer": "1. The mean of the series should not be a function of time.\n2. The variance of the series should not be a function of time. This property is known as homoscedasticity.\n3. The covariance of the i-th term and the (i + m)-th term should not be a function of time.",
+    "answer_origin": "pdf",
+    "answer_status": "source_unverified",
+    "answer_page_start": 83,
+    "answer_page_end": 83,
+    "review_notes": "Manually transcribed from the answer image on PDF page 83. Plots remain in the original PDF. Wording retained from source, not independently verified."
+  },
+  "data-science-0290": {
+    "answer": "Artificial Intelligence: It is the technique to create smarter machines. AI includes human intervention. Artificial intelligence is a broader concept than Machine Learning.\nMachine Learning: Machine Learning is the term used for systems that learn from experience. Machine Learning purely involves the working of computers and no human intervention. ML is a narrow concept and is a subset of AI.\nNatural Language Processing: This is the set of system that has the ability to understand the language. NLP links both computer and human languages.",
+    "answer_origin": "pdf",
+    "answer_status": "source_unverified",
+    "answer_page_start": 139,
+    "answer_page_end": 139,
+    "review_notes": "Manually transcribed from the comparison table image on PDF page 139. Source claims about human intervention are oversimplified; revise before assessment use."
+  },
+  "reinforcement-learning-0032": {
+    "question": "The value of a state depends on the values of the actions possible in that state and on how likely each action is to be taken under the current policy. Consider a backup diagram rooted at state s and branching to each possible action a, taken with probability pi(a|s), with leaf value q_pi(s,a). Give the equation for the value at the root node, v_pi(s), in terms of the value at the expected leaf node, q_pi(s,a), given S_t = s. This equation should include an expectation conditioned on following the policy pi. Then give a second equation in which the expected value is written out explicitly in terms of pi(a|s), such that no expected value notation appears in the equation.",
+    "review_notes": "Question transcribed from the exercise image on PDF page 18, with diagram labels expressed in text. Answer retained from source without verification; check notation against PDF."
+  },
+  "reinforcement-learning-0033": {
+    "question": "The value of an action, q_pi(s,a), depends on the expected next reward and the expected sum of the remaining rewards. Consider a backup diagram rooted at an action (state-action pair) and branching to the possible next states s', with rewards r and next-state values v_pi(s'). Give the equation for the action value q_pi(s,a) in terms of the expected next reward R_(t+1) and the expected next state value v_pi(S_(t+1)), given that S_t = s and A_t = a. This equation should include an expectation but not one conditioned on following the policy. Then give a second equation, writing out the expected value explicitly in terms of p(s',r|s,a) defined by (3.2), such that no expected value notation appears in the equation.",
+    "review_notes": "Question transcribed from the exercise image on PDF page 18, with diagram labels expressed in text. Source equation (3.2) and original diagram are in the referenced material. Answer is unverified."
+  },
+  "reinforcement-learning-0036": {
+    "question": "Consider a continuing MDP with a top state where two actions are available, left and right. Rewards are deterministic. The left path gives reward +1 followed by reward 0 when returning to the top state; the right path gives reward 0 followed by reward +2 when returning to the top state. There are exactly two deterministic policies, pi_left and pi_right. What policy is optimal if gamma = 0? If gamma = 0.9? If gamma = 0.5?",
+    "review_notes": "Question and diagram transcribed from the exercise image on PDF page 20. Check diagram and source answer before assessment use."
+  },
+  "nlp-0054": {
+    "answer": "Artificial Intelligence: It is the technique to create smarter machines. AI includes human intervention. Artificial intelligence is a broader concept than Machine Learning.\nMachine Learning: Machine Learning is the term used for systems that learn from experience. Machine Learning purely involves the working of computers and no human intervention. ML is a narrow concept and is a subset of AI.\nNatural Language Processing: This is the set of system that has the ability to understand the language. NLP links both computer and human languages.",
+    "answer_origin": "pdf",
+    "answer_status": "source_unverified",
+    "answer_page_start": 14,
+    "answer_page_end": 14,
+    "review_notes": "Manually transcribed from the comparison table image on PDF page 14. Source claims about human intervention are oversimplified; revise before assessment use."
+  }
+}

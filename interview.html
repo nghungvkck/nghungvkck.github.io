@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview - nghung Blog</title>
+    <meta name="description" content="Luyện phỏng vấn AI, NLP, LLM và lập trình với bài trắc nghiệm 30 câu theo chủ đề, chấm điểm sau khi hoàn thành." />
+    <meta property="og:title" content="Interview - nghung Blog" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="css/style.css?v=20260522-1" />
+    <link rel="stylesheet" href="css/interview.css?v=20261205-1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+    <script src="js/features.js" defer></script>
+    <script src="js/interview.js?v=20261205-1" type="module"></script>
+</head>
+<body class="interview-page">
+    <nav class="navbar" aria-label="Điều hướng chính">
+        <div class="nav-left">
+            <a href="index.html" class="brand-mark" aria-label="nghung Blog"><span class="brand-ring"></span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="interview.html" aria-current="page">Interview</a>
+                <a href="https://www.linkedin.com/in/hung-nguyen-0316303a2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.facebook.com/nguyen.hung.577643/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://github.com/nghungvkck" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.youtube.com/@hungnguyen-wh4tb" target="_blank" rel="noopener noreferrer">Youtube</a>
+                <a href="cv_nguyen_van_hung_ai_phisical.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+            </div>
+        </div>
+        <div class="nav-right"><button id="theme-toggle" class="icon-btn" aria-label="Chuyển giao diện sáng tối">🌙</button></div>
+    </nav>
+
+    <main class="interview-shell">
+        <header class="interview-heading">
+            <p class="eyebrow">NGHUNG BLOG / LUYỆN PHỎNG VẤN</p>
+            <h1>Interview<span>.</span></h1>
+            <p>Chọn kiến thức bạn muốn ôn. Thử sức với 30 câu hỏi và xem mình đã nắm vững đến đâu.</p>
+        </header>
+        <div id="app-message" role="status" aria-live="polite"></div>
+        <noscript><p>Hãy bật JavaScript để chọn chủ đề và làm bài kiểm tra.</p></noscript>
+
+        <section id="setup-view" aria-labelledby="setup-title">
+            <div id="resume-panel" class="resume-panel" hidden>
+                <p>Bạn có một bài làm đang lưu trên trình duyệt này.</p>
+                <button id="resume-button" class="button secondary">Tiếp tục bài đã lưu</button>
+                <button id="discard-button" class="text-button">Bỏ bản lưu</button>
+            </div>
+            <div class="setup-layout">
+                <section class="topics-panel">
+                    <div class="panel-heading"><div><p class="small-label">01 / CHỌN CHỦ ĐỀ</p><h2 id="setup-title">Hôm nay bạn muốn ôn gì?</h2></div></div>
+                    <div class="selection-toolbar">
+                        <p>Chọn một hoặc nhiều nguồn kiến thức.</p>
+                        <div><button id="select-all" class="text-button" disabled>Chọn tất cả</button><button id="clear-all" class="text-button" disabled>Bỏ chọn</button></div>
+                    </div>
+                    <div id="topic-list" class="topic-grid" aria-label="Các nguồn kiến thức"><p>Đang tải nguồn câu hỏi…</p></div>
+                </section>
+                <aside class="exam-summary" aria-labelledby="summary-title">
+                    <p class="small-label">02 / BÀI KIỂM TRA CỦA BẠN</p>
+                    <h2 id="summary-title">Sẵn sàng thử sức?</h2>
+                    <div class="exam-size"><strong>30</strong><span>câu hỏi / mỗi lượt</span></div>
+                    <dl><div><dt>Chủ đề đã chọn</dt><dd id="selected-count">0</dd></div><div><dt>Câu có thể sử dụng</dt><dd id="available-count">0</dd></div><div><dt>Hình thức</dt><dd>Trắc nghiệm</dd></div></dl>
+                    <p id="selection-help" class="muted">Chọn chủ đề để bắt đầu.</p>
+                    <button id="start-button" class="button primary" disabled>Bắt đầu làm bài</button>
+                    <p class="summary-note">Không giới hạn thời gian. Có thể quay lại sửa đáp án trước khi nộp.</p>
+                </aside>
+            </div>
+            <div class="practice-note"><strong>Về bộ câu hỏi</strong><p>Câu hỏi và đáp án giữ ngôn ngữ tài liệu gốc. Câu tự luận được chuyển thành lựa chọn đáp án, với phương án nhiễu từ cùng chủ đề. Điểm được đối chiếu theo tài liệu nguồn; nội dung chưa được kiểm chứng toàn bộ. Câu thiếu đáp án hoặc lời giải chưa đầy đủ được loại khỏi bài.</p></div>
+        </section>
+
+        <section id="quiz-view" aria-labelledby="question-title" hidden>
+            <div class="quiz-toolbar"><p><span class="small-label">ĐANG LÀM BÀI</span><br><strong id="answered-count">0 / 30 câu đã trả lời</strong></p><button id="exit-button" class="text-button">Về chọn chủ đề</button></div>
+            <div class="quiz-progress" role="progressbar" aria-label="Số câu đã trả lời" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="quiz-progress-fill"></span></div>
+            <div class="quiz-layout">
+                <article class="question-panel">
+                    <div class="question-meta"><span id="question-number" class="small-label"></span><span id="question-topic" class="topic-tag"></span></div>
+                    <h2 id="question-title" tabindex="-1"></h2>
+                    <p id="answer-instruction" class="muted"></p>
+                    <fieldset id="question-options"><legend class="sr-only">Chọn đáp án</legend></fieldset>
+                    <a id="question-source" class="source-link" target="_blank" rel="noopener noreferrer">Xem trang câu hỏi trong PDF</a>
+                    <div class="question-actions"><button id="previous-button" class="button secondary">Câu trước</button><button id="next-button" class="button primary">Câu tiếp theo</button></div>
+                </article>
+                <aside class="question-navigation"><h3>Danh sách câu hỏi</h3><p class="muted">Có thể làm theo bất kỳ thứ tự nào.</p><div id="question-grid" class="question-grid"></div><p id="submit-help" class="muted" aria-live="polite"></p><button id="submit-button" class="button primary" disabled>Nộp bài và xem điểm</button></aside>
+            </div>
+        </section>
+
+        <section id="results-view" aria-labelledby="results-title" hidden>
+            <div class="results-banner"><div><p class="small-label">ĐÃ HOÀN THÀNH / 30 CÂU</p><h2 id="results-title" tabindex="-1">Kết quả của bạn</h2><p id="result-message"></p></div><div class="score-display"><strong id="result-score"></strong><span>/ 10 điểm</span></div></div>
+            <div id="result-stats" class="result-stats"></div>
+            <div class="results-actions"><button id="retry-button" class="button primary">Làm đề mới cùng chủ đề</button><button id="new-topics-button" class="button secondary">Chọn chủ đề khác</button></div>
+            <div class="review-heading"><h2>Xem lại đáp án</h2><label><input type="checkbox" id="only-wrong"> Chỉ hiện câu sai</label></div>
+            <div id="answer-review"></div>
+        </section>
+    </main>
+    <footer class="home-footer"><a href="index.html" class="brand-mark" aria-label="nghung Blog"><span class="brand-ring"></span></a><a href="about.html" class="home-footer-link">About me</a><p class="home-footer-credit">Developed by <a href="about.html">Hưng</a></p></footer>
+</body>
+</html>

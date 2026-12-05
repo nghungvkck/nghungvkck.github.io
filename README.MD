@@ -23,9 +23,21 @@ Dự án này là một trang web tĩnh (Static Web) hoàn toàn không sử d�
 - `css/`: Chứa các file định dạng giao diện (`style.css`, `article.css`).
 - `js/`: Chứa mã Javascript xử lý logic (`article.js` cho TOC, `features.js` cho Dark mode, Search, Progress bar...).
 - `images/`: Nơi lưu trữ hình ảnh của toàn bộ blog.
+- `interview/`: [Ngân hàng câu hỏi và đáp án](./interview/README.md), gồm nguồn PDF (`sources/`), dữ liệu (`data/`), SQLite (`database/`), công cụ (`scripts/`), kiểm tra (`tests/`) và báo cáo (`reports/`).
 - `index.html`: Trang chủ của blog.
+- `interview.html`: Trang luyện phỏng vấn, chọn nguồn kiến thức và làm bài trắc nghiệm 30 câu có chấm điểm.
 - `about.html`: Trang thông tin cá nhân.
 - `sitemap.xml` & `robots.txt`: File hỗ trợ SEO.
+
+## Nguồn dữ liệu câu hỏi phỏng vấn
+
+Cập nhật ngày **05/12/2026**: đã nhập 10 PDF trong `interview/sources/` gồm `AWS.pdf`, `CV.pdf`, `DS.pdf`, `LLM.pdf`, `Linalg_pdf.pdf`, `NLP.pdf`, `RL.pdf`, `docker.pdf`, `oop.pdf` và `statistical_probability.pdf`.
+
+Ngân hàng hiện có **1.682 câu hỏi/bài tập**, trong đó **1.422 mục có đáp án hoặc gợi ý** từ tài liệu. Xem [danh sách nguồn đã nhập](./interview/README.md#danh-sách-nguồn-đã-nhập) để đối chiếu tên file, chủ đề, số trang và số câu của từng nguồn.
+
+Khi có thêm PDF, làm theo [hướng dẫn thêm hoặc thay file câu hỏi](./interview/README.md#khi-thêm-hoặc-thay-file-câu-hỏi). Bộ nhập dùng danh sách nguồn khai báo trong `interview/sources/catalog.json`; thêm file vào thư mục chưa tự động cập nhật cơ sở dữ liệu.
+
+Mở [Interview](./interview.html) qua máy chủ HTTP hoặc GitHub Pages để làm bài. Trang tải JSON từ `interview/data/questions/`, cho chọn một/nhiều chủ đề hoặc tất cả, lấy 30 câu không trùng và chấm điểm theo thang 10 sau khi trả lời đủ 30 câu. Với câu tự luận, đáp án gốc là lựa chọn đúng và phương án nhiễu được lấy từ các câu khác cùng chủ đề. Tiến độ được lưu trên trình duyệt; sau khi nộp có thể xem lại câu sai và trang PDF chứa đáp án. Điểm đối chiếu theo tài liệu nguồn chưa được kiểm chứng toàn bộ. Chủ đề có ít hơn 30 câu phù hợp cần kết hợp với nguồn khác.
 
 ## Hướng dẫn cho AI (Tạo bài viết mới tự động)
 
