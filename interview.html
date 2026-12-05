@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Interview - nghung Blog</title>
-    <meta name="description" content="Xem các câu hỏi phỏng vấn theo chủ đề." />
+    <meta name="description" content="Interview questions by topic." />
     <meta property="og:title" content="Interview - nghung Blog" />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="css/style.css?v=20260522-1" />
-    <link rel="stylesheet" href="css/interview.css?v=20261205-2" />
+    <link rel="stylesheet" href="css/interview.css?v=20261205-5" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
     <script src="js/features.js" defer></script>
-    <script src="js/interview.js?v=20261205-2" type="module"></script>
+    <script src="js/interview.js?v=20261205-5" type="module"></script>
 </head>
 <body class="interview-page">
-    <nav class="navbar" aria-label="Điều hướng chính">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="nav-left">
             <a href="index.html" class="brand-mark" aria-label="nghung Blog"><span class="brand-ring"></span></a>
             <div class="nav-links">
@@ -27,21 +27,19 @@
                 <a href="cv_nguyen_van_hung_ai_phisical.pdf" target="_blank" rel="noopener noreferrer">CV</a>
             </div>
         </div>
-        <div class="nav-right"><button id="theme-toggle" class="icon-btn" aria-label="Chuyển giao diện sáng tối">🌙</button></div>
+        <div class="nav-right"><button id="theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme">🌙</button></div>
     </nav>
 
     <main class="interview-shell">
         <header class="interview-heading">
-            <p class="eyebrow">NGHUNG BLOG / LUYỆN PHỎNG VẤN</p>
             <h1>Interview<span>.</span></h1>
-            <p>Chọn một chủ đề để xem toàn bộ câu hỏi trong mục đó.</p>
         </header>
         <div id="app-message" role="status" aria-live="polite"></div>
-        <noscript><p>Hãy bật JavaScript để xem câu hỏi theo chủ đề.</p></noscript>
+        <noscript><p>JavaScript is required to view questions.</p></noscript>
 
         <section aria-labelledby="topics-title">
-            <h2 id="topics-title">Chọn chủ đề</h2>
-            <div id="topic-list" class="topic-grid" aria-label="Các chủ đề"><p>Đang tải chủ đề…</p></div>
+            <h2 id="topics-title">Topics</h2>
+            <div id="topic-list" class="topic-grid" aria-label="Topics"><p>Loading topics…</p></div>
         </section>
         <section id="questions-view" class="questions-section" aria-labelledby="questions-title" hidden>
             <h2 id="questions-title" tabindex="-1"></h2>

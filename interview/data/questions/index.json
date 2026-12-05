@@ -1,76 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "collection_year": 2026,
   "topics": [
-    {
-      "id": "aws",
-      "name": "AWS / Cloud Computing",
-      "collection_year": 2026,
-      "file": "aws.json",
-      "question_count": 250
-    },
-    {
-      "id": "computer-vision",
-      "name": "Computer Vision",
-      "collection_year": 2026,
-      "file": "computer-vision.json",
-      "question_count": 140
-    },
-    {
-      "id": "data-science",
-      "name": "Data Science",
-      "collection_year": 2026,
-      "file": "data-science.json",
-      "question_count": 431
-    },
-    {
-      "id": "llm",
-      "name": "Large Language Models",
-      "collection_year": 2026,
-      "file": "llm.json",
-      "question_count": 151
-    },
-    {
-      "id": "linear-algebra",
-      "name": "Đại số tuyến tính",
-      "collection_year": 2026,
-      "file": "linear-algebra.json",
-      "question_count": 397
-    },
-    {
-      "id": "nlp",
-      "name": "Natural Language Processing",
-      "collection_year": 2026,
-      "file": "nlp.json",
-      "question_count": 98
-    },
-    {
-      "id": "reinforcement-learning",
-      "name": "Reinforcement Learning",
-      "collection_year": 2026,
-      "file": "reinforcement-learning.json",
-      "question_count": 113
-    },
     {
       "id": "docker",
       "name": "Docker",
       "collection_year": 2026,
       "file": "docker.json",
-      "question_count": 35
-    },
-    {
-      "id": "oop",
-      "name": "Lập trình hướng đối tượng",
-      "collection_year": 2026,
-      "file": "oop.json",
-      "question_count": 25
-    },
-    {
-      "id": "probability-statistics",
-      "name": "Xác suất và thống kê",
-      "collection_year": 2026,
-      "file": "probability-statistics.json",
-      "question_count": 42
+      "question_count": 55
     }
   ]
 }

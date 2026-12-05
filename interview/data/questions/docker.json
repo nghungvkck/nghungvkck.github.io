@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "topic": {
     "id": "docker",
     "name": "Docker",
@@ -15,879 +15,790 @@
   },
   "questions": [
     {
-      "source_label": "Q1",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell something about docker container?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 7,
-      "page_end": 7,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "Can you tell something about docker container?",
       "id": "docker-0001",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 1,
-      "content_hash": "d2167e6000438fba33700fb617e23031b5af6996283a74acd6b7b451a93a37a7"
+      "kind": "open_ended",
+      "question": "Can you tell something about docker container?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 7
     },
     {
-      "source_label": "Q2",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What are docker images?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 7,
-      "page_end": 7,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What are docker images?",
       "id": "docker-0002",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 2,
-      "content_hash": "077efd1b00895c9497a9c323ed924a1d7b7f0a9d9536f6a8445f7b783ab2ba20"
-    },
-    {
-      "source_label": "Q3",
-      "section": "Basic",
       "kind": "open_ended",
-      "language": "en",
-      "question": "What is a DockerFile?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "What are docker images?",
+      "section": "Basic",
+      "difficulty": "basic",
       "page_start": 7,
-      "page_end": 8,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What is a DockerFile?",
+      "page_end": 7
+    },
+    {
       "id": "docker-0003",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 3,
-      "content_hash": "c1f30fc758f3542702a1182d8a92647aa76d51d1d9d3b71b855b4901d0ecebad"
+      "kind": "open_ended",
+      "question": "What is a DockerFile?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 7,
+      "page_end": 8
     },
     {
-      "source_label": "Q4",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell what is the functionality of a hypervisor?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 8,
-      "page_end": 9,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "Can you tell what is the functionality of a hypervisor?",
       "id": "docker-0004",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 4,
-      "content_hash": "fe411af8daefd1baf064660dd960e985e81a86c7e07c3564db74c68122c55570"
+      "kind": "open_ended",
+      "question": "Can you tell what is the functionality of a hypervisor?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 9
     },
     {
-      "source_label": "Q5",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What can you tell about Docker Compose?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 9,
-      "page_end": 9,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What can you tell about Docker Compose?",
       "id": "docker-0005",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 5,
-      "content_hash": "986bbc90fb2fb4ed7bc586065c37975bec886e631b0059d44df3ad637897194d"
+      "kind": "open_ended",
+      "question": "What can you tell about Docker Compose?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9
     },
     {
-      "source_label": "Q6",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell something about docker namespace?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 9,
-      "page_end": 9,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "Can you tell something about docker namespace?",
       "id": "docker-0006",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 6,
-      "content_hash": "ace1bda91cde87616164720ce1d0913d08375b2f6e5da52f6d3cb92c34c58bdb"
+      "kind": "open_ended",
+      "question": "Can you tell something about docker namespace?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9
     },
     {
-      "source_label": "Q7",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What is the docker command that lists the status of all docker\ncontainers?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 9,
-      "page_end": 9,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What is the docker command that lists the status of all docker\ncontainers?",
       "id": "docker-0007",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 7,
-      "content_hash": "24054eeba34446e6f74d36d4ec163d4c5da885fef80efd2d4df15f8a52e1dd41"
+      "kind": "open_ended",
+      "question": "What is the docker command that lists the status of all docker\ncontainers?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 9
     },
     {
-      "source_label": "Q8",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "On what circumstances will you lose data stored in a\ncontainer?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 9,
-      "page_end": 9,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "On what circumstances will you lose data stored in a\ncontainer?",
       "id": "docker-0008",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 8,
-      "content_hash": "6255bfad4ab799864923d7a829ede5bd1d665ba4376e55255f78cf4c31d5be0a"
-    },
-    {
-      "source_label": "Q9",
-      "section": "Basic",
       "kind": "open_ended",
-      "language": "en",
-      "question": "What is docker image registry?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "On what circumstances will you lose data stored in a\ncontainer?",
+      "section": "Basic",
+      "difficulty": "basic",
       "page_start": 9,
-      "page_end": 10,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What is docker image registry?",
+      "page_end": 9
+    },
+    {
       "id": "docker-0009",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 9,
-      "content_hash": "2a73e86105d65164c3e0b8d6ee13af047961bed94885e3307352db62ab7f22f8"
+      "kind": "open_ended",
+      "question": "What is docker image registry?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 9,
+      "page_end": 10
     },
     {
-      "source_label": "Q10",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "How many Docker components are there?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 10,
-      "page_end": 10,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "How many Docker components are there?",
       "id": "docker-0010",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 10,
-      "content_hash": "ed66546e7ffdd89ac47571eca123043e21bd33820aa0093d416d0028e8d6d44b"
-    },
-    {
-      "source_label": "Q11",
-      "section": "Basic",
       "kind": "open_ended",
-      "language": "en",
-      "question": "What is a Docker Hub?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "How many Docker components are there?",
+      "section": "Basic",
+      "difficulty": "basic",
       "page_start": 10,
-      "page_end": 11,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What is a Docker Hub?",
+      "page_end": 10
+    },
+    {
       "id": "docker-0011",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 11,
-      "content_hash": "2f2733ed4ea75078e07166ae9ae4c2da0fac3f8cd04df76f6f14a02ffb7aff11"
+      "kind": "open_ended",
+      "question": "What is a Docker Hub?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 10,
+      "page_end": 11
     },
     {
-      "source_label": "Q12",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What command can you run to export a docker image as an\narchive?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 11,
-      "page_end": 11,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What command can you run to export a docker image as an\narchive?",
       "id": "docker-0012",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 12,
-      "content_hash": "829d637a00063fdc07b6127ad275d3f2829e9acdedb167eba9a9f793ea2211ce"
+      "kind": "open_ended",
+      "question": "What command can you run to export a docker image as an\narchive?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 11,
+      "page_end": 11
     },
     {
-      "source_label": "Q13",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What command can be run to import a pre-exported Docker\nimage into another Docker host?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 11,
-      "page_end": 11,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "What command can be run to import a pre-exported Docker\nimage into another Docker host?",
       "id": "docker-0013",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 13,
-      "content_hash": "47eb313f85e95ecb8ede3f0a629998b5cea0a15e90009a39f0fd63c3174b78b2"
+      "kind": "open_ended",
+      "question": "What command can be run to import a pre-exported Docker\nimage into another Docker host?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 11,
+      "page_end": 11
     },
     {
-      "source_label": "Q14",
-      "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can a paused container be removed from Docker?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 11,
-      "page_end": 11,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "basic",
-      "raw_text": "Can a paused container be removed from Docker?",
       "id": "docker-0014",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 14,
-      "content_hash": "8b1ccb61921b93099f714d0cf97c3bc791f4442d2b776e1f29c98e9f40da08a7"
-    },
-    {
-      "source_label": "Q15",
+      "kind": "open_ended",
+      "question": "Can a paused container be removed from Docker?",
       "section": "Basic",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What command is used to check for the version of docker\nclient and server?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 11,
-      "page_end": 11,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
       "difficulty": "basic",
-      "raw_text": "What command is used to check for the version of docker\nclient and server?",
-      "id": "docker-0015",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 15,
-      "content_hash": "1f8e52b4606df2aaf779cb010dac0e7049302015de176aa3c21cda0b5e85e1bd"
-    },
-    {
-      "source_label": "Q16",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Differentiate between virtualization and containerization.",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
       "page_start": 11,
-      "page_end": 12,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Differentiate between virtualization and containerization.",
+      "page_end": 11
+    },
+    {
+      "id": "docker-0015",
+      "kind": "open_ended",
+      "question": "What command is used to check for the version of docker\nclient and server?",
+      "section": "Basic",
+      "difficulty": "basic",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
       "id": "docker-0016",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 16,
-      "content_hash": "b56aa99be69cc6b97bd7a933e46d6fa2c476dad7bb608a75582e3105e1750e80"
+      "kind": "open_ended",
+      "question": "Differentiate between virtualization and containerization.",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 12
     },
     {
-      "source_label": "Q17",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Differentiate between COPY and ADD commands that are\nused in a Dockerfile?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 12,
-      "page_end": 12,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Differentiate between COPY and ADD commands that are\nused in a Dockerfile?",
       "id": "docker-0017",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 17,
-      "content_hash": "88fa3f7399547ba873b09da5a4ca1e3008534c000603a63d18b6a48b2237f05d"
+      "kind": "open_ended",
+      "question": "Differentiate between COPY and ADD commands that are\nused in a Dockerfile?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
     },
     {
-      "source_label": "Q18",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can a container restart by itself?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 13,
-      "page_end": 13,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Can a container restart by itself?",
       "id": "docker-0018",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 18,
-      "content_hash": "d03681797c7175e9fd9e287dfab764a64d029b89a44ed13ba0c003d6c0786d22"
-    },
-    {
-      "source_label": "Q19",
-      "section": "Intermediate",
       "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell the differences between a docker Image and\nLayer?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "Can a container restart by itself?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
       "page_start": 13,
-      "page_end": 13,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Can you tell the differences between a docker Image and\nLayer?",
+      "page_end": 13
+    },
+    {
       "id": "docker-0019",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 19,
-      "content_hash": "33265fa06667df53b965b4bd99c39d52237a55d9029af3f2259528cc6db7a91a"
+      "kind": "open_ended",
+      "question": "Can you tell the differences between a docker Image and\nLayer?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
     },
     {
-      "source_label": "Q20",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What is the purpose of the volume parameter in a docker run\ncommand?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 14,
-      "page_end": 14,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "What is the purpose of the volume parameter in a docker run\ncommand?",
       "id": "docker-0020",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 20,
-      "content_hash": "2a730af0bdc103203eedad6c6790659df302692fabc85ad2c948fb098619b512"
+      "kind": "open_ended",
+      "question": "What is the purpose of the volume parameter in a docker run\ncommand?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
     },
     {
-      "source_label": "Q21",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Where are docker volumes stored in docker?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 14,
-      "page_end": 14,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Where are docker volumes stored in docker?",
       "id": "docker-0021",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 21,
-      "content_hash": "3087aa89af65978a92334f6771458560b7b504a8a0ad128202673af4419b180e"
+      "kind": "open_ended",
+      "question": "Where are docker volumes stored in docker?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
     },
     {
-      "source_label": "Q22",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What does the docker info command do?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 14,
-      "page_end": 14,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "What does the docker info command do?",
       "id": "docker-0022",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 22,
-      "content_hash": "3c2c8620c08c5fed2645ef392e089023efc9b2e4bbeebbd94b1dd7394e0f032f"
-    },
-    {
-      "source_label": "Q23",
-      "section": "Intermediate",
       "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell the what are the purposes of up, run, and start\ncommands of docker compose?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "What does the docker info command do?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
       "page_start": 14,
-      "page_end": 15,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Can you tell the what are the purposes of up, run, and start\ncommands of docker compose?",
+      "page_end": 14
+    },
+    {
       "id": "docker-0023",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 23,
-      "content_hash": "c031b5a945f828bc8dba1076c5f69ae65195b1e3b1834399fa965103ab502b85"
+      "kind": "open_ended",
+      "question": "Can you tell the what are the purposes of up, run, and start\ncommands of docker compose?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 15
     },
     {
-      "source_label": "Q24",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What are the basic requirements for the docker to run on\nany system?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 15,
-      "page_end": 15,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "What are the basic requirements for the docker to run on\nany system?",
       "id": "docker-0024",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 24,
-      "content_hash": "d28f2b6bbbe1c6c387c793bfbfb125bb18a40fb1a00f17f1be25aa81754f6e7f"
+      "kind": "open_ended",
+      "question": "What are the basic requirements for the docker to run on\nany system?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
     },
     {
-      "source_label": "Q25",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell the approach to login to the docker registry?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 15,
-      "page_end": 15,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Can you tell the approach to login to the docker registry?",
       "id": "docker-0025",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 25,
-      "content_hash": "49211cacbbd549ff28c6142514b35ebe1a645172db9a3067055a4026aa3899dc"
-    },
-    {
-      "source_label": "Q26",
-      "section": "Intermediate",
       "kind": "open_ended",
-      "language": "en",
-      "question": "List the most commonly used instructions in Dockerfile?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "Can you tell the approach to login to the docker registry?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
       "page_start": 15,
-      "page_end": 16,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "List the most commonly used instructions in Dockerfile?",
+      "page_end": 15
+    },
+    {
       "id": "docker-0026",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 26,
-      "content_hash": "2cee601ea4bc925b22f2a75b9e7eac1a66560821ba6104d7ddd4e0de5c104b0c"
+      "kind": "open_ended",
+      "question": "List the most commonly used instructions in Dockerfile?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 16
     },
     {
-      "source_label": "Q27",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you differentiate between Daemon Logging and\nContainer Logging?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 16,
-      "page_end": 16,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "Can you differentiate between Daemon Logging and\nContainer Logging?",
       "id": "docker-0027",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 27,
-      "content_hash": "43d8580eaa905455a4863ba6871a82b2b84e125eb7a2943623bad2f40bb18742"
-    },
-    {
-      "source_label": "Q28",
-      "section": "Intermediate",
       "kind": "open_ended",
-      "language": "en",
-      "question": "What is the way to establish communication between\ndocker host and Linux host?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "Can you differentiate between Daemon Logging and\nContainer Logging?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
       "page_start": 16,
-      "page_end": 17,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "What is the way to establish communication between\ndocker host and Linux host?",
+      "page_end": 16
+    },
+    {
       "id": "docker-0028",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 28,
-      "content_hash": "48d35b7a5672529392aa6d3b07d8faa5d0d872fab00fa34bfd2c8d5a2407f1bb"
+      "kind": "open_ended",
+      "question": "What is the way to establish communication between\ndocker host and Linux host?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 16,
+      "page_end": 17
     },
     {
-      "source_label": "Q29",
-      "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "What is the best way of deleting a container?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 17,
-      "page_end": 17,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "intermediate",
-      "raw_text": "What is the best way of deleting a container?",
       "id": "docker-0029",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 29,
-      "content_hash": "915a3eeefb47c6c63487ad6e9574108f67573c16a2ce119962bc1eb3dda4342c"
-    },
-    {
-      "source_label": "Q30",
+      "kind": "open_ended",
+      "question": "What is the best way of deleting a container?",
       "section": "Intermediate",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can you tell the difference between CMD and ENTRYPOINT?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 17,
-      "page_end": 17,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
       "difficulty": "intermediate",
-      "raw_text": "Can you tell the difference between CMD and ENTRYPOINT?",
+      "page_start": 17,
+      "page_end": 17
+    },
+    {
       "id": "docker-0030",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 30,
-      "content_hash": "add3c1ca813df9bfa6b2bda6b7faeddaf4e14ccf36b10c5c663a5a331f9d8fc3"
+      "kind": "open_ended",
+      "question": "Can you tell the difference between CMD and ENTRYPOINT?",
+      "section": "Intermediate",
+      "difficulty": "intermediate",
+      "page_start": 17,
+      "page_end": 17
     },
     {
-      "source_label": "Q31",
-      "section": "Advanced",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Can we use JSON instead of YAML while developing docker-\ncompose file in Docker?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 17,
-      "page_end": 17,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "advanced",
-      "raw_text": "Can we use JSON instead of YAML while developing docker-\ncompose file in Docker?",
       "id": "docker-0031",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 31,
-      "content_hash": "807ff0793155c85f100f904be8950fe6a4724f36d57832ebb09304231e3ce544"
-    },
-    {
-      "source_label": "Q32",
-      "section": "Advanced",
       "kind": "open_ended",
-      "language": "en",
-      "question": "How many containers you can run in docker and what are\nthe factors influencing this limit?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "Can we use JSON instead of YAML while developing docker-\ncompose file in Docker?",
+      "section": "Advanced",
+      "difficulty": "advanced",
       "page_start": 17,
-      "page_end": 18,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "advanced",
-      "raw_text": "How many containers you can run in docker and what are\nthe factors influencing this limit?",
+      "page_end": 17
+    },
+    {
       "id": "docker-0032",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 32,
-      "content_hash": "a0f3ce2eb988d4847defab1aef7fb68732e34d2652682fc20f0314c22e40f01c"
+      "kind": "open_ended",
+      "question": "How many containers you can run in docker and what are\nthe factors influencing this limit?",
+      "section": "Advanced",
+      "difficulty": "advanced",
+      "page_start": 17,
+      "page_end": 18
     },
     {
-      "source_label": "Q33",
-      "section": "Advanced",
-      "kind": "open_ended",
-      "language": "en",
-      "question": "Describe the lifecycle of Docker Container?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 18,
-      "page_end": 18,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "advanced",
-      "raw_text": "Describe the lifecycle of Docker Container?",
       "id": "docker-0033",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 33,
-      "content_hash": "506d4e794cec32200c19ade82659710cdba386bc92f41ac341bbc3402c9e7e1f"
-    },
-    {
-      "source_label": "Q34",
-      "section": "Advanced",
       "kind": "open_ended",
-      "language": "en",
-      "question": "How to use docker for multiple application environments?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
+      "question": "Describe the lifecycle of Docker Container?",
+      "section": "Advanced",
+      "difficulty": "advanced",
       "page_start": 18,
-      "page_end": 19,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
-      "difficulty": "advanced",
-      "raw_text": "How to use docker for multiple application environments?",
-      "id": "docker-0034",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 34,
-      "content_hash": "04a27feb376b010106a7c59ae1cdd6bc808c39733ef73d2a9f17dfc0111c3145"
+      "page_end": 18
     },
     {
-      "source_label": "Q35",
-      "section": "Advanced",
+      "id": "docker-0034",
       "kind": "open_ended",
-      "language": "en",
-      "question": "How will you ensure that a container 1 runs before container\n2 while using docker compose?",
-      "choices": [],
-      "answer": null,
-      "explanation": null,
-      "answer_origin": null,
-      "answer_status": "missing",
-      "page_start": 19,
-      "page_end": 20,
-      "answer_page_start": null,
-      "answer_page_end": null,
-      "review_status": "needs_review",
-      "review_notes": "Answer removed at user request; question retained unchanged.",
+      "question": "How to use docker for multiple application environments?",
+      "section": "Advanced",
       "difficulty": "advanced",
-      "raw_text": "How will you ensure that a container 1 runs before container\n2 while using docker compose?",
+      "page_start": 18,
+      "page_end": 19
+    },
+    {
       "id": "docker-0035",
-      "topic_id": "docker",
-      "source_id": "docker-pdf",
-      "ordinal": 35,
-      "content_hash": "8611d895edb31bebf298d8ea7facc3a1c9135b440b998f34272cb91f62e28532"
+      "kind": "open_ended",
+      "question": "How will you ensure that a container 1 runs before container\n2 while using docker compose?",
+      "section": "Advanced",
+      "difficulty": "advanced",
+      "page_start": 19,
+      "page_end": 20
+    },
+    {
+      "id": "docker-command-001",
+      "kind": "command",
+      "question": "List all running containers.",
+      "commands": [
+        [
+          "docker",
+          "ps"
+        ],
+        [
+          "docker",
+          "container",
+          "ls"
+        ],
+        [
+          "docker",
+          "container",
+          "list"
+        ]
+      ],
+      "answers": [
+        "docker ps"
+      ]
+    },
+    {
+      "id": "docker-command-002",
+      "kind": "command",
+      "question": "List all containers, including stopped containers.",
+      "commands": [
+        [
+          "docker",
+          "ps"
+        ],
+        [
+          "docker",
+          "container",
+          "ls"
+        ],
+        [
+          "docker",
+          "container",
+          "list"
+        ]
+      ],
+      "options": [
+        {
+          "names": [
+            "-a",
+            "--all"
+          ],
+          "value": false
+        }
+      ],
+      "answers": [
+        "docker ps -a"
+      ]
+    },
+    {
+      "id": "docker-command-003",
+      "kind": "command",
+      "question": "List local images.",
+      "commands": [
+        [
+          "docker",
+          "images"
+        ],
+        [
+          "docker",
+          "image",
+          "ls"
+        ],
+        [
+          "docker",
+          "image",
+          "list"
+        ]
+      ],
+      "answers": [
+        "docker images"
+      ]
+    },
+    {
+      "id": "docker-command-004",
+      "kind": "command",
+      "question": "Pull the nginx:alpine image.",
+      "commands": [
+        [
+          "docker",
+          "pull"
+        ],
+        [
+          "docker",
+          "image",
+          "pull"
+        ]
+      ],
+      "answers": [
+        "docker pull nginx:alpine"
+      ]
+    },
+    {
+      "id": "docker-command-005",
+      "kind": "command",
+      "question": "Run nginx:alpine in detached mode, name the container web, and publish host port 8080 to container port 80. Put options before the image.",
+      "commands": [
+        [
+          "docker",
+          "run"
+        ],
+        [
+          "docker",
+          "container",
+          "run"
+        ]
+      ],
+      "options": [
+        {
+          "names": [
+            "-d",
+            "--detach"
+          ],
+          "value": false
+        },
+        {
+          "names": [
+            "--name"
+          ],
+          "value": true
+        },
+        {
+          "names": [
+            "-p",
+            "--publish"
+          ],
+          "value": true
+        }
+      ],
+      "answers": [
+        "docker run -d --name web -p 8080:80 nginx:alpine"
+      ]
+    },
+    {
+      "id": "docker-command-006",
+      "kind": "command",
+      "question": "Stop the container named web.",
+      "commands": [
+        [
+          "docker",
+          "stop"
+        ],
+        [
+          "docker",
+          "container",
+          "stop"
+        ]
+      ],
+      "answers": [
+        "docker stop web"
+      ]
+    },
+    {
+      "id": "docker-command-007",
+      "kind": "command",
+      "question": "Start the existing container named web.",
+      "commands": [
+        [
+          "docker",
+          "start"
+        ],
+        [
+          "docker",
+          "container",
+          "start"
+        ]
+      ],
+      "answers": [
+        "docker start web"
+      ]
+    },
+    {
+      "id": "docker-command-008",
+      "kind": "command",
+      "question": "Restart the container named web.",
+      "commands": [
+        [
+          "docker",
+          "restart"
+        ],
+        [
+          "docker",
+          "container",
+          "restart"
+        ]
+      ],
+      "answers": [
+        "docker restart web"
+      ]
+    },
+    {
+      "id": "docker-command-009",
+      "kind": "command",
+      "question": "Remove the stopped container named web.",
+      "commands": [
+        [
+          "docker",
+          "rm"
+        ],
+        [
+          "docker",
+          "container",
+          "rm"
+        ],
+        [
+          "docker",
+          "container",
+          "remove"
+        ]
+      ],
+      "answers": [
+        "docker rm web"
+      ]
+    },
+    {
+      "id": "docker-command-010",
+      "kind": "command",
+      "question": "Display the logs of the container named web.",
+      "commands": [
+        [
+          "docker",
+          "logs"
+        ],
+        [
+          "docker",
+          "container",
+          "logs"
+        ]
+      ],
+      "answers": [
+        "docker logs web"
+      ]
+    },
+    {
+      "id": "docker-command-011",
+      "kind": "command",
+      "question": "Follow the logs of the container named web.",
+      "commands": [
+        [
+          "docker",
+          "logs"
+        ],
+        [
+          "docker",
+          "container",
+          "logs"
+        ]
+      ],
+      "options": [
+        {
+          "names": [
+            "-f",
+            "--follow"
+          ],
+          "value": false
+        }
+      ],
+      "answers": [
+        "docker logs -f web"
+      ]
+    },
+    {
+      "id": "docker-command-012",
+      "kind": "command",
+      "question": "Open an interactive sh session in the running container named web. Put options before the container name.",
+      "commands": [
+        [
+          "docker",
+          "exec"
+        ],
+        [
+          "docker",
+          "container",
+          "exec"
+        ]
+      ],
+      "options": [
+        {
+          "names": [
+            "-i",
+            "--interactive"
+          ],
+          "value": false
+        },
+        {
+          "names": [
+            "-t",
+            "--tty"
+          ],
+          "value": false
+        }
+      ],
+      "answers": [
+        "docker exec -it web sh"
+      ]
+    },
+    {
+      "id": "docker-command-013",
+      "kind": "command",
+      "question": "Build an image from the current directory and tag it myapp:1.0. Put options before the build context.",
+      "commands": [
+        [
+          "docker",
+          "build"
+        ],
+        [
+          "docker",
+          "image",
+          "build"
+        ],
+        [
+          "docker",
+          "buildx",
+          "build"
+        ]
+      ],
+      "options": [
+        {
+          "names": [
+            "-t",
+            "--tag"
+          ],
+          "value": true
+        }
+      ],
+      "answers": [
+        "docker build -t myapp:1.0 ."
+      ]
+    },
+    {
+      "id": "docker-command-014",
+      "kind": "command",
+      "question": "Remove the local image named myapp:1.0.",
+      "commands": [
+        [
+          "docker",
+          "rmi"
+        ],
+        [
+          "docker",
+          "image",
+          "rm"
+        ],
+        [
+          "docker",
+          "image",
+          "remove"
+        ]
+      ],
+      "answers": [
+        "docker rmi myapp:1.0"
+      ]
+    },
+    {
+      "id": "docker-command-015",
+      "kind": "command",
+      "question": "Create a Docker volume named app-data using the default driver.",
+      "commands": [
+        [
+          "docker",
+          "volume",
+          "create"
+        ]
+      ],
+      "answers": [
+        "docker volume create app-data"
+      ]
+    },
+    {
+      "id": "docker-command-016",
+      "kind": "command",
+      "question": "List Docker volumes.",
+      "commands": [
+        [
+          "docker",
+          "volume",
+          "ls"
+        ],
+        [
+          "docker",
+          "volume",
+          "list"
+        ]
+      ],
+      "answers": [
+        "docker volume ls"
+      ]
+    },
+    {
+      "id": "docker-command-017",
+      "kind": "command",
+      "question": "Create a Docker network named app-net using the default driver.",
+      "commands": [
+        [
+          "docker",
+          "network",
+          "create"
+        ]
+      ],
+      "answers": [
+        "docker network create app-net"
+      ]
+    },
+    {
+      "id": "docker-command-018",
+      "kind": "command",
+      "question": "List Docker networks.",
+      "commands": [
+        [
+          "docker",
+          "network",
+          "ls"
+        ],
+        [
+          "docker",
+          "network",
+          "list"
+        ]
+      ],
+      "answers": [
+        "docker network ls"
+      ]
+    },
+    {
+      "id": "docker-command-019",
+      "kind": "command",
+      "question": "Connect the existing container named web to the existing network named app-net.",
+      "commands": [
+        [
+          "docker",
+          "network",
+          "connect"
+        ]
+      ],
+      "answers": [
+        "docker network connect app-net web"
+      ]
+    },
+    {
+      "id": "docker-command-020",
+      "kind": "command",
+      "question": "Copy ./config.json from the host to /tmp/config.json in the container named web.",
+      "commands": [
+        [
+          "docker",
+          "cp"
+        ],
+        [
+          "docker",
+          "container",
+          "cp"
+        ]
+      ],
+      "answers": [
+        "docker cp ./config.json web:/tmp/config.json"
+      ]
     }
+  ],
+  "references": [
+    "https://docs.docker.com/reference/cli/docker/container/",
+    "https://docs.docker.com/reference/cli/docker/image/",
+    "https://docs.docker.com/reference/cli/docker/volume/",
+    "https://docs.docker.com/reference/cli/docker/network/"
   ]
 }

@@ -1,5 +1,9 @@
 """Run: python -m unittest discover -s interview/tests -p 'test_*.py'"""
-import hashlib
+import contextlib
+import io
+import tempfile
+import shutil
+from unittest.mock import patch
 import importlib.util
 import json
 from pathlib import Path
@@ -9,41 +13,90 @@ import sys
 
 INTERVIEW_DIR=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(INTERVIEW_DIR/'scripts'))
-from paths import PROJECT_DIR, DATABASE_PATH, QUESTIONS_DIR, load_catalog
+from paths import DATABASE_PATH, QUESTIONS_DIR, load_active_topics
 spec=importlib.util.spec_from_file_location('bank_build',INTERVIEW_DIR/'scripts'/'build.py')
 build=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
 
-class ParserTests(unittest.TestCase):
-    def test_choices_do_not_treat_combination_as_single_correct(self):
-        row=build.record('nlp','Q2','', 'Which?\na. First\nb. Second\nc. Third',
-                         'b) and c)',1,1,'source')
-        self.assertEqual(row['kind'],'multiple_choice')
-        self.assertTrue(all(c['is_correct'] is None for c in row['choices']))
+class RebuildTests(unittest.TestCase):
+    def test_rebuild_preserves_commands_and_produces_stable_unified_bank(self):
+        original = json.loads((QUESTIONS_DIR/'docker.json').read_text())
+        commands = [q for q in original['questions'] if q['kind'] == 'command']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            questions = root/'questions'
+            questions.mkdir()
+            (questions/'docker.json').write_text(json.dumps(original))
+            shutil.copyfile(DATABASE_PATH, root/'bank.sqlite3')
+            database_before = (root/'bank.sqlite3').read_bytes()
+            original_open = Path.open
+            original_connect = sqlite3.connect
 
-    def test_short_choice_key_is_an_answer(self):
-        row=build.record('nlp','Q2','', 'Which?\na. First\nb. Second', 'b)',1,1,'source')
-        self.assertEqual(row['answer_status'],'source_unverified')
-        self.assertEqual([c['label'] for c in row['choices'] if c['is_correct']],['b'])
+            def archive_not_available(path, *args, **kwargs):
+                if path.is_relative_to(INTERVIEW_DIR/'sources'):
+                    raise AssertionError('The source archive must not be accessed')
+                return original_open(path, *args, **kwargs)
 
-    def test_linear_algebra_pairs_by_chapter_not_just_number(self):
-        pages=[{'text':''} for _ in range(8)]+[{'text':
-            '1.2. Exercises\n(1) First question\n1.4. Answers to Odd-Numbered Exercises\n(1) First answer\n'
-            '2.2. Exercises\n(1) Second question\n2.4. Answers to Odd-Numbered Exercises\n(1) Second answer'}]
-        rows=build.parse_linear(pages)
-        self.assertEqual([r['answer'] for r in rows],['First answer','Second answer'])
+            def connect_without_source_pages(*args, **kwargs):
+                db = original_connect(*args, **kwargs)
+                db.set_authorizer(lambda action, table, *unused:
+                                  sqlite3.SQLITE_DENY if action == sqlite3.SQLITE_READ
+                                  and table == 'source_pages' else sqlite3.SQLITE_OK)
+                return db
+            with patch.multiple(build, QUESTIONS_DIR=questions,
+                                DATABASE_PATH=root/'bank.sqlite3', REPORT_PATH=root/'report.json'), \
+                    patch.object(Path, 'open', archive_not_available), \
+                    patch.object(sqlite3, 'connect', connect_without_source_pages):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    build.build()
+                    first = (questions/'docker.json').read_bytes()
+                    build.build()
+                self.assertEqual(first, (questions/'docker.json').read_bytes())
+            self.assertEqual(database_before, (root/'bank.sqlite3').read_bytes())
+            rebuilt = json.loads(first)
+            self.assertEqual(len(rebuilt['questions']), 55)
+            self.assertEqual([q for q in rebuilt['questions'] if q['kind'] == 'command'], commands)
+            index = json.loads((questions/'index.json').read_text())
+            self.assertEqual(index['topics'][0]['question_count'], 55)
+            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 35)
 
-    def test_probability_pairs_only_within_same_exam(self):
-        pages=[{'text':'QUESTI0N 4\nFirst question', 'native_text':'November 2008'},
-               {'text':'QUESTION/VRAAG 4\nFirst solution','native_text':''},
-               {'text':'QUESTION 4\nSecond question','native_text':'November 2009'},
-               {'text':'QUESTION 4\nSecond solution','native_text':''}]
-        rows=build.parse_probability(pages)
-        self.assertEqual(len(rows),2)
-        self.assertIn('First solution',rows[0]['answer'])
-        self.assertIn('Second solution',rows[1]['answer'])
-        self.assertEqual(rows[1]['answer_page_start'],4)
+    def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            database = root/'bank.sqlite3'
+            shutil.copyfile(DATABASE_PATH, database)
+            with sqlite3.connect(database) as db:
+                db.execute("UPDATE questions SET question='Edited in SQLite?' WHERE id='docker-0001'")
+            before = database.read_bytes()
+            overrides = root/'overrides.json'
+            overrides.write_text(json.dumps({'topics': {}, 'questions': {
+                'docker-0002': {'question': 'Presentation override?'}}}))
+            with patch.multiple(build, QUESTIONS_DIR=root/'questions', DATABASE_PATH=database,
+                                OVERRIDES_PATH=overrides, REPORT_PATH=root/'report.json'):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    build.build()
+            questions = json.loads((root/'questions/docker.json').read_text())['questions']
+            self.assertEqual(questions[0]['question'], 'Edited in SQLite?')
+            self.assertEqual(questions[1]['question'], 'Presentation override?')
+            self.assertEqual(database.read_bytes(), before)
+
+    def test_missing_database_is_not_created(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory)/'missing.sqlite3'
+            with patch.object(build, 'DATABASE_PATH', database):
+                with self.assertRaisesRegex(ValueError, 'Database not found'):
+                    build.build()
+            self.assertFalse(database.exists())
+
+    def test_unknown_topic_does_not_write_exports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            questions = Path(directory)/'questions'
+            with patch.multiple(build, QUESTIONS_DIR=questions), \
+                    patch.object(build, 'load_active_topics', return_value=['docker', 'unknown']):
+                with self.assertRaisesRegex(ValueError, 'Topic is not present in SQLite'):
+                    build.build()
+            self.assertFalse(questions.exists())
 
 
 class DatabaseTests(unittest.TestCase):
@@ -55,21 +108,20 @@ class DatabaseTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.db.close()
 
-    def test_integrity_and_source_fingerprints(self):
+    def test_integrity_and_source_metadata(self):
         self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
         self.assertEqual(self.db.execute('PRAGMA foreign_key_check').fetchall(),[])
         for s in self.db.execute('SELECT * FROM sources'):
-            path=PROJECT_DIR/s['path']
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),s['sha256'])
+            self.assertRegex(s['sha256'], r'^[0-9a-f]{64}$')
             self.assertEqual(self.db.execute('SELECT COUNT(*) FROM source_pages WHERE source_id=?',
                                            (s['id'],)).fetchone()[0],s['page_count'])
 
-    def test_catalog_topics_have_questions(self):
+    def test_active_topics_have_questions(self):
         counts=dict(self.db.execute('SELECT topic_id,COUNT(*) FROM questions GROUP BY topic_id'))
-        self.assertEqual(set(counts),{s['id'] for s in load_catalog()['sources']})
+        self.assertEqual(set(counts),set(load_active_topics()))
         self.assertTrue(all(n>0 for n in counts.values()))
         # Documentary counts for complete interview collections; detect TOC/list pollution.
-        for topic,n in [('aws',250),('computer-vision',140),('llm',151),('docker',35),('oop',25)]:
+        for topic,n in [('docker',35)]:
             self.assertEqual(counts[topic],n,topic)
 
     def test_answer_page_references_are_valid(self):
@@ -78,26 +130,30 @@ class DatabaseTests(unittest.TestCase):
         for r in rows:
             self.assertTrue(1<=r['page_start']<=r['page_end']<=r['page_count'],r['id'])
 
-    def test_oop_answer_order(self):
-        row=self.db.execute("SELECT answer FROM question_bank WHERE topic_id='oop' AND source_label='Q7'").fetchone()
-        self.assertTrue(row[0].startswith('Method overriding is'))
-        row=self.db.execute("SELECT answer FROM question_bank WHERE topic_id='oop' AND source_label='Q23'").fetchone()
-        self.assertTrue(row[0].startswith('Encapsulation involves'))
+    def test_only_docker_data_remains(self):
+        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker'})
+        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'index.json'})
+        self.assertFalse((INTERVIEW_DIR/'data/extracted').exists())
+        self.assertFalse((INTERVIEW_DIR/'data/practice').exists())
+        overrides = json.loads((INTERVIEW_DIR/'data/overrides.json').read_text())
+        self.assertTrue(set(overrides['topics']) == {'docker'})
 
     def test_docker_keeps_questions_without_answers(self):
         data=json.loads((QUESTIONS_DIR/'docker.json').read_text())
-        cache=json.loads((INTERVIEW_DIR/'data/extracted/docker.json').read_text())
-        original=build.parse_numbered('docker',cache['pages'])
-        self.assertEqual([q['question'] for q in data['questions']],
+        original=self.db.execute("SELECT question FROM questions WHERE topic_id='docker' ORDER BY ordinal").fetchall()
+        self.assertEqual(len(data['questions']), 55)
+        self.assertEqual(len({q['id'] for q in data['questions']}), 55)
+        theory = [q for q in data['questions'] if q['kind'] != 'command']
+        self.assertEqual([q['question'] for q in theory],
                          [q['question'] for q in original])
-        for q in data['questions']:
-            self.assertIsNone(q['answer'])
-            self.assertIsNone(q['explanation'])
+        for q in theory:
+            self.assertIsNone(q.get('answer'))
+            self.assertIsNone(q.get('explanation'))
             self.assertNotIn('source_answer',q)
-            self.assertEqual(q['raw_text'],q['question'])
-            self.assertEqual(q['answer_status'],'missing')
-            self.assertIsNone(q['answer_page_start'])
-            self.assertIsNone(q['answer_page_end'])
+            self.assertNotIn('answer_status', q)
+            self.assertIsNone(q.get('answer_page_start'))
+            self.assertIsNone(q.get('answer_page_end'))
         self.assertEqual(self.db.execute('''SELECT COUNT(*) FROM answers a
             JOIN questions q ON q.id=a.question_id WHERE q.topic_id='docker' ''').fetchone()[0],0)
         self.assertEqual(self.db.execute('''SELECT COUNT(*) FROM questions
@@ -110,10 +166,12 @@ class DatabaseTests(unittest.TestCase):
         for t in self.db.execute('SELECT id FROM topics'):
             data=json.loads((QUESTIONS_DIR/(t[0]+'.json')).read_text())
             for q in data['questions']:
+                if q['kind'] == 'command':
+                    continue
                 row=self.db.execute('SELECT * FROM question_bank WHERE id=?',(q['id'],)).fetchone()
                 self.assertEqual(q['question'],row['question'])
-                self.assertEqual(q['answer'],row['answer'])
-                self.assertEqual(q['answer_status'],row['answer_status'])
+                self.assertEqual(q.get('answer'),row['answer'])
+                self.assertEqual(q.get('answer_status', 'missing'),row['answer_status'])
                 count+=1
         self.assertEqual(count,self.db.execute('SELECT COUNT(*) FROM questions').fetchone()[0])
 
