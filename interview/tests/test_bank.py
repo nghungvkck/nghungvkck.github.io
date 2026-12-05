@@ -84,6 +84,27 @@ class DatabaseTests(unittest.TestCase):
         row=self.db.execute("SELECT answer FROM question_bank WHERE topic_id='oop' AND source_label='Q23'").fetchone()
         self.assertTrue(row[0].startswith('Encapsulation involves'))
 
+    def test_docker_keeps_questions_without_answers(self):
+        data=json.loads((QUESTIONS_DIR/'docker.json').read_text())
+        cache=json.loads((INTERVIEW_DIR/'data/extracted/docker.json').read_text())
+        original=build.parse_numbered('docker',cache['pages'])
+        self.assertEqual([q['question'] for q in data['questions']],
+                         [q['question'] for q in original])
+        for q in data['questions']:
+            self.assertIsNone(q['answer'])
+            self.assertIsNone(q['explanation'])
+            self.assertNotIn('source_answer',q)
+            self.assertEqual(q['raw_text'],q['question'])
+            self.assertEqual(q['answer_status'],'missing')
+            self.assertIsNone(q['answer_page_start'])
+            self.assertIsNone(q['answer_page_end'])
+        self.assertEqual(self.db.execute('''SELECT COUNT(*) FROM answers a
+            JOIN questions q ON q.id=a.question_id WHERE q.topic_id='docker' ''').fetchone()[0],0)
+        self.assertEqual(self.db.execute('''SELECT COUNT(*) FROM questions
+            WHERE topic_id='docker' AND raw_text != question''').fetchone()[0],0)
+        self.assertTrue(all(not r[0].strip() for r in self.db.execute(
+            "SELECT answer FROM question_search WHERE topic_id='docker'")))
+
     def test_json_matches_database(self):
         count=0
         for t in self.db.execute('SELECT id FROM topics'):

@@ -7,8 +7,8 @@
   "questions": 1682,
   "duplicate_content_groups": 114,
   "answer_status": {
-    "source_unverified": 1410,
-    "missing": 260,
+    "source_unverified": 1375,
+    "missing": 295,
     "incomplete": 12
   },
   "by_topic": [
@@ -83,7 +83,7 @@
       "collection_year": 2026,
       "question_count": 35,
       "answer_status": {
-        "source_unverified": 35
+        "missing": 35
       }
     },
     {

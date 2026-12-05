@@ -33,7 +33,7 @@ Dự án này là một trang web tĩnh (Static Web) hoàn toàn không sử d�
 
 Cập nhật ngày **05/12/2026**: đã nhập 10 PDF trong `interview/sources/` gồm `AWS.pdf`, `CV.pdf`, `DS.pdf`, `LLM.pdf`, `Linalg_pdf.pdf`, `NLP.pdf`, `RL.pdf`, `docker.pdf`, `oop.pdf` và `statistical_probability.pdf`.
 
-Ngân hàng hiện có **1.682 câu hỏi/bài tập**, trong đó **1.422 mục có đáp án hoặc gợi ý** từ tài liệu. Xem [danh sách nguồn đã nhập](./interview/README.md#danh-sách-nguồn-đã-nhập) để đối chiếu tên file, chủ đề, số trang và số câu của từng nguồn.
+Ngân hàng hiện có **1.682 câu hỏi/bài tập**, trong đó **1.387 mục có đáp án hoặc gợi ý** từ tài liệu. Xem [danh sách nguồn đã nhập](./interview/README.md#danh-sách-nguồn-đã-nhập) để đối chiếu tên file, chủ đề, số trang và số câu của từng nguồn.
 
 Khi có thêm PDF, làm theo [hướng dẫn thêm hoặc thay file câu hỏi](./interview/README.md#khi-thêm-hoặc-thay-file-câu-hỏi). Bộ nhập dùng danh sách nguồn khai báo trong `interview/sources/catalog.json`; thêm file vào thư mục chưa tự động cập nhật cơ sở dữ liệu.
 

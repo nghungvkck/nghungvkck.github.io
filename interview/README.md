@@ -2,7 +2,7 @@
 
 Cơ sở dữ liệu lấy nội dung từ **10 PDF trong `sources/`**, mỗi PDF tương ứng một chủ đề. Dùng làm nguồn cho bài ôn tập, flashcard, chọn câu hỏi ngẫu nhiên và các bài phỏng vấn sau này.
 
-Lần nhập đầu gồm **1.682 câu hỏi/bài tập từ 741 trang PDF**: 1.422 mục có đáp án hoặc gợi ý (12 mục chưa đầy đủ), 260 bài Đại số tuyến tính thiếu đáp án trong tài liệu. Đáp án nguồn chưa được kiểm chứng. Thống kê hiện hành nằm trong `reports/import-report.json`.
+Hiện có **1.682 câu hỏi/bài tập từ 741 trang PDF**: 1.387 mục có đáp án hoặc gợi ý (12 mục chưa đầy đủ), 260 bài Đại số tuyến tính thiếu đáp án trong tài liệu và 35 câu Docker đã xóa đáp án theo yêu cầu. Đáp án nguồn chưa được kiểm chứng. Thống kê hiện hành nằm trong `reports/import-report.json`.
 
 **2026 là năm bộ sưu tập của blog**, không phải năm xuất bản của mọi PDF. Ví dụ tài liệu Đại số tuyến tính ghi phiên bản 2014; tài liệu Xác suất gồm đề thi 2008–2017. Câu hỏi, đáp án được giữ bằng tiếng Anh như tài liệu gốc.
 
@@ -49,10 +49,10 @@ Cập nhật ngày **05/12/2026**. Các đường dẫn PDF bên dưới là ngu
 | [Linalg_pdf.pdf](sources/Linalg_pdf.pdf) | Đại số tuyến tính / `linear-algebra` | 196 | 397 | 137 | 260 bài chưa có đáp án trong nguồn |
 | [NLP.pdf](sources/NLP.pdf) | NLP / `nlp` | 23 | 98 | 98 | Tài liệu có tiêu đề Top 100 NLP Questions; trích được 98 mục, nguồn không có số Q47 và Q59 |
 | [RL.pdf](sources/RL.pdf) | Reinforcement Learning / `reinforcement-learning` | 62 | 113 | 113 | 11 đáp án/gợi ý chưa đầy đủ |
-| [docker.pdf](sources/docker.pdf) | Docker / `docker` | 21 | 35 | 35 | Loại mục lục lặp và mục Conclusion khỏi câu hỏi |
+| [docker.pdf](sources/docker.pdf) | Docker / `docker` | 21 | 35 | 0 | Chỉ giữ câu hỏi; đã xóa toàn bộ đáp án qua override |
 | [oop.pdf](sources/oop.pdf) | OOP / `oop` | 14 | 25 | 25 | 1 đáp án chưa đầy đủ |
 | [statistical_probability.pdf](sources/statistical_probability.pdf) | Xác suất và thống kê / `probability-statistics` | 71 | 42 | 42 | OCR; ghép nhóm câu hỏi và hướng dẫn chấm theo kỳ thi |
-| **Tổng** | **10 nguồn / 10 chủ đề** | **741** | **1.682** | **1.422** | **12 đáp án/gợi ý chưa đầy đủ; 260 mục thiếu đáp án** |
+| **Tổng** | **10 nguồn / 10 chủ đề** | **741** | **1.682** | **1.387** | **12 đáp án/gợi ý chưa đầy đủ; 295 mục thiếu đáp án** |
 
 Mỗi dòng tương ứng với `data/extracted/<ID>.json` và `data/questions/<ID>.json`. Thông tin nhận diện phiên bản PDF nằm trong bảng `sources` và trường `source` của JSON: `path`, `sha256`, `page_count`, `extraction_method`. Có thể dùng SHA-256 để phân biệt file đã nhập với một bản PDF cùng tên nhưng nội dung mới. Danh sách trên ghi nhận nguồn file cục bộ; chưa có danh mục URL tải gốc đầy đủ cho từng tài liệu.
 
@@ -99,13 +99,9 @@ Không cần chạy backend để giữ dữ liệu này trong blog. SQLite ph�
 
 ### Làm bài trên website
 
-Mở [trang Interview](../interview.html) qua HTTP hoặc GitHub Pages, chọn một hoặc nhiều nguồn rồi bắt đầu bài 30 câu. Trang dùng JSON xuất từ cơ sở dữ liệu, tự chấm theo thang 10 sau khi trả lời đủ; cho xem lại đáp án và PDF nguồn. Câu thiếu đáp án, đáp án chưa đầy đủ và trắc nghiệm chưa xác định được khóa đúng được bỏ qua. Câu tự luận được chuyển thành lựa chọn đáp án với phương án nhiễu từ cùng chủ đề; câu trắc nghiệm có khóa rõ ràng giữ lựa chọn gốc. Những nguồn ít câu (như OOP) cần chọn kèm nguồn khác.
+Mở [trang Interview](../interview.html) qua HTTP hoặc GitHub Pages, bấm một chủ đề để xem toàn bộ câu hỏi theo thứ tự nguồn. Trang chỉ hiển thị câu hỏi, không có chức năng làm bài trắc nghiệm hoặc chấm điểm. Hiện chỉ kết nối chủ đề Docker; các chủ đề khác tạm ngắt khỏi giao diện nhưng vẫn giữ dữ liệu.
 
-Logic tạo đề/chấm điểm nằm trong `../js/interview-core.mjs`, giao diện trong `../js/interview.js` và `../css/interview.css`. Sau khi build lại dữ liệu, trang dùng JSON mới trong lần tải tiếp theo. Kiểm tra logic bài thi bằng:
-
-```bash
-rtk proxy node --test interview/tests/test_quiz.mjs
-```
+Giao diện nằm trong `../js/interview.js` và `../css/interview.css`. Danh sách chủ đề được giới hạn bởi `ENABLED_TOPIC_IDS` trong JavaScript. Câu hỏi được tải từ JSON của chủ đề khi bấm chọn, bao gồm cả câu chưa có đáp án.
 
 ### Tra cứu bằng dòng lệnh
 
@@ -201,7 +197,7 @@ Không sửa trực tiếp SQLite hoặc JSON sinh ra nếu muốn giữ sửa �
 }
 ```
 
-Chỉ đặt `verified` và `reviewed` sau khi kiểm chứng. Ví dụ trên minh họa định dạng, không phải yêu cầu duyệt tự động. Khi thay đáp án, JSON vẫn lưu `source_answer` để đối chiếu đáp án gốc; văn bản nguồn luôn còn trong `data/extracted/` và `source_pages`.
+Chỉ đặt `verified` và `reviewed` sau khi kiểm chứng. Ví dụ trên minh họa định dạng, không phải yêu cầu duyệt tự động. Khi thay đáp án, JSON vẫn lưu `source_answer` để đối chiếu đáp án gốc; văn bản nguồn luôn còn trong `data/extracted/` và `source_pages`. Để xóa đáp án khỏi dữ liệu câu hỏi, đặt `"answer": null` trong override; bộ build sẽ bỏ cả `source_answer`, lời giải thích, khóa đúng của lựa chọn và đáp án trong `raw_text`, đồng thời đặt trạng thái `missing`. PDF và cache nguồn vẫn được giữ để đối chiếu.
 
 Tạo lại cơ sở dữ liệu từ bản trích xuất đã lưu, không cần thư viện bên ngoài:
 

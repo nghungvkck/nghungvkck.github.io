@@ -453,6 +453,13 @@ def build(cache):
                     row['answer_origin']='editorial'
                     row['answer_status']='source_unverified' if changes['answer'] else 'missing'
                 row.update(changes)
+                if 'answer' in changes and not changes['answer']:
+                    row.pop('source_answer',None)
+                    row.update(answer=None,explanation=None,answer_origin=None,
+                               answer_status='missing',answer_page_start=None,
+                               answer_page_end=None,raw_text=row['question'])
+                    for choice in row['choices']:
+                        choice['is_correct']=None
                 if row['answer'] and row['answer_page_start'] is None:
                     row['answer_page_start']=row['page_start']
                     row['answer_page_end']=row['page_end']

@@ -29,13 +29,20 @@ test('uses source answers and only in-topic answers as generated distractors', (
     }
 });
 
-test('makes 30 distinct questions and represents every selected source', () => {
+test('makes 30 distinct questions and represents every eligible selected source', () => {
     for (let run = 0; run < 20; run++) {
         const quiz = createQuiz(banks);
         assert.equal(quiz.length, 30);
         assert.equal(new Set(quiz.map(q => q.fingerprint)).size, 30);
-        assert.equal(new Set(quiz.map(q => q.topicId)).size, banks.length);
+        assert.equal(new Set(quiz.map(q => q.topicId)).size, banks.filter(bank => bank.length > 0).length);
     }
+});
+
+test('Docker questions without answers are excluded from automatic quizzes', () => {
+    const docker = banks[index.topics.findIndex(t => t.id === 'docker')];
+    assert.equal(docker.length, 0);
+    assert.throws(() => createQuiz([docker]), /30/);
+    assert.ok(createQuiz(banks).every(q => q.topicId !== 'docker'));
 });
 
 test('single NLP and LLM sources and their combination work independently', () => {
