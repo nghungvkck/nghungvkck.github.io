@@ -24,6 +24,7 @@ class RebuildTests(unittest.TestCase):
     def test_rebuild_preserves_authored_exercises_and_produces_stable_unified_bank(self):
         original = json.loads((QUESTIONS_DIR/'docker.json').read_text())
         original_cv = json.loads((QUESTIONS_DIR/'cv.json').read_text())
+        original_aws = json.loads((QUESTIONS_DIR/'aws.json').read_text())
         authored = [q for q in original['questions'] if q['kind'] in ('command', 'code_reading')]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -31,6 +32,7 @@ class RebuildTests(unittest.TestCase):
             questions.mkdir()
             (questions/'docker.json').write_text(json.dumps(original))
             (questions/'cv.json').write_text(json.dumps(original_cv))
+            (questions/'aws.json').write_text(json.dumps(original_aws))
             shutil.copyfile(DATABASE_PATH, root/'bank.sqlite3')
             database_before = (root/'bank.sqlite3').read_bytes()
             original_open = Path.open
@@ -55,9 +57,11 @@ class RebuildTests(unittest.TestCase):
                     build.build()
                     first = (questions/'docker.json').read_bytes()
                     first_cv = (questions/'cv.json').read_bytes()
+                    first_aws = (questions/'aws.json').read_bytes()
                     build.build()
                 self.assertEqual(first, (questions/'docker.json').read_bytes())
                 self.assertEqual(first_cv, (questions/'cv.json').read_bytes())
+                self.assertEqual(first_aws, (questions/'aws.json').read_bytes())
             self.assertEqual(database_before, (root/'bank.sqlite3').read_bytes())
             rebuilt = json.loads(first)
             self.assertEqual(len(rebuilt['questions']), 95)
@@ -67,7 +71,9 @@ class RebuildTests(unittest.TestCase):
             self.assertEqual(index['topics'][0]['question_count'], 95)
             self.assertEqual(json.loads(first_cv), original_cv)
             self.assertEqual(index['topics'][1]['question_count'], 90)
-            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 95)
+            self.assertEqual(json.loads(first_aws), original_aws)
+            self.assertEqual(index['topics'][2]['question_count'], 120)
+            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 195)
 
     def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -129,7 +135,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(set(counts),set(load_active_topics()))
         self.assertTrue(all(n>0 for n in counts.values()))
         # Documentary counts for complete interview collections; detect TOC/list pollution.
-        for topic,n in [('docker',35), ('cv',60)]:
+        for topic,n in [('docker',35), ('cv',60), ('aws',100)]:
             self.assertEqual(counts[topic],n,topic)
 
     def test_answer_page_references_are_valid(self):
@@ -139,9 +145,9 @@ class DatabaseTests(unittest.TestCase):
             self.assertTrue(1<=r['page_start']<=r['page_end']<=r['page_count'],r['id'])
 
     def test_only_enabled_topic_data_remains(self):
-        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv'})
-        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv'})
-        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'index.json'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv', 'aws'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv', 'aws'})
+        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'aws.json', 'index.json'})
         self.assertFalse((INTERVIEW_DIR/'data/extracted').exists())
         self.assertFalse((INTERVIEW_DIR/'data/practice').exists())
         overrides = json.loads((INTERVIEW_DIR/'data/overrides.json').read_text())
@@ -198,6 +204,55 @@ class DatabaseTests(unittest.TestCase):
         count=self.db.execute('SELECT COUNT(*) FROM question_search').fetchone()[0]
         self.assertEqual(count,self.db.execute('SELECT COUNT(*) FROM questions').fetchone()[0])
         self.assertGreater(self.db.execute("SELECT COUNT(*) FROM question_search WHERE question_search MATCH 'docker'").fetchone()[0],0)
+
+    def test_aws_has_editorial_mcqs_with_source_provenance_and_boto3_exercises(self):
+        import hashlib
+        from collections import Counter
+        data = json.loads((QUESTIONS_DIR/'aws.json').read_text())
+        self.assertEqual(len(data['questions']), 120)
+        self.assertEqual(len({q['id'] for q in data['questions']}), 120)
+        mcqs, exercises = data['questions'][:100], data['questions'][100:]
+        audit = json.loads((INTERVIEW_DIR/'reports/aws-editorial-review.json').read_text())
+        self.assertEqual(len(audit['questions']), 100)
+        labels = []
+        source_numbers = []
+        for index, q in enumerate(mcqs, 1):
+            self.assertEqual(q['id'], f'aws-{index:04d}')
+            self.assertEqual(q['kind'], 'multiple_choice')
+            self.assertEqual([c['label'] for c in q['choices']], list('abcd'))
+            self.assertEqual(len({c['text'] for c in q['choices']}), 4)
+            self.assertTrue(all(c['is_correct'] in (0, 1) for c in q['choices']))
+            correct = [c for c in q['choices'] if c['is_correct'] == 1]
+            self.assertEqual(len(correct), 1)
+            self.assertEqual(correct[0]['text'], q['answer'])
+            labels.append(correct[0]['label'])
+            self.assertTrue(q['explanation'].strip())
+            self.assertEqual(q['answer_origin'], 'editorial')
+            self.assertEqual(q['answer_status'], 'verified')
+            row = self.db.execute('SELECT * FROM questions WHERE id=?', (q['id'],)).fetchone()
+            source_numbers.append(int(row['source_label'][1:]))
+            self.assertTrue(row['raw_text'].startswith(row['source_label']+')'))
+            self.assertTrue(1 <= q['page_start'] <= q['page_end'] <= 37)
+            self.assertEqual(row['content_hash'], hashlib.sha256(q['question'].encode()).hexdigest())
+            notes = json.loads(row['review_notes'])
+            self.assertTrue(notes['references'])
+            self.assertTrue(all(url in data['references'] for url in notes['references']))
+            self.assertEqual(audit['questions'][index-1]['source_label'], row['source_label'])
+            search = self.db.execute('SELECT question,answer FROM question_search WHERE question_id=?', (q['id'],)).fetchone()
+            self.assertEqual(tuple(search), (q['question'], q['answer']))
+        self.assertEqual(source_numbers, sorted(set(source_numbers)))
+        self.assertEqual(Counter(labels), dict.fromkeys('abcd', 25))
+        self.assertEqual(len({q['code'] for q in exercises}), 20)
+        self.assertTrue({'S3', 'DynamoDB', 'SQS', 'EC2', 'Lambda', 'STS', 'KMS', 'RDS'} <= {q['section'] for q in exercises})
+        for index, q in enumerate(exercises, 1):
+            self.assertEqual(q['id'], f'aws-code-{index:04d}')
+            self.assertEqual(q['kind'], 'code_reading')
+            self.assertEqual(q['language'], 'python')
+            self.assertTrue(q['question'].strip())
+            ast.parse(q['code'])
+            self.assertIn('import boto3', q['code'])
+            for key in ('answer', 'answers', 'choices', 'grading'):
+                self.assertNotIn(key, q)
 
     def test_cv_has_sixty_source_questions_and_thirty_ungraded_python_exercises(self):
         data = json.loads((QUESTIONS_DIR/'cv.json').read_text())

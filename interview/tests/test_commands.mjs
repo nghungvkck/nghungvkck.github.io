@@ -87,7 +87,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
     try {
         await import('../../js/interview.js');
         await new Promise(resolve => setImmediate(resolve));
-        assert.equal(get('topic-list').children.length, 2);
+        assert.equal(get('topic-list').children.length, 3);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
         assert.equal(get('question-list').children.length, 1);
@@ -274,6 +274,56 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         assert.notEqual(cvJump(60).children[2], cvInput);
         const freshRadio = cvJump(0).children[0].children[0].children[1].children[0];
         assert.ok(!freshRadio.checked);
+        // AWS has editorial MCQs and ungraded Boto3 coding exercises.
+        await get('topic-list').children[2].events.click();
+        assert.equal(get('questions-title').textContent, 'AWS');
+        assert.equal(get('question-count').textContent, '120 questions');
+        assert.equal(buttons().length, 120);
+        assert.equal(get('question-navigation').children.length, 2);
+        const aws = JSON.parse(fs.readFileSync(new URL('../data/questions/aws.json', import.meta.url))).questions;
+        const awsJump = index => {
+            buttons()[index].events.click();
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 120`);
+            return get('question-list').children[0];
+        };
+        for (let index = 0; index < 100; index++) {
+            const item = awsJump(index);
+            assert.equal(item.className, 'multiple-choice-question');
+            const [form] = item.children;
+            const [fieldset, feedback] = form.children;
+            assert.equal(feedback.textContent, '');
+            const radios = fieldset.children.slice(1).map(label => label.children[0]);
+            assert.equal(radios.length, 4);
+            const wrong = aws[index].choices.findIndex(c => c.is_correct === 0);
+            const correct = aws[index].choices.findIndex(c => c.is_correct === 1);
+            radios[wrong].checked = true;
+            form.events.change();
+            assert.equal(feedback.textContent, 'Incorrect. Try again.');
+            radios[wrong].checked = false;
+            radios[correct].checked = true;
+            form.events.change();
+            assert.equal(feedback.textContent, 'Correct.');
+            awsJump(100);
+            assert.equal(awsJump(index), item);
+            assert.equal(radios[correct].checked, true);
+        }
+        for (let index = 100; index < 120; index++) {
+            const [label, snippet, textarea] = awsJump(index).children;
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.tagName, 'textarea');
+            assert.equal(snippet.children[0].textContent, aws[index].code);
+            assert.equal(snippet.children[0].className, 'language-python');
+            assert.ok(snippet.children[0].children.some(child => child.tagName === 'span'));
+        }
+        assert.equal(get('next-question').disabled, true);
+        const awsInput = awsJump(100).children[2];
+        awsInput.value = 'Use an instance role';
+        awsJump(0);
+        assert.equal(awsJump(100).children[2].value, 'Use an instance role');
+        await get('topic-list').children[2].events.click();
+        assert.equal(awsJump(100).children[2].value, '');
+        const awsRadio = awsJump(0).children[0].children[0].children[1].children[0];
+        assert.ok(!awsRadio.checked);
         // Switching back keeps the Docker renderer and its bank intact.
         await get('topic-list').children[0].events.click();
         assert.equal(get('question-count').textContent, '95 questions');

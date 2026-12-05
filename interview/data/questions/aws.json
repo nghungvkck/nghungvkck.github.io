@@ -1,0 +1,3784 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "aws",
+    "name": "AWS",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "aws-pdf",
+    "topic_id": "aws",
+    "path": "interview/sources/AWS.pdf",
+    "sha256": "22240492c993e2b4a3938bb3ed15be755b2dfb2e0600c37a020105f2a5295825",
+    "page_count": 37,
+    "extraction_method": "pypdf"
+  },
+  "questions": [
+    {
+      "id": "aws-0001",
+      "kind": "multiple_choice",
+      "question": "What is AWS?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A single SQL engine",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A source control tool",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "A desktop operating system",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A platform of on-demand cloud services",
+          "is_correct": 1
+        }
+      ],
+      "answer": "A platform of on-demand cloud services",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "AWS offers compute, storage, networking and other cloud services."
+    },
+    {
+      "id": "aws-0002",
+      "kind": "multiple_choice",
+      "question": "Which AWS service supplies virtual servers?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Route 53",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "S3",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "EC2",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "SNS",
+          "is_correct": 0
+        }
+      ],
+      "answer": "EC2",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "EC2 instances are virtual servers."
+    },
+    {
+      "id": "aws-0003",
+      "kind": "multiple_choice",
+      "question": "Which half of an EC2 SSH key pair must the user keep secret?",
+      "section": "Compute",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Public key",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Security group ID",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Instance ID",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Private key",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Private key",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "The private key authenticates the user; the public key can be installed on the instance."
+    },
+    {
+      "id": "aws-0004",
+      "kind": "multiple_choice",
+      "question": "What storage model does S3 provide?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A POSIX filesystem",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Object storage",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Raw block devices",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Relational tables",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Object storage",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "S3 stores objects identified by keys within buckets."
+    },
+    {
+      "id": "aws-0005",
+      "kind": "multiple_choice",
+      "question": "Which EC2 purchase option uses spare capacity and can be interrupted?",
+      "section": "Compute",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 1,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Standard Reserved Instances alone",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Spot Instances",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Dedicated Hosts alone",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "On-Demand Instances",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Spot Instances",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Spot workloads must tolerate capacity interruptions."
+    },
+    {
+      "id": "aws-0006",
+      "kind": "multiple_choice",
+      "question": "Which EC2 storage is temporary and tied to the physical host?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 1,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "EBS snapshot",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Instance store",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "S3 bucket",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "EFS filesystem",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Instance store",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Instance store data does not survive stop or termination."
+    },
+    {
+      "id": "aws-0007",
+      "kind": "multiple_choice",
+      "question": "What happens to attached EBS data when an EBS-backed instance is stopped, rather than terminated?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It becomes an S3 object",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "It is always deleted",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "It persists",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "It is formatted",
+          "is_correct": 0
+        }
+      ],
+      "answer": "It persists",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Stopping preserves EBS volumes; termination uses separate deletion settings."
+    },
+    {
+      "id": "aws-0008",
+      "kind": "multiple_choice",
+      "question": "Which EBS volume types offer provisioned SSD IOPS?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "S3 Standard and Glacier",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "st1 and sc1",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "io1 and io2",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "EFS and instance store",
+          "is_correct": 0
+        }
+      ],
+      "answer": "io1 and io2",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "The io family targets provisioned I/O performance."
+    },
+    {
+      "id": "aws-0009",
+      "kind": "multiple_choice",
+      "question": "Which instance category suits workloads needing a high memory-to-vCPU ratio?",
+      "section": "Compute",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Storage optimized only",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "General purpose in every case",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Memory optimized",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Compute optimized",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Memory optimized",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Memory optimized instances support memory-intensive workloads."
+    },
+    {
+      "id": "aws-0010",
+      "kind": "multiple_choice",
+      "question": "What describes instance launch settings for a modern EC2 Auto Scaling group?",
+      "section": "Scaling",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Scaling policy",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Launch template",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Lifecycle hook",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Target group",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Launch template",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A launch template specifies the AMI, instance type and other launch settings."
+    },
+    {
+      "id": "aws-0011",
+      "kind": "multiple_choice",
+      "question": "What is the main purpose of an EC2 Reserved Instance?",
+      "section": "Compute",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A billing discount for a term commitment",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Guaranteed freedom from failures",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "An instance backup",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Global capacity reservation for every type",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A billing discount for a term commitment",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Reserved Instances affect billing; capacity reservation depends on scope and offering."
+    },
+    {
+      "id": "aws-0012",
+      "kind": "multiple_choice",
+      "question": "What is an AMI?",
+      "section": "Compute",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 2,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An IAM permissions boundary",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A template for launching EC2 instances",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "A running load balancer",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A DNS record",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A template for launching EC2 instances",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An AMI defines a software image and associated launch information."
+    },
+    {
+      "id": "aws-0013",
+      "kind": "multiple_choice",
+      "question": "What provides an allocated static public IPv4 address for EC2?",
+      "section": "Networking",
+      "difficulty": "basic",
+      "page_start": 2,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Instance ID",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Elastic IP",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Auto-assigned public IPv4 address",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Private DNS hostname",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Elastic IP",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An Elastic IP remains allocated until released and can be reassociated."
+    },
+    {
+      "id": "aws-0014",
+      "kind": "multiple_choice",
+      "question": "Which service provides metrics and alarms for AWS resources?",
+      "section": "Monitoring",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "IAM",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "CloudWatch",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "EBS",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Route 53",
+          "is_correct": 0
+        }
+      ],
+      "answer": "CloudWatch",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "CloudWatch supports monitoring through metrics, alarms and dashboards."
+    },
+    {
+      "id": "aws-0015",
+      "kind": "multiple_choice",
+      "question": "For most EC2 metrics, what are basic and detailed monitoring intervals?",
+      "section": "Monitoring",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Five minutes and one minute respectively",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "One hour and one day",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "One second for both",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "One minute and five minutes respectively",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Five minutes and one minute respectively",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Detailed monitoring increases supported EC2 metric frequency; it does not collect guest memory automatically."
+    },
+    {
+      "id": "aws-0016",
+      "kind": "multiple_choice",
+      "question": "Which EC2 metric is available without a guest monitoring agent?",
+      "section": "Monitoring",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "CPUUtilization",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Application heap occupancy",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Guest memory utilization",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Root filesystem free space",
+          "is_correct": 0
+        }
+      ],
+      "answer": "CPUUtilization",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Guest memory and filesystem statistics require additional collection."
+    },
+    {
+      "id": "aws-0017",
+      "kind": "multiple_choice",
+      "question": "Which S3 class adjusts access tiers for changing access patterns?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Intelligent-Tiering",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Standard-IA",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Glacier Deep Archive",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "One Zone-IA",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Intelligent-Tiering",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Intelligent-Tiering monitors access and transitions eligible objects among tiers."
+    },
+    {
+      "id": "aws-0018",
+      "kind": "multiple_choice",
+      "question": "What is the default storage class for general purpose S3 uploads without a specified class?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "One Zone-IA",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Standard-IA",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "S3 Standard",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Glacier Deep Archive",
+          "is_correct": 0
+        }
+      ],
+      "answer": "S3 Standard",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "The default class for these uploads is S3 Standard."
+    },
+    {
+      "id": "aws-0019",
+      "kind": "multiple_choice",
+      "question": "Which class fits long-term archives that tolerate retrieval delays of hours?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "S3 Glacier Deep Archive",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "S3 Standard",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "S3 Standard-IA",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "S3 Express One Zone",
+          "is_correct": 0
+        }
+      ],
+      "answer": "S3 Glacier Deep Archive",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Deep Archive targets rarely accessed retained data with delayed retrieval."
+    },
+    {
+      "id": "aws-0020",
+      "kind": "multiple_choice",
+      "question": "Which approach suits a private general purpose S3 bucket?",
+      "section": "Security",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 3,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Shared root access keys",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Block Public Access plus narrowly scoped access policies",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Disabled IAM authorization",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Public read for every object",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Block Public Access plus narrowly scoped access policies",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Block Public Access helps prevent exposure while policies grant required access."
+    },
+    {
+      "id": "aws-0021",
+      "kind": "multiple_choice",
+      "question": "Which S3 option integrates server-side encryption with AWS KMS keys?",
+      "section": "Security",
+      "difficulty": "basic",
+      "page_start": 3,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Transfer Acceleration",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "SSE-S3 only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "SSE-KMS",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "TLS only",
+          "is_correct": 0
+        }
+      ],
+      "answer": "SSE-KMS",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "SSE-KMS uses KMS key controls; TLS protects data in transit."
+    },
+    {
+      "id": "aws-0022",
+      "kind": "multiple_choice",
+      "question": "What must be enabled on both general purpose buckets for S3 Cross-Region Replication?",
+      "section": "Storage",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Identical bucket names",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Versioning",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Public write access",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Disabled encryption",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Versioning",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "CRR requires versioning and replication permissions; buckets reside in different Regions."
+    },
+    {
+      "id": "aws-0023",
+      "kind": "multiple_choice",
+      "question": "What does assuming an IAM role normally provide?",
+      "section": "Security",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "The root password",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Exemption from authorization",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "A permanent SSH private key",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Temporary security credentials",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Temporary security credentials",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Role sessions use temporary credentials rather than permanent user keys."
+    },
+    {
+      "id": "aws-0024",
+      "kind": "multiple_choice",
+      "question": "How do managed and inline IAM policies differ?",
+      "section": "Security",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Managed policies contain passwords",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Inline policies override all explicit denies",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Managed policies are reusable standalone objects; inline policies belong to one identity",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Inline policies attach only to S3 objects",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Managed policies are reusable standalone objects; inline policies belong to one identity",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An inline policy has a one-to-one relationship with its identity."
+    },
+    {
+      "id": "aws-0025",
+      "kind": "multiple_choice",
+      "question": "What is CloudFront used for?",
+      "section": "Delivery",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Global content delivery",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Managing IAM groups",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Relational SQL storage",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Attaching block volumes",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Global content delivery",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "CloudFront delivers cached content closer to viewers."
+    },
+    {
+      "id": "aws-0026",
+      "kind": "multiple_choice",
+      "question": "Why use CloudFront edge locations?",
+      "section": "Delivery",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 4,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Store IAM passwords",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Force all requests onto one EC2 instance",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Reduce latency by serving content nearer viewers",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Eliminate every origin server",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Reduce latency by serving content nearer viewers",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An edge cache can avoid another trip to the origin."
+    },
+    {
+      "id": "aws-0027",
+      "kind": "multiple_choice",
+      "question": "What does a VPC provide?",
+      "section": "Networking",
+      "difficulty": "basic",
+      "page_start": 4,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A customer-owned physical server",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A public object bucket",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "A logically isolated virtual network",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "A managed email inbox",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A logically isolated virtual network",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A VPC defines addressing, routing and network security boundaries."
+    },
+    {
+      "id": "aws-0028",
+      "kind": "multiple_choice",
+      "question": "What does VPC peering enable?",
+      "section": "Networking",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Private routing between two VPCs with compatible non-overlapping address ranges",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Global sharing of security groups",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Automatic transitive routing through every peer",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Merging all IAM policies",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Private routing between two VPCs with compatible non-overlapping address ranges",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Peering also needs suitable routes and security permissions."
+    },
+    {
+      "id": "aws-0029",
+      "kind": "multiple_choice",
+      "question": "What does a public NAT gateway permit with suitable IPv4 routing?",
+      "section": "Networking",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Arbitrary inbound connections from the internet",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Removal of all security groups",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Automatic private connectivity to every VPC",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Private instances initiate outbound internet connections without unsolicited inbound connections",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Private instances initiate outbound internet connections without unsolicited inbound connections",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "NAT translates outbound connections and supports their return traffic."
+    },
+    {
+      "id": "aws-0030",
+      "kind": "multiple_choice",
+      "question": "Which pair filters traffic at resource and subnet boundaries?",
+      "section": "Networking",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Security groups and network ACLs",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "CloudFront and lifecycle rules",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "IAM groups and AMIs",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "RDS snapshots and DNS aliases",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Security groups and network ACLs",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Security groups filter resource traffic; NACLs filter subnet traffic."
+    },
+    {
+      "id": "aws-0031",
+      "kind": "multiple_choice",
+      "question": "Which engine is supported by RDS?",
+      "section": "Databases",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Cassandra only",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Neo4j only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "PostgreSQL",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Redis only",
+          "is_correct": 0
+        }
+      ],
+      "answer": "PostgreSQL",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "RDS manages supported relational database engines including PostgreSQL."
+    },
+    {
+      "id": "aws-0032",
+      "kind": "multiple_choice",
+      "question": "Which service is a managed analytical data warehouse?",
+      "section": "Databases",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 5,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Redshift",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "SNS",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Route 53",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "EBS",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Redshift",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Redshift targets SQL analytics and warehouse workloads."
+    },
+    {
+      "id": "aws-0033",
+      "kind": "multiple_choice",
+      "question": "Which service publishes to topics with multiple subscribers?",
+      "section": "Messaging",
+      "difficulty": "basic",
+      "page_start": 5,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "CloudFormation",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "SNS",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "EBS",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "VPC",
+          "is_correct": 0
+        }
+      ],
+      "answer": "SNS",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "SNS provides publish/subscribe fan-out."
+    },
+    {
+      "id": "aws-0034",
+      "kind": "multiple_choice",
+      "question": "Which Route 53 policy distributes DNS responses by relative weights?",
+      "section": "Delivery",
+      "difficulty": "basic",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Failover routing",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Simple routing only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Weighted routing",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Geolocation routing",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Weighted routing",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Weights influence DNS answers rather than assigning individual HTTP requests."
+    },
+    {
+      "id": "aws-0035",
+      "kind": "multiple_choice",
+      "question": "What are the two SQS queue types?",
+      "section": "Messaging",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Primary and standby",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Standard and FIFO",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Public and private",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Basic and detailed",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Standard and FIFO",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "FIFO supports ordering within message groups and deduplication features."
+    },
+    {
+      "id": "aws-0036",
+      "kind": "multiple_choice",
+      "question": "What is the main purpose of traditional RDS Multi-AZ with one standby?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A readable analytics standby",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Keeping the only copy on instance store",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Eliminating backups",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Availability and failover across AZs",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Availability and failover across AZs",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "The single standby supports failover and is not a read replica."
+    },
+    {
+      "id": "aws-0037",
+      "kind": "multiple_choice",
+      "question": "Which are RDS backup mechanisms?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Automated backups and manual snapshots",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Edge caches and DNS records",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Roles and bucket policies",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Security groups and NACLs",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Automated backups and manual snapshots",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Automated backups support retention-based recovery; manual snapshots provide restore points."
+    },
+    {
+      "id": "aws-0038",
+      "kind": "multiple_choice",
+      "question": "Which comparison is correct?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6,
+      "choices": [
+        {
+          "label": "a",
+          "text": "NACLs attach to IAM users",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Only security groups support explicit deny rules",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Security groups are stateful; NACLs are stateless",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Both are stateless",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Security groups are stateful; NACLs are stateless",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "NACL rules must allow each direction; security groups track connections."
+    },
+    {
+      "id": "aws-0039",
+      "kind": "multiple_choice",
+      "question": "Which load balancer supports HTTP host and path routing?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Gateway Load Balancer",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Application Load Balancer",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Network Load Balancer",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Classic Load Balancer",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Application Load Balancer",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "ALB evaluates application-layer host and URL path rules."
+    },
+    {
+      "id": "aws-0040",
+      "kind": "multiple_choice",
+      "question": "What does Elastic Load Balancing do?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Replace database backups",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Rewrite SQL queries",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Distribute incoming traffic across registered targets",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Create IAM users for visitors",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Distribute incoming traffic across registered targets",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Load balancers distribute traffic and monitor target health."
+    },
+    {
+      "id": "aws-0041",
+      "kind": "multiple_choice",
+      "question": "How can EC2 Auto Scaling improve availability?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Guarantee no software defects",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Make one instance immune to AZ failure",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Replicate every local file",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Replace unhealthy instances and manage capacity within configured bounds",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Replace unhealthy instances and manage capacity within configured bounds",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Capacity management does not replace durable application state design."
+    },
+    {
+      "id": "aws-0042",
+      "kind": "multiple_choice",
+      "question": "What is a shared AMI?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An AMI sharing the creator's private SSH key",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "An RDS-only snapshot",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "An AMI with launch permissions for other accounts",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "An ownerless instance",
+          "is_correct": 0
+        }
+      ],
+      "answer": "An AMI with launch permissions for other accounts",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Sharing grants launch access subject to backing-resource permissions."
+    },
+    {
+      "id": "aws-0043",
+      "kind": "multiple_choice",
+      "question": "What lets an ALB route to container tasks on different host ports?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Target groups registering targets with ports",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "RDS parameter groups",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "S3 expiration rules",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "IAM password policies",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Target groups registering targets with ports",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Traffic is forwarded to the registered target and port."
+    },
+    {
+      "id": "aws-0044",
+      "kind": "multiple_choice",
+      "question": "In a standard AWS IPv4 subnet, excluding BYOIP exceptions, which addresses are reserved?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "First four and last one",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "First one only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Final two only",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Every even address",
+          "is_correct": 0
+        }
+      ],
+      "answer": "First four and last one",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An ordinary subnet reserves five IPv4 addresses for network functions."
+    },
+    {
+      "id": "aws-0045",
+      "kind": "multiple_choice",
+      "question": "Which statement about a VPC subnet is correct?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It spans every Region",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Every instance in it is public",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "It is an IAM identity",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Its IP address range resides within one AZ",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Its IP address range resides within one AZ",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A VPC may have subnets in multiple AZs; each subnet belongs to one AZ."
+    },
+    {
+      "id": "aws-0046",
+      "kind": "multiple_choice",
+      "question": "What characterizes a private subnet in IPv4 routing?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Mandatory public IPv4 addresses",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "No direct route to an internet gateway",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "No route table at all",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "No communication with other subnets",
+          "is_correct": 0
+        }
+      ],
+      "answer": "No direct route to an internet gateway",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A private subnet can have outbound internet access through NAT."
+    },
+    {
+      "id": "aws-0047",
+      "kind": "multiple_choice",
+      "question": "How do you migrate to a smaller EBS volume?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Change the public IP",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Disable snapshots",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Shrink it with ModifyVolume",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Create a smaller volume and migrate the data",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Create a smaller volume and migrate the data",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "EBS size can increase but cannot be directly decreased."
+    },
+    {
+      "id": "aws-0048",
+      "kind": "multiple_choice",
+      "question": "A versioned S3 object was deleted without a version ID and older versions remain. How can it be restored?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Disable bucket authorization",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Recreate the AWS account",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Remove the delete marker or restore an older version",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Rename the Region",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Remove the delete marker or restore an older version",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Versioning retains object history; it does not automatically restore a deleted bucket."
+    },
+    {
+      "id": "aws-0049",
+      "kind": "multiple_choice",
+      "question": "EC2 launch fails because a service quota is exceeded. What should you inspect?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Uppercase letters in the Name tag",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Whether SSH uses port 443",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Whether all S3 buckets are public",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "The relevant account and Region quota and possible increase",
+          "is_correct": 1
+        }
+      ],
+      "answer": "The relevant account and Region quota and possible increase",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Quotas depend on resources and Regions, rather than one universal instance count."
+    },
+    {
+      "id": "aws-0050",
+      "kind": "multiple_choice",
+      "question": "After increasing EBS size, what might still be necessary in the guest OS?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Rotate every access key",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Recreate the VPC",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Extend the partition and filesystem as appropriate",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Delete all snapshots",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Extend the partition and filesystem as appropriate",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A larger block device does not always automatically enlarge its filesystem."
+    },
+    {
+      "id": "aws-0051",
+      "kind": "multiple_choice",
+      "question": "What does an RDS parameter group configure?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "S3 bucket names",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Domain registration contacts",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "SSH authorized keys",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Database engine settings",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Database engine settings",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Parameter groups hold engine settings; some updates require a reboot."
+    },
+    {
+      "id": "aws-0052",
+      "kind": "multiple_choice",
+      "question": "What are AWS tags?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "New Region allocations",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Replacements for every access policy",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Key-value metadata for organization, automation and cost allocation",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Automatic resource encryption",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Key-value metadata for organization, automation and cost allocation",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Tags label resources; authorization requires policies that use those tags."
+    },
+    {
+      "id": "aws-0053",
+      "kind": "multiple_choice",
+      "question": "An IAM principal gets AccessDenied launching EC2. What is appropriate?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Inspect the denied action and applicable policies; grant only needed permissions",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Publish root keys",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Disable all logging",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Rename the instance DNS record",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Inspect the denied action and applicable policies; grant only needed permissions",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Boundaries and organization guardrails can also restrict authorization."
+    },
+    {
+      "id": "aws-0054",
+      "kind": "multiple_choice",
+      "question": "What do sticky sessions aim to achieve?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Send every client to one target forever",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Disable health checks",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Replicate session memory across all targets",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Keep related client requests on the same target when possible",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Keep related client requests on the same target when possible",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Stickiness is routing affinity, not durable session replication."
+    },
+    {
+      "id": "aws-0055",
+      "kind": "multiple_choice",
+      "question": "What is an ENI?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A virtual network interface in a VPC",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "A DNS hosted zone",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "A compressed AMI",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "An IAM login session",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A virtual network interface in a VPC",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An ENI carries attributes such as IP addresses and security group associations."
+    },
+    {
+      "id": "aws-0056",
+      "kind": "multiple_choice",
+      "question": "Which inbound rule normally permits direct SSH to Linux EC2?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Deny all inbound traffic",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "TCP 25 from the instance itself",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "UDP 53 from every address",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "TCP 22 from a trusted administrator source",
+          "is_correct": 1
+        }
+      ],
+      "answer": "TCP 22 from a trusted administrator source",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "SSH normally uses TCP 22; routing and valid credentials are also necessary."
+    },
+    {
+      "id": "aws-0057",
+      "kind": "multiple_choice",
+      "question": "How can an unencrypted EBS snapshot produce an encrypted volume?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Copy the snapshot with encryption, then create a volume from that copy",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Move into a public subnet",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Change the Name tag",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Enable HTTP on an ALB",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Copy the snapshot with encryption, then create a volume from that copy",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Snapshot copy can apply encryption using a suitable KMS key."
+    },
+    {
+      "id": "aws-0058",
+      "kind": "multiple_choice",
+      "question": "Where is an Auto Scaling group's maximum capacity configured?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9,
+      "choices": [
+        {
+          "label": "a",
+          "text": "The group's MaxSize setting",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "A security group outbound rule",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "The AMI description",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "S3 object metadata",
+          "is_correct": 0
+        }
+      ],
+      "answer": "The group's MaxSize setting",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Capacity bounds belong to the group, not the launch template."
+    },
+    {
+      "id": "aws-0059",
+      "kind": "multiple_choice",
+      "question": "Can the single standby in traditional RDS Multi-AZ serve application reads?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "No; use a read replica or an appropriate readable cluster",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Yes, and it accepts application writes too",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Only after enabling public access",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Only after an IAM user logs out",
+          "is_correct": 0
+        }
+      ],
+      "answer": "No; use a read replica or an appropriate readable cluster",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Multi-AZ DB clusters with readable standbys are a distinct deployment architecture."
+    },
+    {
+      "id": "aws-0060",
+      "kind": "multiple_choice",
+      "question": "An app needs relational joins and database high availability. Which option fits?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An S3 bucket as the SQL server",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "DynamoDB as a native relational join engine",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "RDS PostgreSQL with Multi-AZ",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Instance store as the only database copy",
+          "is_correct": 0
+        }
+      ],
+      "answer": "RDS PostgreSQL with Multi-AZ",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A relational engine supports joins while Multi-AZ improves availability."
+    },
+    {
+      "id": "aws-0061",
+      "kind": "multiple_choice",
+      "question": "Which workload naturally fits DynamoDB?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Hosting an authoritative DNS zone",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Key-based shopping-cart access at scale",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Mounting a POSIX filesystem",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Arbitrary cross-table relational joins",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Key-based shopping-cart access at scale",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "DynamoDB models key-value and document access around keys and indexes."
+    },
+    {
+      "id": "aws-0062",
+      "kind": "multiple_choice",
+      "question": "Repeated database reads tolerate briefly stale results. What can reduce RDS load?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Another internet gateway",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Disabling indexes",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "An IAM password policy",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "ElastiCache with a suitable invalidation strategy",
+          "is_correct": 1
+        }
+      ],
+      "answer": "ElastiCache with a suitable invalidation strategy",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Caching repeated reads reduces backend work but requires freshness management."
+    },
+    {
+      "id": "aws-0063",
+      "kind": "multiple_choice",
+      "question": "How do you change instance type for future launches in a launch-template-based group?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Change an S3 class",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Edit a DNS TTL",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Create a template version, update the group, and plan existing instance replacement",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Edit only the Name tag",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Create a template version, update the group, and plan existing instance replacement",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Existing instances need refresh or replacement; launch settings alone affect future launches."
+    },
+    {
+      "id": "aws-0064",
+      "kind": "multiple_choice",
+      "question": "What does connection draining or deregistration delay allow?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Permanent health check disabling",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Moving all target files to S3",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Immediate deletion of every connection",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "In-flight requests time to finish during target removal",
+          "is_correct": 1
+        }
+      ],
+      "answer": "In-flight requests time to finish during target removal",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A configured draining period reduces disruption during target removal."
+    },
+    {
+      "id": "aws-0065",
+      "kind": "multiple_choice",
+      "question": "Which service can replace unhealthy EC2 instances in a group?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "EC2 Auto Scaling",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Route 53 domain registration",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "S3 Lifecycle",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Certificate Manager",
+          "is_correct": 0
+        }
+      ],
+      "answer": "EC2 Auto Scaling",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Auto Scaling uses health-based replacement to maintain group capacity."
+    },
+    {
+      "id": "aws-0066",
+      "kind": "multiple_choice",
+      "question": "What does an Auto Scaling lifecycle hook provide?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Permanent health check exemption",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A pause during launch or termination for custom actions",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Automatic SQL migration",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Unlimited capacity",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A pause during launch or termination for custom actions",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Hooks place instances in a wait state while lifecycle work is performed."
+    },
+    {
+      "id": "aws-0067",
+      "kind": "multiple_choice",
+      "question": "What captures ALB request details such as clients, paths and response status?",
+      "section": "Monitoring",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11,
+      "choices": [
+        {
+          "label": "a",
+          "text": "RDS backups",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "ALB access logs",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "CloudTrail management events alone",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "EC2 key pairs",
+          "is_correct": 0
+        }
+      ],
+      "answer": "ALB access logs",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Access logs record request details; CloudTrail primarily records API activity."
+    },
+    {
+      "id": "aws-0068",
+      "kind": "multiple_choice",
+      "question": "Which KMS key can S3 SSE-KMS use for a bucket's Region?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An IAM console password",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A suitable same-Region key with required permissions",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Any key in any Region without restriction",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "An SSH private key",
+          "is_correct": 0
+        }
+      ],
+      "answer": "A suitable same-Region key with required permissions",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "SSE-KMS uses a regional KMS key; multi-Region keys have regional replicas."
+    },
+    {
+      "id": "aws-0069",
+      "kind": "multiple_choice",
+      "question": "How can AWS accounts share consolidated billing?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 12,
+      "page_end": 12,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Share an SSH key pair",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Share a root password",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Use one security group",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Join an AWS Organization",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Join an AWS Organization",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "AWS Organizations consolidates billing for member accounts."
+    },
+    {
+      "id": "aws-0070",
+      "kind": "multiple_choice",
+      "question": "How should an EC2 app access DynamoDB without permanent embedded keys?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An IAM role attached through an instance profile",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "A shared IAM console password",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Root keys stored in an AMI",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Disabled database authorization",
+          "is_correct": 0
+        }
+      ],
+      "answer": "An IAM role attached through an instance profile",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An instance role supplies temporary credentials through the credential provider chain."
+    },
+    {
+      "id": "aws-0071",
+      "kind": "multiple_choice",
+      "question": "How can HTTP 500 log entries trigger notifications?",
+      "section": "Monitoring",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Rename the instance after each error",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Logs metric filter, CloudWatch alarm and SNS topic",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Add only an RDS read replica",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Enable Transfer Acceleration",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Logs metric filter, CloudWatch alarm and SNS topic",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "The filter creates a metric; an alarm can notify subscribers through SNS."
+    },
+    {
+      "id": "aws-0072",
+      "kind": "multiple_choice",
+      "question": "Before scaling to a large forecasted EC2 fleet, what should be reviewed?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Service quotas, capacity needs and dependencies",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Only AMI display names",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Only root password length",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Only browser cache",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Service quotas, capacity needs and dependencies",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A scaling plan must consider regional quotas, available capacity and supporting resources."
+    },
+    {
+      "id": "aws-0073",
+      "kind": "multiple_choice",
+      "question": "Which design reduces a single AZ failure's impact on a web tier?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13,
+      "choices": [
+        {
+          "label": "a",
+          "text": "One instance with several Name tags",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Disabled health checks",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "All instances on one host",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Targets in multiple AZs behind a load balancer with sufficient surviving capacity",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Targets in multiple AZs behind a load balancer with sufficient surviving capacity",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Multiple AZs reduce shared failure exposure; surviving resources must sustain demand."
+    },
+    {
+      "id": "aws-0074",
+      "kind": "multiple_choice",
+      "question": "What characterizes cloud computing?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 15,
+      "page_end": 15,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Buying a physical server per request",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Network-accessible computing resources provisioned on demand",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Only disconnected desktop apps",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Only local disks without networks",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Network-accessible computing resources provisioned on demand",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Cloud resources can be allocated remotely as needed."
+    },
+    {
+      "id": "aws-0075",
+      "kind": "multiple_choice",
+      "question": "On-premises systems combined with public cloud resources form which deployment model?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 15,
+      "page_end": 15,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Private cloud only",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A single AZ",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Hybrid cloud",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Public cloud only",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Hybrid cloud",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Hybrid cloud combines on-premises or private environments with public cloud services."
+    },
+    {
+      "id": "aws-0076",
+      "kind": "multiple_choice",
+      "question": "Which model exposes virtual machines while customers manage guest software?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 15,
+      "page_end": 15,
+      "choices": [
+        {
+          "label": "a",
+          "text": "SaaS",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "IaaS",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Domain registration only",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "A managed end-user application only",
+          "is_correct": 0
+        }
+      ],
+      "answer": "IaaS",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Infrastructure as a Service leaves guest operating systems and application software to the customer."
+    },
+    {
+      "id": "aws-0077",
+      "kind": "multiple_choice",
+      "question": "What is an AWS Availability Zone?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 16,
+      "page_end": 16,
+      "choices": [
+        {
+          "label": "a",
+          "text": "An IAM group",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A CloudFront cache in every city",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "One or more discrete data centers within a Region",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "An entire continent",
+          "is_correct": 0
+        }
+      ],
+      "answer": "One or more discrete data centers within a Region",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "An AZ is an infrastructure location within a Region, not necessarily one building."
+    },
+    {
+      "id": "aws-0078",
+      "kind": "multiple_choice",
+      "question": "Which set contains standard AWS interfaces?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 16,
+      "page_end": 16,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Only a domain name",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Only a physical keyboard",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Only a public S3 website",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Console, CLI and SDKs",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Console, CLI and SDKs",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "AWS supports browser, command-line and programmatic interfaces."
+    },
+    {
+      "id": "aws-0079",
+      "kind": "multiple_choice",
+      "question": "What does Elastic Beanstalk simplify?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 18,
+      "page_end": 18,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Visitor password editing",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Object storage only",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Replacing source code with SQL",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Deploying code with supporting scaling and load balancing infrastructure",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Deploying code with supporting scaling and load balancing infrastructure",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Beanstalk orchestrates common application deployment resources."
+    },
+    {
+      "id": "aws-0080",
+      "kind": "multiple_choice",
+      "question": "What does Lightsail offer?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 18,
+      "page_end": 18,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A dedicated DNS root per customer",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "A replacement for IAM",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "SQL joins inside S3",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Simplified virtual server plans with bundled resources",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Simplified virtual server plans with bundled resources",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Lightsail packages common hosting resources with simplified management."
+    },
+    {
+      "id": "aws-0081",
+      "kind": "multiple_choice",
+      "question": "How is EBS snapshot storage generally handled after the first snapshot?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 19,
+      "page_end": 19,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A fresh copy of every unchanged block for each snapshot",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Only in instance memory",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Incrementally using changed blocks",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Only as publicly visible S3 objects",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Incrementally using changed blocks",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Each snapshot is a restore point while storage tracks changes incrementally."
+    },
+    {
+      "id": "aws-0082",
+      "kind": "multiple_choice",
+      "question": "Which statement about EBS Multi-Attach is correct?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 19,
+      "page_end": 19,
+      "choices": [
+        {
+          "label": "a",
+          "text": "It converts EBS to S3",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Any filesystem becomes automatically safe for concurrent writers",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Supported io1/io2 configurations attach to multiple compatible instances in one AZ",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Every volume type attaches across all Regions",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Supported io1/io2 configurations attach to multiple compatible instances in one AZ",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Multi-Attach has compatibility limits and requires coordinated access."
+    },
+    {
+      "id": "aws-0083",
+      "kind": "multiple_choice",
+      "question": "How do block and file storage differ?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 19,
+      "page_end": 19,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Both require S3 buckets",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Block storage exposes addressable blocks; file storage exposes files and directories",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "File storage never has directories",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Block storage always uses HTTP object keys",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Block storage exposes addressable blocks; file storage exposes files and directories",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A filesystem can be built on blocks; file storage already presents file semantics."
+    },
+    {
+      "id": "aws-0084",
+      "kind": "multiple_choice",
+      "question": "Which service provides managed shared NFS storage for Linux workloads?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 19,
+      "page_end": 20,
+      "choices": [
+        {
+          "label": "a",
+          "text": "EFS",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Route 53",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "IAM",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "SQS",
+          "is_correct": 0
+        }
+      ],
+      "answer": "EFS",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "EFS supports shared file access by compatible NFS clients."
+    },
+    {
+      "id": "aws-0085",
+      "kind": "multiple_choice",
+      "question": "What can S3 Lifecycle automate?",
+      "section": "Storage",
+      "difficulty": "intermediate",
+      "page_start": 20,
+      "page_end": 20,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Adding EC2 CPU cores",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Eligible storage class transitions and object expiration",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Cross-bucket SQL joins",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Creating IAM users per object",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Eligible storage class transitions and object expiration",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Lifecycle rules apply configured transitions and expiration criteria."
+    },
+    {
+      "id": "aws-0086",
+      "kind": "multiple_choice",
+      "question": "What does MFA add?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 21,
+      "page_end": 21,
+      "choices": [
+        {
+          "label": "a",
+          "text": "A replacement for permission policies",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Automatic administrator access",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Unlimited request capacity",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Another authentication factor beyond a password alone",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Another authentication factor beyond a password alone",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "MFA strengthens identity verification but does not grant permissions itself."
+    },
+    {
+      "id": "aws-0087",
+      "kind": "multiple_choice",
+      "question": "What accompanies the access key ID and secret in temporary AWS credentials?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 21,
+      "page_end": 21,
+      "choices": [
+        {
+          "label": "a",
+          "text": "DNS transfer key",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "S3 bucket password",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "SSH private key",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Session token",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Session token",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Temporary AWS credentials consist of the key pair plus a session token."
+    },
+    {
+      "id": "aws-0088",
+      "kind": "multiple_choice",
+      "question": "What does a CloudFormation template describe?",
+      "section": "Foundations",
+      "difficulty": "basic",
+      "page_start": 22,
+      "page_end": 22,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Only console passwords",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Only runtime logs",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Only editor themes",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Infrastructure resources and configuration",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Infrastructure resources and configuration",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "CloudFormation manages resources as a stack from a declarative template."
+    },
+    {
+      "id": "aws-0089",
+      "kind": "multiple_choice",
+      "question": "What suits a predictable daily demand increase at a known time?",
+      "section": "Scaling",
+      "difficulty": "intermediate",
+      "page_start": 22,
+      "page_end": 22,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Disabling the group",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Scheduled scaling",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Daily private-key changes",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Deleting load balancers",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Scheduled scaling",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Scheduled actions adjust capacity around known demand."
+    },
+    {
+      "id": "aws-0090",
+      "kind": "multiple_choice",
+      "question": "What does ElastiCache provide?",
+      "section": "Databases",
+      "difficulty": "intermediate",
+      "page_start": 23,
+      "page_end": 23,
+      "choices": [
+        {
+          "label": "a",
+          "text": "TLS certificate issuance",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Block snapshots",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Authoritative DNS",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Managed in-memory caching",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Managed in-memory caching",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Caching provides fast data access and can reduce backend load."
+    },
+    {
+      "id": "aws-0091",
+      "kind": "multiple_choice",
+      "question": "What does Lambda@Edge allow?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 24,
+      "page_end": 24,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Functions responding to CloudFront events near viewers",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Every EC2 app to run unchanged",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "EBS attachment to edge caches",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Replacing DNS with SQL",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Functions responding to CloudFront events near viewers",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Lambda@Edge customizes CloudFront request and response processing."
+    },
+    {
+      "id": "aws-0092",
+      "kind": "multiple_choice",
+      "question": "Which VPC gateway terminates a traditional Site-to-Site VPN connection?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 26,
+      "page_end": 26,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Virtual private gateway",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Internet gateway alone",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "S3 access point",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "ALB listener",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Virtual private gateway",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A virtual private gateway is one VPN termination option; transit gateways support other architectures."
+    },
+    {
+      "id": "aws-0093",
+      "kind": "multiple_choice",
+      "question": "What does Certificate Manager help manage?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 26,
+      "page_end": 26,
+      "choices": [
+        {
+          "label": "a",
+          "text": "SQL execution plans",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Object version IDs",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "TLS certificates for supported integrations",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "SSH passwords",
+          "is_correct": 0
+        }
+      ],
+      "answer": "TLS certificates for supported integrations",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "ACM provisions and manages certificates for supported services."
+    },
+    {
+      "id": "aws-0094",
+      "kind": "multiple_choice",
+      "question": "What is the purpose of KMS?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 26,
+      "page_end": 26,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Assign subnet CIDRs",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Manage cryptographic keys and supported cryptographic operations",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Distribute cached HTTP content",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Run relational joins",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Manage cryptographic keys and supported cryptographic operations",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "KMS provides managed key controls and integrates with other AWS services."
+    },
+    {
+      "id": "aws-0095",
+      "kind": "multiple_choice",
+      "question": "What does Direct Connect provide?",
+      "section": "Networking",
+      "difficulty": "intermediate",
+      "page_start": 27,
+      "page_end": 27,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Replacement of all route tables",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Automatic encryption of every packet by default",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "A public S3 bucket per router",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Dedicated connectivity between on-premises networks and AWS",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Dedicated connectivity between on-premises networks and AWS",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "A dedicated connection is not automatically an encrypted tunnel."
+    },
+    {
+      "id": "aws-0096",
+      "kind": "multiple_choice",
+      "question": "What distinguishes stopping from terminating an EBS-backed EC2 instance?",
+      "section": "Compute",
+      "difficulty": "intermediate",
+      "page_start": 31,
+      "page_end": 31,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Terminated instances always resume with the same ID",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Stopping always deletes EBS volumes",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Stopped instances can restart; terminated instances cannot",
+          "is_correct": 1
+        },
+        {
+          "label": "d",
+          "text": "Termination preserves every volume",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Stopped instances can restart; terminated instances cannot",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "EBS deletion on termination depends on each volume's DeleteOnTermination setting."
+    },
+    {
+      "id": "aws-0097",
+      "kind": "multiple_choice",
+      "question": "What does least privilege mean?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 35,
+      "page_end": 35,
+      "choices": [
+        {
+          "label": "a",
+          "text": "AdministratorAccess for everyone",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Every permission except login",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "Root credentials for all automation",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Grant only actions and resources needed for a task",
+          "is_correct": 1
+        }
+      ],
+      "answer": "Grant only actions and resources needed for a task",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Permissions should match the identity's actual work."
+    },
+    {
+      "id": "aws-0098",
+      "kind": "multiple_choice",
+      "question": "An applicable policy denies an action explicitly while another allows it. What wins?",
+      "section": "Security",
+      "difficulty": "intermediate",
+      "page_start": 35,
+      "page_end": 35,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Explicit deny",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "A random policy",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "The shorter policy name",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Allow in every case",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Explicit deny",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "Applicable explicit deny takes precedence during policy evaluation."
+    },
+    {
+      "id": "aws-0099",
+      "kind": "multiple_choice",
+      "question": "Can Route 53 records direct users outside AWS?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 37,
+      "page_end": 37,
+      "choices": [
+        {
+          "label": "a",
+          "text": "Yes, to suitable external endpoints",
+          "is_correct": 1
+        },
+        {
+          "label": "b",
+          "text": "Only in private hosted zones",
+          "is_correct": 0
+        },
+        {
+          "label": "c",
+          "text": "No, only EC2 targets",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Only with a published root password",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Yes, to suitable external endpoints",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "DNS records can resolve to non-AWS resources."
+    },
+    {
+      "id": "aws-0100",
+      "kind": "multiple_choice",
+      "question": "Can CloudFront use a publicly reachable non-AWS HTTP server as origin?",
+      "section": "Delivery",
+      "difficulty": "intermediate",
+      "page_start": 37,
+      "page_end": 37,
+      "choices": [
+        {
+          "label": "a",
+          "text": "No, only S3 origins",
+          "is_correct": 0
+        },
+        {
+          "label": "b",
+          "text": "Yes, with a supported custom origin configuration",
+          "is_correct": 1
+        },
+        {
+          "label": "c",
+          "text": "Only with IAM disabled",
+          "is_correct": 0
+        },
+        {
+          "label": "d",
+          "text": "Only after creating an AMI of the server",
+          "is_correct": 0
+        }
+      ],
+      "answer": "Yes, with a supported custom origin configuration",
+      "answer_origin": "editorial",
+      "answer_status": "verified",
+      "explanation": "CloudFront supports custom HTTP origins as well as AWS origins."
+    },
+    {
+      "id": "aws-code-0001",
+      "kind": "code_reading",
+      "section": "Credentials",
+      "difficulty": "intermediate",
+      "question": "Explain which credential providers this code can use locally and on EC2. Modify the design to use an instance role on EC2 without hard-coded keys. Why is the selected Region important?",
+      "language": "python",
+      "code": "import boto3\n\nsession = boto3.Session(region_name=\"ap-southeast-1\")\nsts = session.client(\"sts\")\nidentity = sts.get_caller_identity()\nprint(identity[\"Account\"], identity[\"Arn\"])\n"
+    },
+    {
+      "id": "aws-code-0002",
+      "kind": "code_reading",
+      "section": "S3",
+      "difficulty": "intermediate",
+      "question": "Explain this upload and its required S3 and KMS permissions. Adapt it to read the bucket and KMS key ARN from environment variables and handle an upload failure without exposing credentials.",
+      "language": "python",
+      "code": "import boto3\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\ns3.upload_file(\n    \"report.csv\", \"example-training-bucket\", \"reports/report.csv\",\n    ExtraArgs={\n        \"ServerSideEncryption\": \"aws:kms\",\n        \"SSEKMSKeyId\": \"arn:aws:kms:ap-southeast-1:123456789012:key/EXAMPLE\",\n    },\n)\n"
+    },
+    {
+      "id": "aws-code-0003",
+      "kind": "code_reading",
+      "section": "S3",
+      "difficulty": "intermediate",
+      "question": "Trace the result when the paginator returns pages with Contents=[{Key: \"logs/a\", Size: 4}], then no Contents, then Contents=[{Key: \"logs/b\", Size: 6}]. Why is pagination necessary? Extend the code to count matching objects too.",
+      "language": "python",
+      "code": "import boto3\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\npages = s3.get_paginator(\"list_objects_v2\").paginate(\n    Bucket=\"example-training-bucket\", Prefix=\"logs/\"\n)\ntotal = 0\nfor page in pages:\n    for obj in page.get(\"Contents\", []):\n        total += obj[\"Size\"]\nprint(total)\n"
+    },
+    {
+      "id": "aws-code-0004",
+      "kind": "code_reading",
+      "section": "S3",
+      "difficulty": "intermediate",
+      "question": "Explain what this URL authorizes, whether creating it downloads the object, and why temporary credentials can shorten its usable lifetime. Change the design to allow a client upload to a single key instead.",
+      "language": "python",
+      "code": "import boto3\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\nurl = s3.generate_presigned_url(\n    \"get_object\",\n    Params={\"Bucket\": \"example-training-bucket\", \"Key\": \"reports/report.csv\"},\n    ExpiresIn=300,\n)\n# Return the URL to an authorized caller through the application.\n"
+    },
+    {
+      "id": "aws-code-0005",
+      "kind": "code_reading",
+      "section": "S3",
+      "difficulty": "intermediate",
+      "question": "Find the bug in this existence check. Does a 403 prove the object is missing? Rewrite the exception handling to distinguish a known not-found response from access denial and other service errors.",
+      "language": "python",
+      "code": "import boto3\nfrom botocore.exceptions import ClientError\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\ntry:\n    s3.head_object(Bucket=\"example-training-bucket\", Key=\"reports/report.csv\")\n    exists = True\nexcept ClientError:\n    exists = False\nprint(exists)\n"
+    },
+    {
+      "id": "aws-code-0006",
+      "kind": "code_reading",
+      "section": "S3",
+      "difficulty": "intermediate",
+      "question": "Assume the response Body contains UTF-8 JSON {\"items\": [1, 2, 3]}. What is printed? Explain why the StreamingBody is closed and how you would handle invalid JSON or a large object.",
+      "language": "python",
+      "code": "import json\nimport boto3\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\nresponse = s3.get_object(Bucket=\"example-training-bucket\", Key=\"data.json\")\nbody = response[\"Body\"]\ntry:\n    data = json.loads(body.read().decode(\"utf-8\"))\nfinally:\n    body.close()\nprint(len(data[\"items\"]))\n"
+    },
+    {
+      "id": "aws-code-0007",
+      "kind": "code_reading",
+      "section": "DynamoDB",
+      "difficulty": "intermediate",
+      "question": "Assume Orders has partition key order_id. Explain the conditional write and what happens if order o-100 already exists. Add handling for ConditionalCheckFailedException without swallowing other errors. Why use Decimal?",
+      "language": "python",
+      "code": "from decimal import Decimal\nimport boto3\n\ntable = boto3.resource(\"dynamodb\", region_name=\"ap-southeast-1\").Table(\"Orders\")\ntable.put_item(\n    Item={\"order_id\": \"o-100\", \"total\": Decimal(\"19.95\")},\n    ConditionExpression=\"attribute_not_exists(order_id)\",\n)\n"
+    },
+    {
+      "id": "aws-code-0008",
+      "kind": "code_reading",
+      "section": "DynamoDB",
+      "difficulty": "intermediate",
+      "question": "OrdersByCustomer has partition key customer_id and sort key created_at. Explain why Query fits this access pattern better than Scan. Complete the design to collect all pages using LastEvaluatedKey and ExclusiveStartKey.",
+      "language": "python",
+      "code": "import boto3\nfrom boto3.dynamodb.conditions import Key\n\ntable = boto3.resource(\"dynamodb\", region_name=\"ap-southeast-1\").Table(\"OrdersByCustomer\")\nresponse = table.query(\n    KeyConditionExpression=Key(\"customer_id\").eq(\"c-42\"),\n    ConsistentRead=True,\n)\nprint(len(response[\"Items\"]))\nprint(response.get(\"LastEvaluatedKey\"))\n"
+    },
+    {
+      "id": "aws-code-0009",
+      "kind": "code_reading",
+      "section": "DynamoDB",
+      "difficulty": "intermediate",
+      "question": "Assume Counters has partition key counter_id. Trace two successful calls when visits is initially absent. Explain why the server-side update is safer than read-then-write, and why retrying the operation can still increment twice.",
+      "language": "python",
+      "code": "import boto3\n\ntable = boto3.resource(\"dynamodb\", region_name=\"ap-southeast-1\").Table(\"Counters\")\nresponse = table.update_item(\n    Key={\"counter_id\": \"home\"},\n    UpdateExpression=\"SET visits = if_not_exists(visits, :zero) + :one\",\n    ExpressionAttributeValues={\":zero\": 0, \":one\": 1},\n    ReturnValues=\"UPDATED_NEW\",\n)\nprint(response[\"Attributes\"][\"visits\"])\n"
+    },
+    {
+      "id": "aws-code-0010",
+      "kind": "code_reading",
+      "section": "SQS",
+      "difficulty": "intermediate",
+      "question": "Explain long polling, the visibility timeout and why receive_message does not permanently remove a message. Extend this consumer to delete a message only after successful processing and discuss duplicate delivery.",
+      "language": "python",
+      "code": "import os\nimport boto3\n\nsqs = boto3.client(\"sqs\", region_name=\"ap-southeast-1\")\nresponse = sqs.receive_message(\n    QueueUrl=os.environ[\"QUEUE_URL\"],\n    MaxNumberOfMessages=10,\n    WaitTimeSeconds=20,\n    VisibilityTimeout=60,\n)\nfor message in response.get(\"Messages\", []):\n    print(message[\"Body\"])\n"
+    },
+    {
+      "id": "aws-code-0011",
+      "kind": "code_reading",
+      "section": "SQS",
+      "difficulty": "intermediate",
+      "question": "This consumer has a bug: which value must ReceiptHandle receive? Rewrite it to process each message before deletion, retain failed messages for retry and use an idempotent processing strategy. Assume process_order is defined elsewhere.",
+      "language": "python",
+      "code": "import os\nimport boto3\n\nsqs = boto3.client(\"sqs\", region_name=\"ap-southeast-1\")\nqueue_url = os.environ[\"QUEUE_URL\"]\nresponse = sqs.receive_message(QueueUrl=queue_url, WaitTimeSeconds=20)\nfor message in response.get(\"Messages\", []):\n    process_order(message[\"Body\"])\n    sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=message[\"MessageId\"])\n"
+    },
+    {
+      "id": "aws-code-0012",
+      "kind": "code_reading",
+      "section": "SQS",
+      "difficulty": "intermediate",
+      "question": "Explain the two FIFO identifiers. What changes if two independent customers use the same MessageGroupId? Modify this design to preserve order per customer while allowing parallel processing between customers.",
+      "language": "python",
+      "code": "import json\nimport os\nimport boto3\n\nsqs = boto3.client(\"sqs\", region_name=\"ap-southeast-1\")\nsqs.send_message(\n    QueueUrl=os.environ[\"FIFO_QUEUE_URL\"],\n    MessageBody=json.dumps({\"order_id\": \"o-100\", \"customer_id\": \"c-42\"}),\n    MessageGroupId=\"all-customers\",\n    MessageDeduplicationId=\"order-o-100-created\",\n)\n"
+    },
+    {
+      "id": "aws-code-0013",
+      "kind": "code_reading",
+      "section": "SNS",
+      "difficulty": "intermediate",
+      "question": "Explain the path from publisher to confirmed subscribers and the shape of this message. Does a successful publish prove every subscriber has processed it? Adapt the payload to include an event ID for deduplication.",
+      "language": "python",
+      "code": "import json\nimport os\nimport boto3\n\nsns = boto3.client(\"sns\", region_name=\"ap-southeast-1\")\nresponse = sns.publish(\n    TopicArn=os.environ[\"TOPIC_ARN\"],\n    Message=json.dumps({\"event\": \"order_created\", \"order_id\": \"o-100\"}),\n    MessageAttributes={\"event_type\": {\"DataType\": \"String\", \"StringValue\": \"order_created\"}},\n)\nprint(response[\"MessageId\"])\n"
+    },
+    {
+      "id": "aws-code-0014",
+      "kind": "code_reading",
+      "section": "EC2",
+      "difficulty": "intermediate",
+      "question": "Explain both EC2 filters and the nested result structure. Rewrite this code with a describe_instances paginator so it does not silently omit later pages. Handle instances without a Name tag.",
+      "language": "python",
+      "code": "import boto3\n\nec2 = boto3.client(\"ec2\", region_name=\"ap-southeast-1\")\nresponse = ec2.describe_instances(Filters=[\n    {\"Name\": \"instance-state-name\", \"Values\": [\"running\"]},\n    {\"Name\": \"tag:Environment\", \"Values\": [\"training\"]},\n])\nfor reservation in response[\"Reservations\"]:\n    for instance in reservation[\"Instances\"]:\n        print(instance[\"InstanceId\"])\n"
+    },
+    {
+      "id": "aws-code-0015",
+      "kind": "code_reading",
+      "section": "EC2",
+      "difficulty": "intermediate",
+      "question": "Explain DryRunOperation versus UnauthorizedOperation for this request. Does DryRun=True stop the instance? Design exception handling that reports authorization checks separately from a real stop request.",
+      "language": "python",
+      "code": "import os\nimport boto3\n\nec2 = boto3.client(\"ec2\", region_name=\"ap-southeast-1\")\nec2.stop_instances(\n    InstanceIds=[os.environ[\"TRAINING_INSTANCE_ID\"]],\n    DryRun=True,\n)\n"
+    },
+    {
+      "id": "aws-code-0016",
+      "kind": "code_reading",
+      "section": "Lambda",
+      "difficulty": "intermediate",
+      "question": "Explain why StatusCode alone does not prove the function succeeded. Add handling for FunctionError and close the response stream. How would InvocationType=\"Event\" change response semantics?",
+      "language": "python",
+      "code": "import json\nimport os\nimport boto3\n\nclient = boto3.client(\"lambda\", region_name=\"ap-southeast-1\")\nresponse = client.invoke(\n    FunctionName=os.environ[\"FUNCTION_NAME\"],\n    InvocationType=\"RequestResponse\",\n    Payload=json.dumps({\"order_id\": \"o-100\"}).encode(\"utf-8\"),\n)\nprint(response[\"StatusCode\"])\nprint(json.loads(response[\"Payload\"].read()))\n"
+    },
+    {
+      "id": "aws-code-0017",
+      "kind": "code_reading",
+      "section": "CloudWatch",
+      "difficulty": "intermediate",
+      "question": "What metric identity, unit and value does this call publish? Explain why a different dimension value creates a different time series. Design an alarm for high queue depth and explain how missing data should be treated.",
+      "language": "python",
+      "code": "import boto3\n\ncloudwatch = boto3.client(\"cloudwatch\", region_name=\"ap-southeast-1\")\ncloudwatch.put_metric_data(\n    Namespace=\"Training/Orders\",\n    MetricData=[{\n        \"MetricName\": \"QueueDepth\",\n        \"Dimensions\": [{\"Name\": \"Environment\", \"Value\": \"training\"}],\n        \"Unit\": \"Count\",\n        \"Value\": 12,\n    }],\n)\n"
+    },
+    {
+      "id": "aws-code-0018",
+      "kind": "code_reading",
+      "section": "STS",
+      "difficulty": "intermediate",
+      "question": "Explain why all three credential fields are passed to this session. What trust and permission policies are needed to assume the role? Explain what a long-running process must do when these explicitly supplied credentials expire.",
+      "language": "python",
+      "code": "import os\nimport boto3\n\ncredentials = boto3.client(\"sts\", region_name=\"ap-southeast-1\").assume_role(\n    RoleArn=os.environ[\"ROLE_ARN\"], RoleSessionName=\"training-session\"\n)[\"Credentials\"]\nsession = boto3.Session(\n    aws_access_key_id=credentials[\"AccessKeyId\"],\n    aws_secret_access_key=credentials[\"SecretAccessKey\"],\n    aws_session_token=credentials[\"SessionToken\"],\n    region_name=\"ap-southeast-1\",\n)\nprint(session.client(\"sts\").get_caller_identity()[\"Arn\"])\n"
+    },
+    {
+      "id": "aws-code-0019",
+      "kind": "code_reading",
+      "section": "KMS",
+      "difficulty": "intermediate",
+      "question": "Assume a symmetric KMS key. Explain the encryption context and why decrypt must supply the same context. What permissions are required? Adapt this example to persist ciphertext safely, and explain why encryption context must not contain secrets.",
+      "language": "python",
+      "code": "import os\nimport boto3\n\nkms = boto3.client(\"kms\", region_name=\"ap-southeast-1\")\ncontext = {\"application\": \"training\"}\nciphertext = kms.encrypt(\n    KeyId=os.environ[\"KMS_KEY_ARN\"],\n    Plaintext=b\"example payload\",\n    EncryptionContext=context,\n)[\"CiphertextBlob\"]\nplaintext = kms.decrypt(\n    CiphertextBlob=ciphertext, EncryptionContext=context\n)[\"Plaintext\"]\nprint(plaintext.decode(\"utf-8\"))\n"
+    },
+    {
+      "id": "aws-code-0020",
+      "kind": "code_reading",
+      "section": "RDS",
+      "difficulty": "intermediate",
+      "question": "Explain the paginator result and why the endpoint is optional. Adapt this inventory to select only available instances and report Multi-AZ status. Does describing an instance connect to its SQL engine?",
+      "language": "python",
+      "code": "import boto3\n\nrds = boto3.client(\"rds\", region_name=\"ap-southeast-1\")\nfor page in rds.get_paginator(\"describe_db_instances\").paginate():\n    for instance in page[\"DBInstances\"]:\n        endpoint = instance.get(\"Endpoint\", {})\n        print(instance[\"DBInstanceIdentifier\"],\n              instance[\"DBInstanceStatus\"],\n              endpoint.get(\"Address\", \"not-ready\"))\n"
+    }
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-to-resources.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+    "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    "https://docs.aws.amazon.com/boto3/latest/guide/credentials.html",
+    "https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html",
+    "https://docs.aws.amazon.com/boto3/latest/guide/paginators.html",
+    "https://docs.aws.amazon.com/boto3/latest/guide/s3-presigned-urls.html",
+    "https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/cloudwatch/client/put_metric_data.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/dynamodb/table/update_item.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/describe_instances.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/stop_instances.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/kms/client/decrypt.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/kms/client/encrypt.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/lambda/client/invoke.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/rds/client/describe_db_instances.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/get_object.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/head_object.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/sns/client/publish.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/delete_message.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/receive_message.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/send_message.html",
+    "https://docs.aws.amazon.com/boto3/latest/reference/services/sts/client/assume_role.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+    "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html",
+    "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+  ]
+}

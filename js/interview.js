@@ -3,7 +3,7 @@ import { highlightCode } from './syntax-highlight.mjs?v=20261205-2';
 
 const $ = id => document.getElementById(id);
 const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
-const ENABLED_TOPIC_IDS = new Set(['docker', 'cv']);
+const ENABLED_TOPIC_IDS = new Set(['docker', 'cv', 'aws']);
 let activeTopic = null;
 
 function createTheoryQuestion(question) {

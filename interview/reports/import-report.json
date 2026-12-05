@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "collection_year": 2026,
-  "topics": 2,
-  "sources": 2,
-  "pages": 46,
-  "questions": 95,
+  "topics": 3,
+  "sources": 3,
+  "pages": 83,
+  "questions": 195,
   "duplicate_content_groups": 1,
   "answer_status": {
     "missing": 35,
-    "source_unverified": 60
+    "source_unverified": 60,
+    "verified": 100
   },
   "by_topic": [
     {
@@ -27,6 +28,15 @@
       "question_count": 60,
       "answer_status": {
         "source_unverified": 60
+      }
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "collection_year": 2026,
+      "question_count": 100,
+      "answer_status": {
+        "verified": 100
       }
     }
   ]

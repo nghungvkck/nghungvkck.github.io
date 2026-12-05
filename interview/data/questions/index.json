@@ -15,6 +15,13 @@
       "collection_year": 2026,
       "file": "cv.json",
       "question_count": 90
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "collection_year": 2026,
+      "file": "aws.json",
+      "question_count": 120
     }
   ]
 }

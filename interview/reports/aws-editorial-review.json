@@ -1,0 +1,982 @@
+{
+  "reviewed_on": "2026-12-05",
+  "source": "interview/sources/AWS.pdf",
+  "selection_policy": "100 distinct source questions in PDF order; rewritten into single-answer MCQs. Duplicate and brittle quota questions omitted.",
+  "answer_policy": "New editorial answers and explanations checked against AWS documentation, not the PDF key.",
+  "coding_policy": "20 authored Boto3 reading, debugging and completion exercises; displayed only, not executed or automatically graded.",
+  "questions": [
+    {
+      "id": "aws-0001",
+      "source_label": "Q1",
+      "page_start": 1,
+      "page_end": 1,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0002",
+      "source_label": "Q2",
+      "page_start": 1,
+      "page_end": 1,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0003",
+      "source_label": "Q3",
+      "page_start": 1,
+      "page_end": 1,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0004",
+      "source_label": "Q4",
+      "page_start": 1,
+      "page_end": 1,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ]
+    },
+    {
+      "id": "aws-0005",
+      "source_label": "Q5",
+      "page_start": 1,
+      "page_end": 1,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0006",
+      "source_label": "Q6",
+      "page_start": 1,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ]
+    },
+    {
+      "id": "aws-0007",
+      "source_label": "Q7",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html"
+      ]
+    },
+    {
+      "id": "aws-0008",
+      "source_label": "Q8",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "aws-0009",
+      "source_label": "Q9",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0010",
+      "source_label": "Q10",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0011",
+      "source_label": "Q11",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0012",
+      "source_label": "Q12",
+      "page_start": 2,
+      "page_end": 2,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0013",
+      "source_label": "Q13",
+      "page_start": 2,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0014",
+      "source_label": "Q14",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html"
+      ]
+    },
+    {
+      "id": "aws-0015",
+      "source_label": "Q15",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html"
+      ]
+    },
+    {
+      "id": "aws-0016",
+      "source_label": "Q16",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html"
+      ]
+    },
+    {
+      "id": "aws-0017",
+      "source_label": "Q18",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "aws-0018",
+      "source_label": "Q19",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "aws-0019",
+      "source_label": "Q20",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "aws-0020",
+      "source_label": "Q21",
+      "page_start": 3,
+      "page_end": 3,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ]
+    },
+    {
+      "id": "aws-0021",
+      "source_label": "Q22",
+      "page_start": 3,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      ]
+    },
+    {
+      "id": "aws-0022",
+      "source_label": "Q24",
+      "page_start": 4,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+      ]
+    },
+    {
+      "id": "aws-0023",
+      "source_label": "Q25",
+      "page_start": 4,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ]
+    },
+    {
+      "id": "aws-0024",
+      "source_label": "Q26",
+      "page_start": 4,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      ]
+    },
+    {
+      "id": "aws-0025",
+      "source_label": "Q27",
+      "page_start": 4,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ]
+    },
+    {
+      "id": "aws-0026",
+      "source_label": "Q28",
+      "page_start": 4,
+      "page_end": 4,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ]
+    },
+    {
+      "id": "aws-0027",
+      "source_label": "Q30",
+      "page_start": 4,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0028",
+      "source_label": "Q31",
+      "page_start": 5,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+      ]
+    },
+    {
+      "id": "aws-0029",
+      "source_label": "Q32",
+      "page_start": 5,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      ]
+    },
+    {
+      "id": "aws-0030",
+      "source_label": "Q33",
+      "page_start": 5,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0031",
+      "source_label": "Q36",
+      "page_start": 5,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0032",
+      "source_label": "Q37",
+      "page_start": 5,
+      "page_end": 5,
+      "references": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0033",
+      "source_label": "Q38",
+      "page_start": 5,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0034",
+      "source_label": "Q39",
+      "page_start": 6,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ]
+    },
+    {
+      "id": "aws-0035",
+      "source_label": "Q41",
+      "page_start": 6,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0036",
+      "source_label": "Q42",
+      "page_start": 6,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0037",
+      "source_label": "Q43",
+      "page_start": 6,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+      ]
+    },
+    {
+      "id": "aws-0038",
+      "source_label": "Q44",
+      "page_start": 6,
+      "page_end": 6,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0039",
+      "source_label": "Q45",
+      "page_start": 6,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0040",
+      "source_label": "Q46",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ]
+    },
+    {
+      "id": "aws-0041",
+      "source_label": "Q48",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0042",
+      "source_label": "Q50",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ]
+    },
+    {
+      "id": "aws-0043",
+      "source_label": "Q51",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0044",
+      "source_label": "Q52",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+      ]
+    },
+    {
+      "id": "aws-0045",
+      "source_label": "Q53",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0046",
+      "source_label": "Q54",
+      "page_start": 7,
+      "page_end": 7,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      ]
+    },
+    {
+      "id": "aws-0047",
+      "source_label": "Q55",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "aws-0048",
+      "source_label": "Q57",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ]
+    },
+    {
+      "id": "aws-0049",
+      "source_label": "Q58",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html"
+      ]
+    },
+    {
+      "id": "aws-0050",
+      "source_label": "Q59",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "aws-0051",
+      "source_label": "Q61",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html"
+      ]
+    },
+    {
+      "id": "aws-0052",
+      "source_label": "Q62",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html"
+      ]
+    },
+    {
+      "id": "aws-0053",
+      "source_label": "Q63",
+      "page_start": 8,
+      "page_end": 8,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ]
+    },
+    {
+      "id": "aws-0054",
+      "source_label": "Q66",
+      "page_start": 8,
+      "page_end": 9,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+      ]
+    },
+    {
+      "id": "aws-0055",
+      "source_label": "Q68",
+      "page_start": 9,
+      "page_end": 9,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html"
+      ]
+    },
+    {
+      "id": "aws-0056",
+      "source_label": "Q69",
+      "page_start": 9,
+      "page_end": 9,
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "aws-0057",
+      "source_label": "Q72",
+      "page_start": 9,
+      "page_end": 9,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+      ]
+    },
+    {
+      "id": "aws-0058",
+      "source_label": "Q73",
+      "page_start": 9,
+      "page_end": 9,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0059",
+      "source_label": "Q77",
+      "page_start": 10,
+      "page_end": 10,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0060",
+      "source_label": "Q79",
+      "page_start": 10,
+      "page_end": 10,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0061",
+      "source_label": "Q80",
+      "page_start": 10,
+      "page_end": 10,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0062",
+      "source_label": "Q82",
+      "page_start": 10,
+      "page_end": 10,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ]
+    },
+    {
+      "id": "aws-0063",
+      "source_label": "Q85",
+      "page_start": 11,
+      "page_end": 11,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+      ]
+    },
+    {
+      "id": "aws-0064",
+      "source_label": "Q87",
+      "page_start": 11,
+      "page_end": 11,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+      ]
+    },
+    {
+      "id": "aws-0065",
+      "source_label": "Q88",
+      "page_start": 11,
+      "page_end": 11,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0066",
+      "source_label": "Q89",
+      "page_start": 11,
+      "page_end": 11,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+      ]
+    },
+    {
+      "id": "aws-0067",
+      "source_label": "Q93",
+      "page_start": 11,
+      "page_end": 11,
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
+      ]
+    },
+    {
+      "id": "aws-0068",
+      "source_label": "Q96",
+      "page_start": 12,
+      "page_end": 12,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      ]
+    },
+    {
+      "id": "aws-0069",
+      "source_label": "Q98",
+      "page_start": 12,
+      "page_end": 12,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0070",
+      "source_label": "Q99",
+      "page_start": 12,
+      "page_end": 12,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ]
+    },
+    {
+      "id": "aws-0071",
+      "source_label": "Q101",
+      "page_start": 12,
+      "page_end": 12,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+      ]
+    },
+    {
+      "id": "aws-0072",
+      "source_label": "Q104",
+      "page_start": 13,
+      "page_end": 13,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html"
+      ]
+    },
+    {
+      "id": "aws-0073",
+      "source_label": "Q105",
+      "page_start": 13,
+      "page_end": 13,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0074",
+      "source_label": "Q111",
+      "page_start": 15,
+      "page_end": 15,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0075",
+      "source_label": "Q113",
+      "page_start": 15,
+      "page_end": 15,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0076",
+      "source_label": "Q114",
+      "page_start": 15,
+      "page_end": 15,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0077",
+      "source_label": "Q117",
+      "page_start": 16,
+      "page_end": 16,
+      "references": [
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+      ]
+    },
+    {
+      "id": "aws-0078",
+      "source_label": "Q118",
+      "page_start": 16,
+      "page_end": 16,
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ]
+    },
+    {
+      "id": "aws-0079",
+      "source_label": "Q127",
+      "page_start": 18,
+      "page_end": 18,
+      "references": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0080",
+      "source_label": "Q128",
+      "page_start": 18,
+      "page_end": 18,
+      "references": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ]
+    },
+    {
+      "id": "aws-0081",
+      "source_label": "Q133",
+      "page_start": 19,
+      "page_end": 19,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ]
+    },
+    {
+      "id": "aws-0082",
+      "source_label": "Q134",
+      "page_start": 19,
+      "page_end": 19,
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+      ]
+    },
+    {
+      "id": "aws-0083",
+      "source_label": "Q136",
+      "page_start": 19,
+      "page_end": 19,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ]
+    },
+    {
+      "id": "aws-0084",
+      "source_label": "Q137",
+      "page_start": 19,
+      "page_end": 20,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ]
+    },
+    {
+      "id": "aws-0085",
+      "source_label": "Q140",
+      "page_start": 20,
+      "page_end": 20,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      ]
+    },
+    {
+      "id": "aws-0086",
+      "source_label": "Q147",
+      "page_start": 21,
+      "page_end": 21,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ]
+    },
+    {
+      "id": "aws-0087",
+      "source_label": "Q148",
+      "page_start": 21,
+      "page_end": 21,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ]
+    },
+    {
+      "id": "aws-0088",
+      "source_label": "Q152",
+      "page_start": 22,
+      "page_end": 22,
+      "references": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0089",
+      "source_label": "Q153",
+      "page_start": 22,
+      "page_end": 22,
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html"
+      ]
+    },
+    {
+      "id": "aws-0090",
+      "source_label": "Q158",
+      "page_start": 23,
+      "page_end": 23,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ]
+    },
+    {
+      "id": "aws-0091",
+      "source_label": "Q164",
+      "page_start": 24,
+      "page_end": 24,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html"
+      ]
+    },
+    {
+      "id": "aws-0092",
+      "source_label": "Q174",
+      "page_start": 26,
+      "page_end": 26,
+      "references": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      ]
+    },
+    {
+      "id": "aws-0093",
+      "source_label": "Q178",
+      "page_start": 26,
+      "page_end": 26,
+      "references": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ]
+    },
+    {
+      "id": "aws-0094",
+      "source_label": "Q179",
+      "page_start": 26,
+      "page_end": 26,
+      "references": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ]
+    },
+    {
+      "id": "aws-0095",
+      "source_label": "Q185",
+      "page_start": 27,
+      "page_end": 27,
+      "references": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ]
+    },
+    {
+      "id": "aws-0096",
+      "source_label": "Q201",
+      "page_start": 31,
+      "page_end": 31,
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html"
+      ]
+    },
+    {
+      "id": "aws-0097",
+      "source_label": "Q226",
+      "page_start": 35,
+      "page_end": 35,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ]
+    },
+    {
+      "id": "aws-0098",
+      "source_label": "Q228",
+      "page_start": 35,
+      "page_end": 35,
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ]
+    },
+    {
+      "id": "aws-0099",
+      "source_label": "Q244",
+      "page_start": 37,
+      "page_end": 37,
+      "references": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-to-resources.html"
+      ]
+    },
+    {
+      "id": "aws-0100",
+      "source_label": "Q247",
+      "page_start": 37,
+      "page_end": 37,
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html"
+      ]
+    }
+  ]
+}

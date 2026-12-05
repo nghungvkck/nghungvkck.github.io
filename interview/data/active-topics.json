@@ -1,3 +1,7 @@
 {
-  "topic_ids": ["docker", "cv"]
+  "topic_ids": [
+    "docker",
+    "cv",
+    "aws"
+  ]
 }
