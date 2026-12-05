@@ -20,9 +20,9 @@ spec.loader.exec_module(build)
 
 
 class RebuildTests(unittest.TestCase):
-    def test_rebuild_preserves_commands_and_produces_stable_unified_bank(self):
+    def test_rebuild_preserves_authored_exercises_and_produces_stable_unified_bank(self):
         original = json.loads((QUESTIONS_DIR/'docker.json').read_text())
-        commands = [q for q in original['questions'] if q['kind'] == 'command']
+        authored = [q for q in original['questions'] if q['kind'] in ('command', 'code_reading')]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             questions = root/'questions'
@@ -55,10 +55,11 @@ class RebuildTests(unittest.TestCase):
                 self.assertEqual(first, (questions/'docker.json').read_bytes())
             self.assertEqual(database_before, (root/'bank.sqlite3').read_bytes())
             rebuilt = json.loads(first)
-            self.assertEqual(len(rebuilt['questions']), 55)
-            self.assertEqual([q for q in rebuilt['questions'] if q['kind'] == 'command'], commands)
+            self.assertEqual(len(rebuilt['questions']), 95)
+            self.assertEqual([q for q in rebuilt['questions'] if q['kind'] in ('command', 'code_reading')], authored)
+            self.assertEqual(rebuilt['references'], original['references'])
             index = json.loads((questions/'index.json').read_text())
-            self.assertEqual(index['topics'][0]['question_count'], 55)
+            self.assertEqual(index['topics'][0]['question_count'], 95)
             self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 35)
 
     def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
@@ -142,9 +143,9 @@ class DatabaseTests(unittest.TestCase):
     def test_docker_keeps_questions_without_answers(self):
         data=json.loads((QUESTIONS_DIR/'docker.json').read_text())
         original=self.db.execute("SELECT question FROM questions WHERE topic_id='docker' ORDER BY ordinal").fetchall()
-        self.assertEqual(len(data['questions']), 55)
-        self.assertEqual(len({q['id'] for q in data['questions']}), 55)
-        theory = [q for q in data['questions'] if q['kind'] != 'command']
+        self.assertEqual(len(data['questions']), 95)
+        self.assertEqual(len({q['id'] for q in data['questions']}), 95)
+        theory = [q for q in data['questions'] if q['kind'] == 'open_ended']
         self.assertEqual([q['question'] for q in theory],
                          [q['question'] for q in original])
         for q in theory:
@@ -166,7 +167,7 @@ class DatabaseTests(unittest.TestCase):
         for t in self.db.execute('SELECT id FROM topics'):
             data=json.loads((QUESTIONS_DIR/(t[0]+'.json')).read_text())
             for q in data['questions']:
-                if q['kind'] == 'command':
+                if q['kind'] in ('command', 'code_reading'):
                     continue
                 row=self.db.execute('SELECT * FROM question_bank WHERE id=?',(q['id'],)).fetchone()
                 self.assertEqual(q['question'],row['question'])
@@ -174,6 +175,17 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(q.get('answer_status', 'missing'),row['answer_status'])
                 count+=1
         self.assertEqual(count,self.db.execute('SELECT COUNT(*) FROM questions').fetchone()[0])
+
+    def test_code_reading_exercises_have_snippets_and_no_grading_answers(self):
+        data = json.loads((QUESTIONS_DIR/'docker.json').read_text())
+        exercises = [q for q in data['questions'] if q['kind'] == 'code_reading']
+        self.assertEqual(len(exercises), 40)
+        self.assertEqual({q['language'] for q in exercises}, {'dockerfile', 'yaml', 'sh'})
+        for q in exercises:
+            self.assertTrue(q['question'].strip(), q['id'])
+            self.assertGreater(len(q['code'].splitlines()), 2, q['id'])
+            self.assertNotIn('answers', q)
+            self.assertNotIn('answer', q)
 
     def test_search_is_populated_and_usable(self):
         count=self.db.execute('SELECT COUNT(*) FROM question_search').fetchone()[0]

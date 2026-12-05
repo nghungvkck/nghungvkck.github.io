@@ -793,12 +793,376 @@
       "answers": [
         "docker cp ./config.json web:/tmp/config.json"
       ]
+    },
+    {
+      "id": "docker-code-001",
+      "kind": "code_reading",
+      "question": "Explain what this Dockerfile does during the image build and when a container starts. Which directory is served? Does EXPOSE make port 8000 accessible from the host by itself?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "dockerfile",
+      "code": "FROM python:3.12-slim\nWORKDIR /srv\nCOPY public/ ./\nEXPOSE 8000\nCMD [\"python\", \"-m\", \"http.server\", \"8000\", \"--bind\", \"0.0.0.0\"]"
+    },
+    {
+      "id": "docker-code-002",
+      "kind": "code_reading",
+      "question": "This project has a package-lock.json and an npm build script that creates dist/. Explain the two build stages. Which files reach the final image, and why are the package files copied before the source code?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "dockerfile",
+      "code": "FROM node:22-alpine AS build\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=build /app/dist/ /usr/share/nginx/html/\nEXPOSE 80"
+    },
+    {
+      "id": "docker-code-003",
+      "kind": "code_reading",
+      "question": "An image uses ENTRYPOINT [\"/entrypoint.sh\"]. The file below is executable and its default CMD is [\"python\", \"-m\", \"http.server\", \"8000\"]. Explain the startup steps and the role of exec \"$@\". How does it affect delivery of the stop signal to the application?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "#!/bin/sh\nset -eu\nmkdir -p /app/data\nprintf 'Starting application on host %s\\n' \"$(hostname)\"\nexec \"$@\""
+    },
+    {
+      "id": "docker-code-004",
+      "kind": "code_reading",
+      "question": "Explain how these two services start and communicate. What must happen before the API starts? Where is the database stored, and is it published to a host port? Assume my-api:1.0 reads DB_HOST, DB_USER, DB_NAME and DB_PASSWORD.",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: my-api:1.0\n    ports:\n      - \"8080:8000\"\n    environment:\n      DB_HOST: db\n      DB_USER: app\n      DB_NAME: app\n      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: app\n      POSTGRES_DB: app\n      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U app -d app\"]\n      interval: 5s\n      timeout: 3s\n      retries: 10\n    volumes:\n      - db-data:/var/lib/postgresql/data\nvolumes:\n  db-data:"
+    },
+    {
+      "id": "docker-code-005",
+      "kind": "code_reading",
+      "question": "Explain what each command does. After the first container is removed, what will the last command print, and why?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "sh",
+      "code": "docker volume create app-data\ndocker run --rm --mount type=volume,src=app-data,dst=/data alpine:3.21 \\\n  sh -c 'printf \"hello\\n\" > /data/message.txt'\ndocker run --rm --mount type=volume,src=app-data,dst=/data alpine:3.21 \\\n  cat /data/message.txt"
+    },
+    {
+      "id": "docker-code-006",
+      "kind": "code_reading",
+      "question": "Explain the network created here and how the second container locates cache. Why can it contact port 6379 without a -p option? Does localhost inside the second container refer to the Redis container?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker network create app-net\ndocker run -d --name cache --network app-net redis:7-alpine\ndocker run --rm --network app-net redis:7-alpine \\\n  redis-cli -h cache -p 6379 PING"
+    },
+    {
+      "id": "docker-code-007",
+      "kind": "code_reading",
+      "question": "Assume ./site contains index.html. Explain what is mounted, which URL opens the website on the host, and what readonly changes. Will editing ./site/index.html on the host require rebuilding the image?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "sh",
+      "code": "docker run -d --name web \\\n  -p 127.0.0.1:8080:80 \\\n  --mount \"type=bind,src=$(pwd)/site,dst=/usr/share/nginx/html,readonly\" \\\n  nginx:alpine"
+    },
+    {
+      "id": "docker-code-008",
+      "kind": "code_reading",
+      "question": "Assume worker:1.0 runs a background job. Explain the memory limit, CPU limit and restart policy. Does --cpus=1.5 reserve dedicated CPU cores? What happens if the container exceeds its memory limit?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker run -d --name worker \\\n  --memory=256m \\\n  --cpus=1.5 \\\n  --restart=on-failure:3 \\\n  worker:1.0"
+    },
+    {
+      "id": "docker-code-009",
+      "kind": "code_reading",
+      "question": "Explain how this health check tests the server and what interval, timeout and retries control. If the container becomes unhealthy while the main process is still running, will Docker Engine automatically restart it solely because of that status?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "dockerfile",
+      "code": "FROM python:3.12-slim\nWORKDIR /srv\nCOPY public/ ./\nHEALTHCHECK --interval=30s --timeout=3s --retries=3 \\\n  CMD python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=2)\" || exit 1\nCMD [\"python\", \"-m\", \"http.server\", \"8000\", \"--bind\", \"0.0.0.0\"]"
+    },
+    {
+      "id": "docker-code-010",
+      "kind": "code_reading",
+      "question": "Explain this deployment script in order. Which step builds the image, when is an existing API container replaced, and what happens if the build fails? Does up -d alone prove that the application is ready to accept requests?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "#!/bin/sh\nset -eu\ndocker compose build api\ndocker compose up -d --no-deps api\ndocker compose logs --tail=50 api"
+    },
+    {
+      "id": "docker-code-011",
+      "kind": "code_reading",
+      "question": "Assume app-data already contains files and no process is writing to it. Explain how this backup works, where the archive is written, and why removing the temporary container does not remove the backup or the source volume.",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "mkdir -p backup\ndocker run --rm \\\n  --mount type=volume,src=app-data,dst=/data,readonly \\\n  --mount \"type=bind,src=$(pwd)/backup,dst=/backup\" \\\n  alpine:3.21 \\\n  tar -czf /backup/app-data.tar.gz -C /data ."
+    },
+    {
+      "id": "docker-code-012",
+      "kind": "code_reading",
+      "question": "Explain what this Compose service runs. A user on the Docker host cannot open http://localhost:8080 even though the container is running. What is wrong with the server binding, and what change would make the published port work?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  web:\n    image: python:3.12-slim\n    working_dir: /srv\n    volumes:\n      - ./site:/srv:ro\n    ports:\n      - \"8080:8000\"\n    command: [\"python\", \"-m\", \"http.server\", \"8000\", \"--bind\", \"127.0.0.1\"]"
+    },
+    {
+      "id": "docker-code-013",
+      "kind": "code_reading",
+      "question": "Explain which values APP_VERSION and APP_ENV have during build and at runtime. If the image is built with --build-arg APP_VERSION=2.4, what does it print by default? What changes with docker run -e APP_ENV=staging?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "dockerfile",
+      "code": "FROM alpine:3.21\nARG APP_VERSION=dev\nENV APP_VERSION=$APP_VERSION\nENV APP_ENV=production\nCMD [\"sh\", \"-c\", \"printf '%s %s\\\\n' \\\"$APP_VERSION\\\" \\\"$APP_ENV\\\"\"]"
+    },
+    {
+      "id": "docker-code-014",
+      "kind": "code_reading",
+      "question": "Explain how ENTRYPOINT and CMD combine. What command runs by default, and what runs with docker run my-web:1.0 9000? What does --entrypoint sh change?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "dockerfile",
+      "code": "FROM python:3.12-slim\nWORKDIR /srv\nENTRYPOINT [\"python\", \"-m\", \"http.server\"]\nCMD [\"8000\"]"
+    },
+    {
+      "id": "docker-code-015",
+      "kind": "code_reading",
+      "question": "Explain the user and file permissions in this image. Why is --chown used? Can the application normally create /app/data/output.txt, and can it write to /etc?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "dockerfile",
+      "code": "FROM python:3.12-slim\nRUN groupadd --gid 10001 app \\\n    && useradd --uid 10001 --gid app --create-home app\nWORKDIR /app\nCOPY --chown=app:app app.py ./\nRUN mkdir data && chown app:app data\nUSER app\nCMD [\"python\", \"app.py\"]"
+    },
+    {
+      "id": "docker-code-016",
+      "kind": "code_reading",
+      "question": "Explain what the cache mount stores and how it differs from node_modules. If only a source file changes, which steps need to run again? Does the mounted npm cache become part of the image?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "dockerfile",
+      "code": "# syntax=docker/dockerfile:1\nFROM node:22-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN --mount=type=cache,target=/root/.npm npm ci\nCOPY src/ ./src/\nCMD [\"node\", \"src/server.js\"]"
+    },
+    {
+      "id": "docker-code-017",
+      "kind": "code_reading",
+      "question": "The build is invoked with docker build --secret id=npmrc,src=.npmrc . . Explain how npm receives its credentials here. Is the secret mount itself retained in the image? Why would passing a token through ARG and writing it with RUN create a different exposure risk?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "dockerfile",
+      "code": "# syntax=docker/dockerfile:1\nFROM node:22-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true \\\n    npm ci --omit=dev\nCOPY src/ ./src/\nCMD [\"node\", \"src/server.js\"]"
+    },
+    {
+      "id": "docker-code-018",
+      "kind": "code_reading",
+      "question": "Run these commands from the repository root. Explain the difference between the Dockerfile path and the build context. If deploy/Dockerfile contains COPY app/ /app/, which host directory does it copy? How would a root .dockerignore affect it?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker build \\\n  --file deploy/Dockerfile \\\n  --tag registry.example.com/team/api:2.0 \\\n  ."
+    },
+    {
+      "id": "docker-code-019",
+      "kind": "code_reading",
+      "question": "Explain which service can resolve and contact the database. Can proxy directly reach db using the listed networks? Trace a request from host port 8080 through the system. Assume the API listens on 8000 and the proxy configuration forwards to api:8000.",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  proxy:\n    image: nginx:alpine\n    ports: [\"8080:80\"]\n    volumes: [\"./nginx.conf:/etc/nginx/conf.d/default.conf:ro\"]\n    networks: [front]\n  api:\n    image: my-api:1.0\n    networks: [front, back]\n  db:\n    image: redis:7-alpine\n    networks: [back]\nnetworks:\n  front: {}\n  back:\n    internal: true"
+    },
+    {
+      "id": "docker-code-020",
+      "kind": "code_reading",
+      "question": "Explain the filesystem restrictions on this container. Which of /tmp, /run and /etc can a non-root process normally write to under this configuration? What happens to files in the tmpfs mount when the container is removed?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker run --rm \\\n  --read-only \\\n  --user 10001:10001 \\\n  --tmpfs /tmp:rw,noexec,nosuid,size=64m,mode=1777 \\\n  worker:1.0"
+    },
+    {
+      "id": "docker-code-021",
+      "kind": "code_reading",
+      "question": "Explain what user, cap_drop and no-new-privileges change. Assume the application listens on port 8000 and needs no special privileges. Do these settings make its root filesystem read-only or restrict its outbound network access?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: my-api:1.0\n    user: \"10001:10001\"\n    cap_drop:\n      - ALL\n    security_opt:\n      - no-new-privileges:true\n    ports:\n      - \"8080:8000\""
+    },
+    {
+      "id": "docker-code-022",
+      "kind": "code_reading",
+      "question": "Assume the application supports API_TOKEN_FILE. Explain how it receives the token and where it reads it inside the container. Does Compose automatically put the file contents into an API_TOKEN environment variable? Is the source file baked into the image?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: my-api:1.0\n    environment:\n      API_TOKEN_FILE: /run/secrets/api_token\n    secrets:\n      - api_token\nsecrets:\n  api_token:\n    file: ./secrets/api-token.txt"
+    },
+    {
+      "id": "docker-code-023",
+      "kind": "code_reading",
+      "question": "Explain which services are selected by docker compose up -d and by docker compose --profile tools up -d. What is different if docker compose run --rm debug is invoked explicitly? Assume all images are available.",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  cache:\n    image: redis:7-alpine\n  debug:\n    image: redis:7-alpine\n    profiles: [tools]\n    entrypoint: [\"redis-cli\"]\n    command: [\"-h\", \"cache\", \"PING\"]\n    depends_on: [cache]"
+    },
+    {
+      "id": "docker-code-024",
+      "kind": "code_reading",
+      "question": "Explain what ${LOG_LEVEL:-info} and $$LOG_LEVEL do at different stages. With LOG_LEVEL=debug in the host environment, what is printed? Why would replacing $$LOG_LEVEL with $LOG_LEVEL change who expands that reference?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  probe:\n    image: alpine:3.21\n    environment:\n      LOG_LEVEL: ${LOG_LEVEL:-info}\n    command:\n      - sh\n      - -c\n      - 'printf \"level=%s\\n\" \"$$LOG_LEVEL\"'"
+    },
+    {
+      "id": "docker-code-025",
+      "kind": "code_reading",
+      "question": "Explain what depends_on guarantees here and what it does not guarantee about Redis readiness. If cache exits after api has started, does depends_on automatically restart api? How is restart: unless-stopped different from that dependency?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: my-api:1.0\n    restart: unless-stopped\n    depends_on:\n      - cache\n  cache:\n    image: redis:7-alpine\n    restart: unless-stopped"
+    },
+    {
+      "id": "docker-code-026",
+      "kind": "code_reading",
+      "question": "This entrypoint forwards SIGTERM to its worker. Explain the role of the trap, child=$! and wait. Find the shutdown race: when a trapped signal interrupts wait, does the script necessarily wait until the worker finishes its cleanup? How would you change the shutdown path?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "sh",
+      "code": "#!/bin/sh\nset -u\nchild=\nstop() {\n  if [ -n \"$child\" ]; then\n    kill -TERM \"$child\" 2>/dev/null || true\n  fi\n}\ntrap stop TERM INT\n/app/worker &\nchild=$!\nwait \"$child\"\nstatus=$?\nprintf 'Worker stopped, status=%s\\n' \"$status\"\nexit \"$status\""
+    },
+    {
+      "id": "docker-code-027",
+      "kind": "code_reading",
+      "question": "Assume this is a new, empty named volume and the standard Nginx image contains its default HTML files. Explain why the second command can list files that were originally in the image. How would volume-nocopy on the first mount change the result?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker volume create html-data\ndocker run --rm \\\n  --mount type=volume,src=html-data,dst=/usr/share/nginx/html \\\n  nginx:alpine ls /usr/share/nginx/html\ndocker run --rm \\\n  --mount type=volume,src=html-data,dst=/data \\\n  alpine:3.21 ls /data"
+    },
+    {
+      "id": "docker-code-028",
+      "kind": "code_reading",
+      "question": "Assume dev-api:1.0 has /app/node_modules installed, but ./app on the host does not contain node_modules. Explain why the application may report missing packages when started with this configuration. Does the mount merge host files with the image directory?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: dev-api:1.0\n    working_dir: /app\n    volumes:\n      - ./app:/app\n    command: [\"node\", \"server.js\"]"
+    },
+    {
+      "id": "docker-code-029",
+      "kind": "code_reading",
+      "question": "Explain which logs this configuration collects and how rotation is configured. Does it rotate a file that the application writes to /app/app.log? What output should the application use for docker compose logs to show it?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  api:\n    image: my-api:1.0\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\""
+    },
+    {
+      "id": "docker-code-030",
+      "kind": "code_reading",
+      "question": "Explain what information each command returns and how you would use it to investigate a container that repeatedly exits. Which command reports the latest exit code, and which displays the configured network addresses?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker inspect --format '{{.State.Status}} exit={{.State.ExitCode}}' api\ndocker inspect --format '{{json .NetworkSettings.Networks}}' api\ndocker logs --tail=100 --timestamps api\ndocker stats --no-stream api"
+    },
+    {
+      "id": "docker-code-031",
+      "kind": "code_reading",
+      "question": "Explain which resources the final command can remove, and which resources it leaves alone. Does the label filter select running containers? How does this differ from docker system prune?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker run --name finished-job \\\n  --label project=interview \\\n  alpine:3.21 echo done\ndocker container prune --force --filter label=project=interview"
+    },
+    {
+      "id": "docker-code-032",
+      "kind": "code_reading",
+      "question": "Explain how these commands transfer an image between Docker hosts. What metadata is kept in the archive? Does docker image save include the writable filesystem or mounted volume data of a running container?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "sh",
+      "code": "docker image save --output api-images.tar my-api:1.0\n# Copy api-images.tar to another Docker host before the next step.\ndocker image load --input api-images.tar\ndocker image ls my-api"
+    },
+    {
+      "id": "docker-code-033",
+      "kind": "code_reading",
+      "question": "Assume legacy-api is an existing container. Explain what is captured by export and what import creates. Are mounted volume contents, image history, CMD and ENTRYPOINT preserved in the same way as image save/load?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker container export --output rootfs.tar legacy-api\ndocker image import rootfs.tar recovered-api:1.0\ndocker image inspect recovered-api:1.0"
+    },
+    {
+      "id": "docker-code-034",
+      "kind": "code_reading",
+      "question": "Assume you have already authenticated to the registry and my-api:1.0 exists locally. Explain each step. Does tagging duplicate all image layers locally? Does pushing the image deploy or restart any containers?",
+      "section": "Code reading",
+      "difficulty": "basic",
+      "language": "sh",
+      "code": "docker image tag my-api:1.0 registry.example.com/team/api:1.0\ndocker image push registry.example.com/team/api:1.0\ndocker image inspect registry.example.com/team/api:1.0"
+    },
+    {
+      "id": "docker-code-035",
+      "kind": "code_reading",
+      "question": "Assume this file is started with docker compose up -d --scale worker=3. Explain how many worker containers are created and how they locate queue. Why is there no fixed container_name or host port mapping on worker?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "yaml",
+      "code": "services:\n  worker:\n    image: my-worker:1.0\n    environment:\n      REDIS_HOST: queue\n    depends_on: [queue]\n  queue:\n    image: redis:7-alpine"
+    },
+    {
+      "id": "docker-code-036",
+      "kind": "code_reading",
+      "question": "Assume the image can access its database and migrate exits with status 0 only on success. Explain the startup dependency. What happens to API startup when migration fails, and why is service_completed_successfully more suitable here than service_started?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "yaml",
+      "code": "services:\n  migrate:\n    image: my-api:1.0\n    command: [\"python\", \"manage.py\", \"migrate\"]\n    restart: \"no\"\n  api:\n    image: my-api:1.0\n    command: [\"gunicorn\", \"app:application\", \"--bind\", \"0.0.0.0:8000\"]\n    depends_on:\n      migrate:\n        condition: service_completed_successfully"
+    },
+    {
+      "id": "docker-code-037",
+      "kind": "code_reading",
+      "question": "Assume Compose declares an ordinary named volume db-data and an external volume shared-data. Compare the effects of down and down --volumes on containers, networks and those volumes. Is either command an image backup?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "sh",
+      "code": "docker compose up -d\ndocker compose down\n# Later, after starting the same project again:\ndocker compose up -d\ndocker compose down --volumes"
+    },
+    {
+      "id": "docker-code-038",
+      "kind": "code_reading",
+      "question": "Compare the process lists from these commands on a Linux Docker host. What namespace does --pid=host change? Does sharing the PID namespace also automatically share the host filesystem or network namespace?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "sh",
+      "code": "docker run --rm alpine:3.21 ps\ndocker run --rm --pid=host alpine:3.21 ps\ndocker run --rm alpine:3.21 sh -c 'echo \"PID=$$\"; ps'"
+    },
+    {
+      "id": "docker-code-039",
+      "kind": "code_reading",
+      "question": "The application is a small Go HTTP server. Explain what is compiled and what is copied into the runtime stage. Why can the final container run without the Go compiler? What assumptions does CGO_ENABLED=0 help satisfy when using scratch?",
+      "section": "Code reading",
+      "difficulty": "intermediate",
+      "language": "dockerfile",
+      "code": "FROM golang:1.24-alpine AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /out/server ./cmd/server\n\nFROM scratch\nCOPY --from=build /out/server /server\nUSER 10001:10001\nENTRYPOINT [\"/server\"]"
+    },
+    {
+      "id": "docker-code-040",
+      "kind": "code_reading",
+      "question": "Explain how init and stop_grace_period affect container shutdown. What is the purpose of a small init process when the application spawns child processes? If the application ignores SIGTERM, what happens after the grace period?",
+      "section": "Code reading",
+      "difficulty": "advanced",
+      "language": "yaml",
+      "code": "services:\n  worker:\n    image: my-worker:1.0\n    init: true\n    stop_signal: SIGTERM\n    stop_grace_period: 30s\n    command: [\"/app/worker\", \"--concurrency\", \"4\"]"
     }
   ],
   "references": [
     "https://docs.docker.com/reference/cli/docker/container/",
     "https://docs.docker.com/reference/cli/docker/image/",
     "https://docs.docker.com/reference/cli/docker/volume/",
-    "https://docs.docker.com/reference/cli/docker/network/"
+    "https://docs.docker.com/reference/cli/docker/network/",
+    "https://docs.docker.com/reference/dockerfile/",
+    "https://docs.docker.com/reference/compose-file/services/",
+    "https://docs.docker.com/engine/storage/volumes/",
+    "https://docs.docker.com/engine/network/"
   ]
 }

@@ -1,6 +1,6 @@
 # Interview question bank
 
-The bank contains **55 Docker questions in one ordered list**: 35 theory questions followed by 20 command exercises. Data for the other nine topics has been removed for rebuilding. The entire `sources/` directory, including all 10 original PDFs and `catalog.json`, is an archive only. Scripts do not read it.
+The bank contains **95 Docker questions in one ordered list**: 35 theory questions, 20 command exercises, then 40 code-reading exercises. Data for the other nine topics has been removed for rebuilding. The entire `sources/` directory, including all 10 original PDFs and `catalog.json`, is an archive only. Scripts do not read it.
 
 ## Files
 
@@ -8,7 +8,7 @@ The bank contains **55 Docker questions in one ordered list**: 35 theory questio
 | --- | --- |
 | `sources/` | Personal document archive; not read by scripts |
 | `data/active-topics.json` | SQLite topics exported for the website; currently only `docker` |
-| `data/questions/docker.json` | Unified bank: 35 imported theory questions and 20 authored command exercises |
+| `data/questions/docker.json` | Unified bank: 35 imported theory questions, 20 authored command exercises and 40 code-reading exercises |
 | `data/questions/index.json` | Generated topic index; currently Docker only |
 | `data/overrides.json` | Website export overrides; do not modify SQLite |
 | `database/interview.sqlite3` | Canonical theory question bank, with historical source metadata and page text |
@@ -17,13 +17,15 @@ The bank contains **55 Docker questions in one ordered list**: 35 theory questio
 | `scripts/` | Read-only SQLite export and query tools; standard library only |
 | `tests/` | Database integrity, read-only export, command grading, UI behavior and legacy quiz utility tests |
 
-The unified bank uses schema version 2. Empty answer fields, empty choices, repeated topic/source IDs, raw text and import hashes are omitted from public questions; full PDF import metadata remains in SQLite. Command records retain their reference answers and grading rules. The topic index counts all 55 questions. SQLite and import statistics count only the 35 PDF questions.
+The unified bank uses schema version 2. Empty answer fields, empty choices, repeated topic/source IDs, raw text and import hashes are omitted from public questions; full PDF import metadata remains in SQLite. Command records retain their reference answers and grading rules. The topic index counts all 95 questions. SQLite and import statistics count only the 35 PDF questions.
 
-`data/questions/docker.json` is also the canonical source for authored command exercises. Keep this file in version control: `build.py` exports theory questions from SQLite and preserves existing records with `kind: "command"`, along with documentation references. Deleting the file also deletes the authored exercises; SQLite does not contain them.
+`data/questions/docker.json` is also the canonical source for authored command and code-reading exercises. Keep this file in version control: `build.py` exports theory questions from SQLite and preserves existing records with `kind: "command"` or `kind: "code_reading"`, along with documentation references. Deleting the file also deletes the authored exercises; SQLite does not contain them.
 
 ## Website
 
-Open `../interview.html` through an HTTP server or GitHub Pages and select Docker. The page fetches one bank and numbers questions continuously from 1 to 55. Theory questions remain read-only. Command exercises provide a single-line input and a **Check** button; Enter also submits. Feedback reads **Correct.** or **Incorrect. Try again.** Editing the input clears previous feedback.
+Open `../interview.html` through an HTTP server or GitHub Pages and select Docker. The practice screen shows one question at a time on the left and a numbered question navigator on the right, grouped into Theory, Commands and Code reading. Use the numbers or Previous/Next to move between questions 1–95. The active number is highlighted. On narrow screens the navigator sits below the question. Long questions and the navigator scroll independently within the screen. Change topic returns to the topic picker.
+
+Theory questions include labeled, resizable writing spaces for self-practice. Writing and command feedback remain in the current page's question nodes when switching between questions. They are not saved to browser storage or a server, and clear when the page reloads or a topic is selected again. Code-reading exercises show a Dockerfile, Compose configuration or shell script in a syntax-highlighted, scrollable code block, followed by the same temporary writing space. They are not graded. Command exercises provide a single-line input and a **Check** button; Enter also submits. Feedback reads **Correct.** or **Incorrect. Try again.** Editing the input clears previous feedback.
 
 `../js/command-checker.mjs` compares commands in the browser without executing them. It supports the aliases declared per exercise, whitespace, basic quoting, short/long flags, reordered flags before positional arguments, grouped flags such as `-it`, and values such as `--name=web`. Arguments, names, tags and port mappings must match. It is not a complete shell interpreter and does not support pipelines or compound commands. Reference answers are included in the public question JSON.
 
@@ -48,7 +50,7 @@ Both scripts open the existing database in read-only mode and use only Python’
 
 Make permanent theory edits in SQLite. `data/overrides.json` remains available for website-only changes: the `topics` map holds shared defaults (currently `"docker": {"answer": null}`), and the `questions` map holds per-question overrides keyed by IDs such as `docker-0001`, applied after topic defaults. An override with `"answer": null` omits answers and associated fields from the exported question data. Overrides do not modify SQLite, query results or database statistics. Keep `content_hash` and `question_search` consistent when editing database questions or answers directly.
 
-Edit command exercises directly in the `questions` array of `data/questions/docker.json`. Preserve their IDs, `kind: "command"`, command aliases and reference answers. The original 35 theory IDs and 20 command IDs are unchanged; list numbering comes from array order.
+Edit command exercises directly in the `questions` array of `data/questions/docker.json`. Preserve their IDs, `kind: "command"`, command aliases and reference answers. Edit code-reading exercises in the same array, preserving their IDs, `kind: "code_reading"`, `question`, `language` (`dockerfile`, `yaml` or `sh`) and `code` fields. They have no reference answers. The original 35 theory IDs and 20 command IDs are unchanged; the 40 code-reading records follow them, and list numbering comes from array order.
 
 ## Enable another database topic
 

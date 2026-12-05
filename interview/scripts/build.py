@@ -88,9 +88,10 @@ def build():
 
             target = QUESTIONS_DIR / f'{topic}.json'
             previous = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {}
-            commands = [{key: value for key, value in q.items() if value not in (None, '', [])}
-                        for q in previous.get('questions', []) if q['kind'] == 'command']
-            questions = public_rows + commands
+            authored = [{key: value for key, value in q.items() if value not in (None, '', [])}
+                        for q in previous.get('questions', [])
+                        if q['kind'] in ('command', 'code_reading')]
+            questions = public_rows + authored
             if len({q['id'] for q in questions}) != len(questions):
                 raise ValueError(f'Duplicate question IDs in {topic}')
             bank_counts[topic] = len(questions)

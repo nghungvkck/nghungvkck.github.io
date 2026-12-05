@@ -1,4 +1,5 @@
 import { checkCommand } from './command-checker.mjs?v=20261205-1';
+import { highlightCode } from './syntax-highlight.mjs?v=20261205-1';
 
 const $ = id => document.getElementById(id);
 const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
@@ -6,8 +7,37 @@ const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
 const ENABLED_TOPIC_IDS = new Set(['docker']);
 let activeTopic = null;
 
+function createTheoryQuestion(question) {
+    const item = document.createElement('li');
+    const prompt = document.createElement('label');
+    const input = document.createElement('textarea');
+    item.className = question.kind === 'code_reading' ? 'code-question' : 'theory-question';
+    prompt.textContent = question.question;
+    prompt.htmlFor = question.id;
+    input.id = question.id;
+    input.className = 'theory-answer';
+    input.rows = 4;
+    input.placeholder = 'Write your answer here…';
+    input.autocomplete = 'off';
+    item.append(prompt);
+    if (question.kind === 'code_reading') {
+        const snippet = document.createElement('pre');
+        const code = document.createElement('code');
+        snippet.className = 'question-code';
+        snippet.tabIndex = 0;
+        snippet.setAttribute('aria-label', `${question.language} code`);
+        code.className = `language-${question.language}`;
+        highlightCode(code, question.code, question.language);
+        snippet.append(code);
+        item.append(snippet);
+    }
+    item.append(input);
+    return item;
+}
+
 function createCommandQuestion(question) {
     const item = document.createElement('li');
+    item.className = 'command-question';
     const prompt = document.createElement('label');
     const input = document.createElement('input');
     const form = document.createElement('form');
@@ -67,12 +97,64 @@ async function showTopic(topic, button) {
         $('question-count').textContent = `${doc.questions.length} ${doc.questions.length === 1 ? 'question' : 'questions'}`;
         const items = doc.questions.map(question => {
             if (question.kind === 'command') return createCommandQuestion(question);
-            const item = document.createElement('li');
-            item.textContent = question.question;
-            return item;
+            return createTheoryQuestion(question);
         });
-        $('question-list').replaceChildren(...items);
+        let currentIndex = 0;
+        const navigationButtons = [];
+        function selectQuestion(index) {
+            if (index < 0 || index >= items.length) return;
+            currentIndex = index;
+            // Reuse the same nodes to keep writing and feedback only in this session.
+            $('question-list').replaceChildren(items[index]);
+            $('question-list').start = index + 1;
+            $('question-position').textContent = `Question ${index + 1} / ${items.length}`;
+            $('previous-question').disabled = index === 0;
+            $('next-question').disabled = index === items.length - 1;
+            navigationButtons.forEach((node, buttonIndex) => {
+                if (buttonIndex === index) node.setAttribute('aria-current', 'step');
+                else node.removeAttribute('aria-current');
+            });
+            navigationButtons[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            $('question-content').scrollTop = 0;
+        }
+        $('question-navigation').replaceChildren();
+        const groups = new Map();
+        const labels = { open_ended: 'Theory', command: 'Commands', code_reading: 'Code reading' };
+        doc.questions.forEach((question, index) => {
+            if (!groups.has(question.kind)) {
+                const group = document.createElement('div');
+                const heading = document.createElement('p');
+                const grid = document.createElement('div');
+                group.className = 'question-navigation-group';
+                heading.className = 'question-group-title';
+                heading.id = `navigation-${question.kind}`;
+                heading.textContent = labels[question.kind] || 'Questions';
+                grid.className = 'question-number-grid';
+                grid.setAttribute('role', 'group');
+                grid.setAttribute('aria-labelledby', heading.id);
+                group.append(heading, grid);
+                $('question-navigation').append(group);
+                groups.set(question.kind, grid);
+            }
+            const jump = document.createElement('button');
+            jump.type = 'button';
+            jump.className = 'question-number';
+            jump.textContent = String(index + 1);
+            jump.title = question.question;
+            jump.setAttribute('aria-label', `Question ${index + 1}: ${question.question}`);
+            jump.setAttribute('aria-controls', 'question-list');
+            jump.addEventListener('click', () => selectQuestion(index));
+            groups.get(question.kind).append(jump);
+            navigationButtons.push(jump);
+        });
+        $('previous-question').onclick = () => selectQuestion(currentIndex - 1);
+        $('next-question').onclick = () => selectQuestion(currentIndex + 1);
+        $('question-position').textContent = '';
+        $('previous-question').disabled = true;
+        $('next-question').disabled = true;
+        selectQuestion(0);
         $('questions-view').hidden = false;
+        document.body.dataset.mode = 'practice';
         $('app-message').textContent = items.length ? '' : 'No questions yet.';
         $('questions-title').focus({ preventScroll: true });
     } catch {
@@ -80,6 +162,12 @@ async function showTopic(topic, button) {
         $('app-message').textContent = 'Unable to load questions. Select the topic to retry.';
     }
 }
+
+$('change-topic').addEventListener('click', () => {
+    delete document.body.dataset.mode;
+    $('questions-view').hidden = true;
+    $('topics-title').focus({ preventScroll: true });
+});
 
 async function loadTopics() {
     $('app-message').textContent = '';

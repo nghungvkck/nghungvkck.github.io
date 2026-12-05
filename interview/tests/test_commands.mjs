@@ -57,15 +57,18 @@ test('rejects wrong arguments, missing/extra flags, shell expressions and case c
     assert.equal(checkCommand('docker exec -it web bash', questions[11]), false);
 });
 
-test('topic UI keeps theory read-only and checks command answers on submit', async () => {
+test('topic UI provides temporary theory writing spaces and checks command answers on submit', async () => {
     class Element {
-        constructor() { this.children = []; this.events = {}; this.attributes = {}; this.dataset = {}; this.textContent = ''; }
+        constructor(tagName) { this.tagName = tagName; this.children = []; this.events = {}; this.attributes = {}; this.dataset = {}; this.value = ''; }
+        get textContent() { return this.children.map(child => typeof child === 'string' ? child : child.textContent).join(''); }
+        set textContent(value) { this.children = value ? [value] : []; }
         append(...nodes) { this.children.push(...nodes); }
         replaceChildren(...nodes) { this.children = nodes; }
         setAttribute(name, value) { this.attributes[name] = value; }
         removeAttribute(name) { delete this.attributes[name]; }
         addEventListener(name, callback) { this.events[name] = callback; }
         focus() {}
+        scrollIntoView() {}
     }
     const elements = new Map();
     const get = id => {
@@ -75,8 +78,9 @@ test('topic UI keeps theory read-only and checks command answers on submit', asy
     const previousDocument = globalThis.document;
     const previousFetch = globalThis.fetch;
     globalThis.document = {
+        body: get('body'),
         getElementById: get,
-        createElement: () => new Element(),
+        createElement: tagName => new Element(tagName),
         querySelectorAll: () => get('topic-list').children
     };
     globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(url)) });
@@ -86,11 +90,74 @@ test('topic UI keeps theory read-only and checks command answers on submit', asy
         assert.equal(get('topic-list').children.length, 1);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
-        assert.equal(get('question-list').children.length, 55);
-        assert.equal(get('question-count').textContent, '55 questions');
-        assert.equal(get('topic-list').children[0].children[1].textContent, '55 questions');
-        assert.ok(get('question-list').children.slice(0, 35).every(item => item.children.length === 0));
-        const [label, form, feedback] = get('question-list').children[35].children;
+        assert.equal(get('question-list').children.length, 1);
+        assert.equal(get('body').dataset.mode, 'practice');
+        assert.equal(get('question-count').textContent, '95 questions');
+        assert.equal(get('topic-list').children[0].children[1].textContent, '95 questions');
+        const buttons = () => get('question-navigation').children.flatMap(group => group.children[1].children);
+        const jump = index => {
+            buttons()[index].events.click();
+            assert.equal(get('question-list').children.length, 1);
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 95`);
+            assert.equal(buttons().filter(button => button.attributes['aria-current']).length, 1);
+            assert.equal(buttons()[index].attributes['aria-current'], 'step');
+            return get('question-list').children[0];
+        };
+        assert.equal(buttons().length, 95);
+        assert.equal(get('question-navigation').children.length, 3);
+        assert.equal(get('previous-question').disabled, true);
+        assert.equal(get('next-question').disabled, false);
+        get('next-question').onclick();
+        assert.equal(get('question-position').textContent, 'Question 2 / 95');
+        get('previous-question').onclick();
+        assert.equal(get('question-position').textContent, 'Question 1 / 95');
+        jump(94);
+        assert.equal(get('next-question').disabled, true);
+        get('next-question').onclick();
+        assert.equal(get('question-position').textContent, 'Question 95 / 95');
+        for (let index = 0; index < 35; index++) {
+            const item = jump(index);
+            const [label, textarea] = item.children;
+            assert.equal(item.children.length, 2);
+            assert.equal(textarea.tagName, 'textarea');
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.autocomplete, 'off');
+            assert.equal(textarea.value, '');
+        }
+        const theoryInput = jump(0).children[1];
+        theoryInput.value = 'My practice answer';
+        jump(1);
+        assert.equal(jump(0).children[1], theoryInput);
+        assert.equal(theoryInput.value, 'My practice answer');
+        await get('topic-list').children[0].events.click();
+        const freshTheoryInput = get('question-list').children[0].children[1];
+        assert.notEqual(freshTheoryInput, theoryInput);
+        assert.equal(freshTheoryInput.value, '');
+        const codeQuestions = practice.questions.filter(q => q.kind === 'code_reading');
+        for (const [index, question] of codeQuestions.entries()) {
+            const item = jump(55 + index);
+            const [label, snippet, textarea] = item.children;
+            assert.equal(item.className, 'code-question');
+            assert.equal(item.children.length, 3);
+            assert.equal(label.textContent, question.question);
+            assert.equal(snippet.tagName, 'pre');
+            assert.equal(snippet.tabIndex, 0);
+            assert.equal(snippet.children[0].tagName, 'code');
+            assert.equal(snippet.children[0].textContent, codeQuestions[index].code);
+            assert.equal(snippet.children[0].className, `language-${codeQuestions[index].language}`);
+            assert.ok(snippet.children[0].children.some(child => child.tagName === 'span'));
+            assert.equal(textarea.tagName, 'textarea');
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.autocomplete, 'off');
+            assert.equal(textarea.value, '');
+        }
+        jump(55).children[2].value = 'My code explanation';
+        jump(56);
+        assert.equal(jump(55).children[2].value, 'My code explanation');
+        await get('topic-list').children[0].events.click();
+        assert.equal(jump(55).children[2].value, '');
+        const commandItem = jump(35);
+        const [label, form, feedback] = commandItem.children;
         const [input] = form.children;
         assert.equal(label.htmlFor, input.id);
         assert.equal(input.type, 'text');
@@ -104,6 +171,37 @@ test('topic UI keeps theory read-only and checks command answers on submit', asy
         form.events.submit({ preventDefault() {} });
         assert.equal(feedback.textContent, 'Correct.');
         assert.equal(input.attributes['aria-invalid'], 'false');
+        jump(0);
+        assert.equal(jump(35), commandItem);
+        assert.equal(input.value, 'docker ps');
+        assert.equal(feedback.textContent, 'Correct.');
+        get('change-topic').events.click();
+        assert.equal(get('body').dataset.mode, undefined);
+        assert.equal(get('questions-view').hidden, true);
+        await get('topic-list').children[0].events.click();
+        assert.equal(get('body').dataset.mode, 'practice');
+        assert.equal(get('question-position').textContent, 'Question 1 / 95');
+        assert.equal(jump(35).children[1].children[0].value, '');
+        const { highlightCode } = await import('../../js/syntax-highlight.mjs');
+        const code = new Element('code');
+        const source = '# comment\nprintf \'<script>alert("x")</script> & text\\n\'';
+        highlightCode(code, source, 'sh');
+        assert.equal(code.textContent, source);
+        const tokens = [];
+        function inspect(node) {
+            for (const child of node.children) {
+                if (typeof child === 'string') continue;
+                assert.equal(child.tagName, 'span');
+                tokens.push(child.className);
+                inspect(child);
+            }
+        }
+        inspect(code);
+        assert.ok(tokens.includes('token comment'));
+        assert.ok(tokens.some(token => token.includes('string')));
+        highlightCode(code, source, 'unknown-language');
+        assert.equal(code.textContent, source);
+        assert.equal(code.children.length, 1);
     } finally {
         globalThis.document = previousDocument;
         globalThis.fetch = previousFetch;

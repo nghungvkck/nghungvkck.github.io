@@ -8,10 +8,10 @@
     <meta property="og:title" content="Interview - nghung Blog" />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="css/style.css?v=20260522-1" />
-    <link rel="stylesheet" href="css/interview.css?v=20261205-5" />
+    <link rel="stylesheet" href="css/interview.css?v=20261205-11" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
     <script src="js/features.js" defer></script>
-    <script src="js/interview.js?v=20261205-5" type="module"></script>
+    <script src="js/interview.js?v=20261205-10" type="module"></script>
 </head>
 <body class="interview-page">
     <nav class="navbar" aria-label="Main navigation">
@@ -37,14 +37,31 @@
         <div id="app-message" role="status" aria-live="polite"></div>
         <noscript><p>JavaScript is required to view questions.</p></noscript>
 
-        <section aria-labelledby="topics-title">
-            <h2 id="topics-title">Topics</h2>
+        <section id="topic-picker" aria-labelledby="topics-title">
+            <h2 id="topics-title" tabindex="-1">Topics</h2>
             <div id="topic-list" class="topic-grid" aria-label="Topics"><p>Loading topics…</p></div>
         </section>
         <section id="questions-view" class="questions-section" aria-labelledby="questions-title" hidden>
-            <h2 id="questions-title" tabindex="-1"></h2>
-            <p id="question-count" class="muted"></p>
-            <ol id="question-list" class="question-list"></ol>
+            <div class="practice-heading">
+                <div class="practice-topic"><h2 id="questions-title" tabindex="-1"></h2><p id="question-count" class="muted"></p></div>
+                <button id="change-topic" class="text-button" type="button">Change topic</button>
+            </div>
+            <div class="practice-layout">
+                <div class="question-panel">
+                    <p id="question-position" class="question-position" role="status" aria-live="polite" aria-atomic="true"></p>
+                    <div id="question-content" class="question-content">
+                        <ol id="question-list" class="question-list"></ol>
+                    </div>
+                    <div class="question-controls">
+                        <button id="previous-question" class="question-step" type="button">← Previous</button>
+                        <button id="next-question" class="question-step" type="button">Next →</button>
+                    </div>
+                </div>
+                <aside class="question-sidebar" aria-labelledby="question-navigation-title">
+                    <h3 id="question-navigation-title">Questions</h3>
+                    <nav id="question-navigation" aria-label="Question navigation"></nav>
+                </aside>
+            </div>
         </section>
     </main>
     <footer class="home-footer"><a href="index.html" class="brand-mark" aria-label="nghung Blog"><span class="brand-ring"></span></a><a href="about.html" class="home-footer-link">About me</a><p class="home-footer-credit">Developed by <a href="about.html">Hưng</a></p></footer>
