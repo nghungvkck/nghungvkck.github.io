@@ -22,6 +22,20 @@
       "collection_year": 2026,
       "file": "aws.json",
       "question_count": 120
+    },
+    {
+      "id": "llm",
+      "name": "LLM & NLP",
+      "collection_year": 2026,
+      "file": "llm.json",
+      "question_count": 201
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "collection_year": 2026,
+      "file": "data-science.json",
+      "question_count": 181
     }
   ]
 }

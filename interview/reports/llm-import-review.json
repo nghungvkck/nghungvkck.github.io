@@ -1,0 +1,207 @@
+{
+  "input_count": 151,
+  "exact_duplicate_groups": [],
+  "normalization": "Unicode casefold, punctuation/whitespace normalization",
+  "lexical_candidates_threshold": 0.72,
+  "lexical_candidates": [
+    {
+      "numbers": [
+        17,
+        39
+      ],
+      "similarity": 0.723
+    },
+    {
+      "numbers": [
+        18,
+        26
+      ],
+      "similarity": 0.764
+    },
+    {
+      "numbers": [
+        39,
+        71
+      ],
+      "similarity": 0.73
+    },
+    {
+      "numbers": [
+        68,
+        76
+      ],
+      "similarity": 0.81
+    },
+    {
+      "numbers": [
+        68,
+        114
+      ],
+      "similarity": 0.721
+    },
+    {
+      "numbers": [
+        71,
+        72
+      ],
+      "similarity": 0.742
+    },
+    {
+      "numbers": [
+        76,
+        114
+      ],
+      "similarity": 0.764
+    },
+    {
+      "numbers": [
+        76,
+        146
+      ],
+      "similarity": 0.805
+    },
+    {
+      "numbers": [
+        86,
+        117
+      ],
+      "similarity": 0.734
+    },
+    {
+      "numbers": [
+        114,
+        146
+      ],
+      "similarity": 0.723
+    }
+  ],
+  "semantic_review": [
+    {
+      "numbers": [
+        43,
+        83
+      ],
+      "reason": "Both ask about few-shot learning; classification-specific versus general prompting.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        42,
+        90,
+        115,
+        121
+      ],
+      "reason": "Overlapping decisions about prompting and fine-tuning; keep different decision contexts.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        20,
+        70,
+        79,
+        109
+      ],
+      "reason": "Embedding, retrieval and RAG evaluation/drift share metrics but evaluate different layers.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        18,
+        68
+      ],
+      "reason": "Bi/cross encoders and reranking are related, not identical.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        144,
+        145
+      ],
+      "reason": "Complementary knowledge-graph questions: integration versus selection.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        28,
+        139
+      ],
+      "reason": "Long-sequence compute versus serving constraints.",
+      "action": "retain: distinct angle"
+    },
+    {
+      "numbers": [
+        138,
+        151
+      ],
+      "reason": "Serving performance versus broader deployment bottlenecks.",
+      "action": "retain: distinct angle"
+    }
+  ],
+  "decision": "Keep all 151; no exact duplicates. Semantic review is editorial, not an exhaustive model-based proof. Related questions retain distinct contexts.",
+  "editorial_completions": [
+    {
+      "number": 4,
+      "original": "What is SentencePiece and when is it preferable to classic whitespace-based?",
+      "replacement": "What is SentencePiece and when is it preferable to classic whitespace-based tokenization?",
+      "status": "editorial reconstruction; original wording unavailable"
+    },
+    {
+      "number": 13,
+      "original": "What is the difference between token embeddings, sentence embeddings, and...",
+      "replacement": "What is the difference between token embeddings, sentence embeddings, and document embeddings?",
+      "status": "editorial reconstruction; original wording unavailable"
+    },
+    {
+      "number": 26,
+      "original": "What is the difference between encoder-only, decoder-only, and...",
+      "replacement": "What is the difference between encoder-only, decoder-only, and encoder-decoder transformer architectures?",
+      "status": "editorial reconstruction; original wording unavailable"
+    },
+    {
+      "number": 27,
+      "original": "What do the feed-forward block, residual path, and layer normalization...",
+      "replacement": "What do the feed-forward block, residual path, and layer normalization contribute to a transformer?",
+      "status": "editorial reconstruction; original wording unavailable"
+    },
+    {
+      "number": 111,
+      "original": "What is the difference between full fine-tuning and parameter-efficient...",
+      "replacement": "What is the difference between full fine-tuning and parameter-efficient fine-tuning?",
+      "status": "editorial reconstruction; original wording unavailable"
+    },
+    {
+      "number": 113,
+      "original": "What is the difference between supervised fine-tuning, instruction tuning,...",
+      "replacement": "What is the difference between supervised fine-tuning, instruction tuning, and preference optimization?",
+      "status": "editorial reconstruction; original wording unavailable"
+    }
+  ],
+  "source_units": "15 chapter sections stored as source_pages 1-15; these are logical sections, not PDF pages.",
+  "code_review": {
+    "date": "2026-12-06",
+    "counts": {
+      "LangChain": 15,
+      "LangGraph": 15,
+      "Transformers, Datasets & PEFT": 10,
+      "Sentence Transformers": 5,
+      "Tokenization & NLP": 5
+    },
+    "validation": "Python syntax and website rendering; library runtime and model calls not executed. Missing external objects are identified in prompts. Intentional bugs are exercise material.",
+    "references": [
+      "https://docs.langchain.com/oss/python/langchain/models",
+      "https://reference.langchain.com/python/langchain/agents/factory/create_agent",
+      "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "https://reference.langchain.com/python/langgraph/types/interrupt",
+      "https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter",
+      "https://huggingface.co/docs/transformers/main/en/llm_tutorial",
+      "https://huggingface.co/docs/transformers/main/en/chat_templating",
+      "https://huggingface.co/docs/datasets/en/process",
+      "https://huggingface.co/docs/peft/main/en/quicktour",
+      "https://www.sbert.net/docs/package_reference/sentence_transformer/SentenceTransformer.html",
+      "https://www.sbert.net/docs/package_reference/cross_encoder/model.html",
+      "https://www.sbert.net/docs/package_reference/sentence_transformer/losses.html",
+      "https://github.com/openai/tiktoken",
+      "https://spacy.io/usage/linguistic-features"
+    ]
+  }
+}

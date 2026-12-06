@@ -87,7 +87,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
     try {
         await import('../../js/interview.js');
         await new Promise(resolve => setImmediate(resolve));
-        assert.equal(get('topic-list').children.length, 3);
+        assert.equal(get('topic-list').children.length, 5);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
         assert.equal(get('question-list').children.length, 1);
@@ -104,6 +104,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
             return get('question-list').children[0];
         };
         assert.equal(buttons().length, 95);
+
         assert.equal(get('question-navigation').children.length, 3);
         assert.equal(get('previous-question').disabled, true);
         assert.equal(get('next-question').disabled, false);
@@ -203,13 +204,13 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         assert.equal(code.textContent, source);
         assert.equal(code.children.length, 1);
 
-        // CV uses single-select answers and ungraded Python writing spaces.
+        // CV uses ungraded theory and Python writing spaces.
         await get('topic-list').children[1].events.click();
         assert.equal(get('questions-title').textContent, 'Computer Vision');
         assert.equal(get('question-count').textContent, '90 questions');
         assert.equal(get('question-navigation').children.length, 2);
         assert.equal(buttons().length, 90);
-        assert.equal(get('question-navigation').children[0].children[0].textContent, 'Multiple choice');
+        assert.equal(get('question-navigation').children[0].children[0].textContent, 'Theory');
         const cvQuestions = JSON.parse(fs.readFileSync(new URL('../data/questions/cv.json', import.meta.url))).questions;
         const cvJump = index => {
             buttons()[index].events.click();
@@ -218,40 +219,16 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         };
         for (let index = 0; index < 60; index++) {
             const item = cvJump(index);
-            assert.equal(item.className, 'multiple-choice-question');
-            const [choiceForm] = item.children;
-            assert.equal(choiceForm.children.length, 2);
-            const [fieldset, result] = choiceForm.children;
-            assert.equal(fieldset.tagName, 'fieldset');
-            assert.equal(fieldset.children[0].tagName, 'legend');
-            assert.equal(fieldset.children[0].textContent, cvQuestions[index].question);
-            const radios = fieldset.children.slice(1).map(label => label.children[0]);
-            assert.equal(radios.length, 4);
-            assert.ok(radios.every(radio => radio.type === 'radio' && radio.name === cvQuestions[index].id && radio.required));
-            assert.equal(result.textContent, '');
-            assert.equal(result.dataset.result, undefined);
-            const wrong = cvQuestions[index].choices.findIndex(choice => !choice.is_correct);
-            radios[wrong].checked = true;
-            choiceForm.events.change();
-            assert.equal(result.dataset.result, 'incorrect');
-            assert.equal(result.textContent, 'Incorrect. Try again.');
-            radios[wrong].checked = false;
-            const correct = cvQuestions[index].choices.findIndex(choice => choice.is_correct === 1);
-            radios[correct].checked = true;
-            choiceForm.events.change();
-            assert.equal(result.textContent, 'Correct.');
-            assert.equal(result.dataset.result, 'correct');
-            radios[correct].checked = false;
-            radios[wrong].checked = true;
-            choiceForm.events.change();
-            assert.equal(result.dataset.result, 'incorrect');
-            radios[wrong].checked = false;
-            radios[correct].checked = true;
-            choiceForm.events.change();
+            assert.equal(item.className, 'theory-question');
+            assert.equal(item.children.length, 2);
+            const [label, textarea] = item.children;
+            assert.equal(label.textContent, cvQuestions[index].question);
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.tagName, 'textarea');
+            textarea.value = `My explanation ${index}`;
             cvJump(60);
             assert.equal(cvJump(index), item);
-            assert.equal(radios[correct].checked, true);
-            assert.equal(result.dataset.result, 'correct');
+            assert.equal(textarea.value, `My explanation ${index}`);
         }
         for (let index = 60; index < 90; index++) {
             const item = cvJump(index);
@@ -272,8 +249,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         await get('topic-list').children[1].events.click();
         assert.equal(cvJump(60).children[2].value, '');
         assert.notEqual(cvJump(60).children[2], cvInput);
-        const freshRadio = cvJump(0).children[0].children[0].children[1].children[0];
-        assert.ok(!freshRadio.checked);
+        assert.equal(cvJump(0).children[1].value, '');
         // AWS has editorial MCQs and ungraded Boto3 coding exercises.
         await get('topic-list').children[2].events.click();
         assert.equal(get('questions-title').textContent, 'AWS');
@@ -324,6 +300,65 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         assert.equal(awsJump(100).children[2].value, '');
         const awsRadio = awsJump(0).children[0].children[0].children[1].children[0];
         assert.ok(!awsRadio.checked);
+        await get('topic-list').children[3].events.click();
+        assert.equal(get('questions-title').textContent, 'LLM & NLP');
+        assert.equal(get('question-count').textContent, '201 questions');
+        assert.equal(buttons().length, 201);
+        assert.equal(get('question-navigation').children.length, 2);
+        assert.equal(get('question-navigation').children[0].children[0].textContent, 'Theory');
+        const llm = JSON.parse(fs.readFileSync(new URL('../data/questions/llm.json', import.meta.url))).questions;
+        const llmJump = index => {
+            buttons()[index].events.click();
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 201`);
+            return get('question-list').children[0];
+        };
+        for (let index = 0; index < 201; index++) {
+            const item = llmJump(index);
+            assert.equal(item.children[0].textContent, llm[index].question);
+            assert.equal(item.className, index < 151 ? 'theory-question' : 'code-question');
+            const input = item.children[index < 151 ? 1 : 2];
+            assert.equal(input.tagName, 'textarea');
+            if (index >= 151) {
+                assert.equal(item.children[1].children[0].textContent, llm[index].code);
+                assert.equal(item.children[1].children[0].className, 'language-python');
+            }
+            input.value = `Explanation ${index}`;
+        }
+        assert.equal(get('next-question').disabled, true);
+        assert.equal(llmJump(0).children[1].value, 'Explanation 0');
+        assert.equal(llmJump(151).children[2].value, 'Explanation 151');
+        await get('topic-list').children[3].events.click();
+        assert.equal(llmJump(0).children[1].value, '');
+        assert.equal(llmJump(151).children[2].value, '');
+        await get('topic-list').children[4].events.click();
+        assert.equal(get('questions-title').textContent, 'Data Science');
+        assert.equal(get('question-count').textContent, '181 questions');
+        assert.equal(buttons().length, 181);
+        assert.equal(get('question-navigation').children.length, 1);
+        assert.equal(get('question-navigation').children[0].children[0].textContent, 'Theory');
+        const ds = JSON.parse(fs.readFileSync(new URL('../data/questions/data-science.json', import.meta.url))).questions;
+        const dsJump = index => {
+            buttons()[index].events.click();
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 181`);
+            return get('question-list').children[0];
+        };
+        for (let index = 0; index < ds.length; index++) {
+            const item = dsJump(index);
+            assert.equal(item.className, 'theory-question');
+            assert.equal(item.children.length, 2);
+            const [label, textarea] = item.children;
+            assert.equal(label.textContent, ds[index].question);
+            assert.equal(label.htmlFor, textarea.id);
+            assert.equal(textarea.tagName, 'textarea');
+            textarea.value = `My answer ${index}`;
+        }
+        assert.equal(get('next-question').disabled, true);
+        assert.equal(dsJump(0).children[1].value, 'My answer 0');
+        assert.equal(get('previous-question').disabled, true);
+        assert.equal(dsJump(180).children[1].value, 'My answer 180');
+        await get('topic-list').children[4].events.click();
+        assert.equal(dsJump(0).children[1].value, '');
+        assert.equal(dsJump(180).children[1].value, '');
         // Switching back keeps the Docker renderer and its bank intact.
         await get('topic-list').children[0].events.click();
         assert.equal(get('question-count').textContent, '95 questions');

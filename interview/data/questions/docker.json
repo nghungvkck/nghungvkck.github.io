@@ -17,7 +17,7 @@
     {
       "id": "docker-0001",
       "kind": "open_ended",
-      "question": "Can you tell something about docker container?",
+      "question": "What is a Docker container? Explain how its processes, filesystem and isolation relate to its image and the host kernel.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 7,
@@ -35,7 +35,7 @@
     {
       "id": "docker-0003",
       "kind": "open_ended",
-      "question": "What is a DockerFile?",
+      "question": "What is a Dockerfile? Explain how its instructions define an image build and distinguish build-time instructions from the default runtime command.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 7,
@@ -44,7 +44,7 @@
     {
       "id": "docker-0004",
       "kind": "open_ended",
-      "question": "Can you tell what is the functionality of a hypervisor?",
+      "question": "Compare a hypervisor-based virtual machine with a Linux container. Which kernel does each application use, and where can a VM fit into Docker Desktop?",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 8,
@@ -62,7 +62,7 @@
     {
       "id": "docker-0006",
       "kind": "open_ended",
-      "question": "Can you tell something about docker namespace?",
+      "question": "Explain how Linux namespaces isolate container processes, networking and mounts. How do namespaces differ from cgroups?",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 9,
@@ -71,7 +71,7 @@
     {
       "id": "docker-0007",
       "kind": "open_ended",
-      "question": "What is the docker command that lists the status of all docker\ncontainers?",
+      "question": "How do docker ps and docker ps -a differ? Explain the difference between a container being running, exited and healthy.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 9,
@@ -80,7 +80,7 @@
     {
       "id": "docker-0008",
       "kind": "open_ended",
-      "question": "On what circumstances will you lose data stored in a\ncontainer?",
+      "question": "Compare data in a container writable layer, a named volume and a bind mount. What survives stopping, restarting, removing and recreating the container?",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 9,
@@ -98,7 +98,7 @@
     {
       "id": "docker-0010",
       "kind": "open_ended",
-      "question": "How many Docker components are there?",
+      "question": "Describe how the Docker CLI, Docker Engine daemon, container runtime and image registry interact when you build, pull and run an image.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 10,
@@ -116,7 +116,7 @@
     {
       "id": "docker-0012",
       "kind": "open_ended",
-      "question": "What command can you run to export a docker image as an\narchive?",
+      "question": "How would you save an image to a tar archive for transfer to another Docker host? Explain what docker image save preserves and how it differs from docker container export.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 11,
@@ -125,7 +125,7 @@
     {
       "id": "docker-0013",
       "kind": "open_ended",
-      "question": "What command can be run to import a pre-exported Docker\nimage into another Docker host?",
+      "question": "How would you restore an archive created by docker image save on another host? Compare docker image load with docker image import and explain which archive format each expects.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 11,
@@ -134,7 +134,7 @@
     {
       "id": "docker-0014",
       "kind": "open_ended",
-      "question": "Can a paused container be removed from Docker?",
+      "question": "How would you remove a paused Linux container? Compare a graceful unpause-and-stop workflow with forced removal, including the effect on in-memory state and mounted data.",
       "section": "Basic",
       "difficulty": "basic",
       "page_start": 11,
@@ -170,7 +170,7 @@
     {
       "id": "docker-0018",
       "kind": "open_ended",
-      "question": "Can a container restart by itself?",
+      "question": "Compare the no, on-failure, always and unless-stopped restart policies. How do process exit, a manual stop and a daemon restart affect behavior? Does an unhealthy status alone trigger an Engine restart?",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 13,
@@ -188,7 +188,7 @@
     {
       "id": "docker-0020",
       "kind": "open_ended",
-      "question": "What is the purpose of the volume parameter in a docker run\ncommand?",
+      "question": "Compare the -v/--volume and --mount options for named volumes and bind mounts. Explain their source/target syntax and behavior when a bind-mount source path is missing.",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 14,
@@ -197,7 +197,7 @@
     {
       "id": "docker-0021",
       "kind": "open_ended",
-      "question": "Where are docker volumes stored in docker?",
+      "question": "How do you inspect where a Docker volume is mounted? Why should you avoid assuming a fixed host path across rootful Linux Engine, rootless Docker, Docker Desktop and volume drivers?",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 14,
@@ -215,7 +215,7 @@
     {
       "id": "docker-0023",
       "kind": "open_ended",
-      "question": "Can you tell the what are the purposes of up, run, and start\ncommands of docker compose?",
+      "question": "Compare docker compose up, docker compose run and docker compose start. Discuss creation, reuse, one-off containers, dependency startup and port publishing.",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 14,
@@ -224,7 +224,7 @@
     {
       "id": "docker-0024",
       "kind": "open_ended",
-      "question": "What are the basic requirements for the docker to run on\nany system?",
+      "question": "What kernel and runtime support is needed to run Linux containers? Compare native Linux Engine with Docker Desktop on macOS or Windows, and distinguish Linux containers from Windows containers.",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 15,
@@ -260,7 +260,7 @@
     {
       "id": "docker-0028",
       "kind": "open_ended",
-      "question": "What is the way to establish communication between\ndocker host and Linux host?",
+      "question": "An application in a Linux bridge-network container must be reachable from another machine. Explain server binding, published ports, host IP addresses, routing and firewall rules. How does container localhost differ from host localhost?",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 16,
@@ -269,7 +269,7 @@
     {
       "id": "docker-0029",
       "kind": "open_ended",
-      "question": "What is the best way of deleting a container?",
+      "question": "Describe a safe workflow to stop and remove an application container. Compare docker stop, docker rm, docker rm -f and docker rm -v, distinguishing anonymous volumes, named volumes and bind-mounted data.",
       "section": "Intermediate",
       "difficulty": "intermediate",
       "page_start": 17,
@@ -287,7 +287,7 @@
     {
       "id": "docker-0031",
       "kind": "open_ended",
-      "question": "Can we use JSON instead of YAML while developing docker-\ncompose file in Docker?",
+      "question": "How would you validate and inspect a resolved Compose configuration with docker compose config? Explain interpolation, merged files and why resolved output may contain sensitive values.",
       "section": "Advanced",
       "difficulty": "advanced",
       "page_start": 17,
@@ -296,7 +296,7 @@
     {
       "id": "docker-0032",
       "kind": "open_ended",
-      "question": "How many containers you can run in docker and what are\nthe factors influencing this limit?",
+      "question": "Which resource limits and workload characteristics determine how many containers a host can run? Explain how you would measure capacity rather than assume a universal maximum.",
       "section": "Advanced",
       "difficulty": "advanced",
       "page_start": 17,
@@ -314,7 +314,7 @@
     {
       "id": "docker-0034",
       "kind": "open_ended",
-      "question": "How to use docker for multiple application environments?",
+      "question": "How would you reuse a Compose application across development, staging and production? Discuss immutable image references, configuration overrides, secrets and separate project resources.",
       "section": "Advanced",
       "difficulty": "advanced",
       "page_start": 18,
@@ -323,7 +323,7 @@
     {
       "id": "docker-0035",
       "kind": "open_ended",
-      "question": "How will you ensure that a container 1 runs before container\n2 while using docker compose?",
+      "question": "How would you make an API wait for its database to become ready in Docker Compose? Compare service_started, service_healthy and service_completed_successfully, and explain why the application still needs connection retries.",
       "section": "Advanced",
       "difficulty": "advanced",
       "page_start": 19,
@@ -646,11 +646,6 @@
           "docker",
           "image",
           "build"
-        ],
-        [
-          "docker",
-          "buildx",
-          "build"
         ]
       ],
       "options": [
@@ -842,7 +837,7 @@
     {
       "id": "docker-code-006",
       "kind": "code_reading",
-      "question": "Explain the network created here and how the second container locates cache. Why can it contact port 6379 without a -p option? Does localhost inside the second container refer to the Redis container?",
+      "question": "Explain how the second container resolves cache on this user-defined network and can reach port 6379 without publishing it. What does localhost refer to inside each container? Could redis-cli fail if Redis is not ready yet, and how would you add bounded retries?",
       "section": "Code reading",
       "difficulty": "intermediate",
       "language": "sh",
@@ -860,11 +855,11 @@
     {
       "id": "docker-code-008",
       "kind": "code_reading",
-      "question": "Assume worker:1.0 runs a background job. Explain the memory limit, CPU limit and restart policy. Does --cpus=1.5 reserve dedicated CPU cores? What happens if the container exceeds its memory limit?",
+      "question": "Assume a Linux Docker host with memory and swap limit support, and worker:1.0 runs a background job. Explain the memory/swap limit, CPU quota and restart policy. Does --cpus=1.5 reserve dedicated cores? If the kernel kills a process under memory pressure, when would the container exit and its restart policy apply?",
       "section": "Code reading",
       "difficulty": "intermediate",
       "language": "sh",
-      "code": "docker run -d --name worker \\\n  --memory=256m \\\n  --cpus=1.5 \\\n  --restart=on-failure:3 \\\n  worker:1.0"
+      "code": "docker run -d --name worker \\\n  --memory=256m --memory-swap=256m \\\n  --cpus=1.5 \\\n  --restart=on-failure:3 \\\n  worker:1.0"
     },
     {
       "id": "docker-code-009",
@@ -914,7 +909,7 @@
     {
       "id": "docker-code-014",
       "kind": "code_reading",
-      "question": "Explain how ENTRYPOINT and CMD combine. What command runs by default, and what runs with docker run my-web:1.0 9000? What does --entrypoint sh change?",
+      "question": "Assume this image is tagged my-web:1.0. Explain how ENTRYPOINT and CMD combine for docker run my-web:1.0 and docker run my-web:1.0 9000. What runs with docker run --entrypoint sh my-web:1.0 -c 'echo hello', and how are the original ENTRYPOINT and CMD affected?",
       "section": "Code reading",
       "difficulty": "basic",
       "language": "dockerfile",
@@ -941,7 +936,7 @@
     {
       "id": "docker-code-017",
       "kind": "code_reading",
-      "question": "The build is invoked with docker build --secret id=npmrc,src=.npmrc . . Explain how npm receives its credentials here. Is the secret mount itself retained in the image? Why would passing a token through ARG and writing it with RUN create a different exposure risk?",
+      "question": "Build with this command: docker build --secret id=npmrc,src=.npmrc .\nExplain how npm receives its credentials. Is the secret mount itself retained in the image? Could an install script still copy or log the secret? Compare this with passing a token through ARG and writing it in a RUN instruction.",
       "section": "Code reading",
       "difficulty": "advanced",
       "language": "dockerfile",
@@ -968,7 +963,7 @@
     {
       "id": "docker-code-020",
       "kind": "code_reading",
-      "question": "Explain the filesystem restrictions on this container. Which of /tmp, /run and /etc can a non-root process normally write to under this configuration? What happens to files in the tmpfs mount when the container is removed?",
+      "question": "Assume worker:1.0 declares no VOLUME instructions, uses normal root-owned image directories, and the only writable mount is the /tmp tmpfs below. Explain which of /tmp, /run and /etc UID 10001 can normally write to. What do noexec and the size limit control, and what happens to tmpfs data when the container stops?",
       "section": "Code reading",
       "difficulty": "intermediate",
       "language": "sh",
@@ -1022,7 +1017,7 @@
     {
       "id": "docker-code-026",
       "kind": "code_reading",
-      "question": "This entrypoint forwards SIGTERM to its worker. Explain the role of the trap, child=$! and wait. Find the shutdown race: when a trapped signal interrupts wait, does the script necessarily wait until the worker finishes its cleanup? How would you change the shutdown path?",
+      "question": "This entrypoint attempts to forward SIGTERM to a worker. Explain trap, child=$! and wait. Find two shutdown races: a signal received before child is assigned, and a trapped signal interrupting wait before worker cleanup finishes. How would you revise the shutdown path and test it?",
       "section": "Code reading",
       "difficulty": "advanced",
       "language": "sh",
@@ -1163,6 +1158,12 @@
     "https://docs.docker.com/reference/dockerfile/",
     "https://docs.docker.com/reference/compose-file/services/",
     "https://docs.docker.com/engine/storage/volumes/",
-    "https://docs.docker.com/engine/network/"
+    "https://docs.docker.com/engine/network/",
+    "https://docs.docker.com/reference/cli/docker/image/save/",
+    "https://docs.docker.com/reference/cli/docker/image/load/",
+    "https://docs.docker.com/compose/how-tos/startup-order/",
+    "https://docs.docker.com/engine/containers/start-containers-automatically/",
+    "https://docs.docker.com/engine/containers/resource_constraints/",
+    "https://docs.docker.com/reference/cli/docker/compose/config/"
   ]
 }

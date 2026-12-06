@@ -1,0 +1,373 @@
+{
+  "input_count": 181,
+  "section_counts": {
+    "Statistics – Thống kê (8 câu)": 8,
+    "2. Data Science (27 câu)": 27,
+    "3. Data Analysis (12 câu)": 12,
+    "4. Machine Learning (31 câu)": 31,
+    "5. Deep Learning (31 câu)": 31,
+    "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)": 27,
+    "7. Natural Language Processing (NLP)": 45
+  },
+  "policy": "Preserve all supplied questions, including repeats; no answer keys or automatic grading. NLP multiple-choice/true-false wording converted to open explanations.",
+  "duplicate_groups": [
+    [
+      "data-science-0007",
+      "data-science-0010"
+    ],
+    [
+      "data-science-0038",
+      "data-science-0112"
+    ],
+    [
+      "data-science-0179",
+      "data-science-0180"
+    ]
+  ],
+  "numbering_notes": "Includes extra Miscellaneous Q52, two NLP items numbered 44 plus repeated NES at labels 43/44; unique IDs follow source appearance, not source numbering. NLP has 45 extracted entries despite header saying 44.",
+  "source_units": "7 logical sections, not physical pages.",
+  "editorial_changes": [
+    {
+      "id": "data-science-0106",
+      "source_label": "28",
+      "original": "Why Is TensorFlow the Most Preferred Library in Deep Learning?",
+      "replacement": "Compare TensorFlow with other deep learning frameworks for a defined project. Which criteria would justify choosing it, and why is there no universally most-preferred library?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0118",
+      "source_label": "9",
+      "original": "How will you calculate eigenvalues and eigenvectors of the following 3x3 matrix?",
+      "replacement": "Explain how to calculate eigenvalues and eigenvectors of a 3 x 3 matrix. The source matrix is missing: describe the general procedure and state what numerical input is needed for a numerical result.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0127",
+      "source_label": "18",
+      "original": "You have run the association rules algorithm on your dataset, and the two rules  =>  and  =>  have been found to be relevant. What else must be true?",
+      "replacement": "The source association-rule expressions are missing. Explain support, confidence and lift, and what rule details and frequencies you would need before deriving an implication between two association rules.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0137",
+      "source_label": "1",
+      "original": "Which of the following techniques can be used for keyword normalization in NLP, the process of converting a keyword into its base form?",
+      "replacement": "Explain stemming and lemmatization as keyword normalization techniques. Compare how they produce base forms.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0138",
+      "source_label": "2",
+      "original": "Which of the following techniques can be used to compute the distance between two word vectors in NLP?",
+      "replacement": "Compare cosine distance and Euclidean distance between word vectors. Explain how normalization affects them.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0139",
+      "source_label": "3",
+      "original": "What are the possible features of a text corpus in NLP?",
+      "replacement": "Describe features that can represent a text corpus, including counts, TF-IDF, n-grams and embeddings.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0140",
+      "source_label": "4",
+      "original": "You created a document term matrix on the input data of 20K documents for a Machine Learning model. Which of the following can be used to reduce the dimensions of data?",
+      "replacement": "Given a document-term matrix for 20,000 documents, explain how you would reduce dimensionality and evaluate information loss.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0141",
+      "source_label": "5",
+      "original": "Which of the text parsing techniques can be used for noun phrase detection, verb phrase detection, subject detection, and object detection in NLP?",
+      "replacement": "Compare syntactic parsing methods for detecting noun phrases, verb phrases, subjects and objects.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0142",
+      "source_label": "6",
+      "original": "Dissimilarity between words expressed using cosine similarity will have values significantly higher than 0.5. True or False?",
+      "replacement": "Explain the difference between cosine similarity and cosine distance. Is a value above 0.5 a universal indication that two words are dissimilar? Justify your answer.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0143",
+      "source_label": "7",
+      "original": "Which one of the following are keyword Normalization techniques in NLP?",
+      "replacement": "Compare keyword normalization methods in NLP and discuss when normalization can remove useful information.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0144",
+      "source_label": "8",
+      "original": "Which of the below are NLP use cases?",
+      "replacement": "Describe several NLP use cases and explain the input, output and evaluation goal of each.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0145",
+      "source_label": "9",
+      "original": "In a corpus of N documents, one randomly chosen document contains a total of T terms and the term “hello” appears K times. What is the correct value for the product of TF (term frequency) and IDF (inverse-document-frequency), if the term “hello” appears in approximately one-third of the total documents?",
+      "replacement": "In a corpus of N documents, a selected document contains T terms and the word hello occurs K times. If hello appears in one-third of the documents, derive TF-IDF under an explicitly stated TF and IDF convention.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0146",
+      "source_label": "10",
+      "original": "In NLP, the algorithm decreases the weight for commonly used words and increases the weight for words that are not used very much in a collection of documents. What is this technique?",
+      "replacement": "Explain the weighting technique that downweights common corpus words and upweights distinctive words. Discuss its assumptions.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0147",
+      "source_label": "11",
+      "original": "In NLP, the process of removing words like “and”, “is”, “a”, “an”, “the” from a sentence is called as what?",
+      "replacement": "Explain stop-word removal and discuss when removing words such as and, is, a and the may hurt a task.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0148",
+      "source_label": "12",
+      "original": "In NLP, the process of converting a sentence or paragraph into tokens is referred to as Stemming. True or False?",
+      "replacement": "Distinguish tokenization from stemming and explain whether converting a paragraph into tokens is stemming.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0149",
+      "source_label": "13",
+      "original": "In NLP, tokens are converted into numbers before giving to any Neural Network. True or False?",
+      "replacement": "Explain how text tokens are represented numerically before being processed by a neural network. Distinguish token IDs from embeddings.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0150",
+      "source_label": "14",
+      "original": "In NLP, words represented as vectors are called Neural Word Embeddings. True or False?",
+      "replacement": "Explain neural word embeddings and how they differ from one-hot word representations.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0151",
+      "source_label": "15",
+      "original": "In NLP, Context modeling is supported with which one of the following word embeddings?",
+      "replacement": "Compare static and contextual word embeddings. How does each represent a word used in different contexts?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0152",
+      "source_label": "16",
+      "original": "In NLP, Bidirectional context is supported by which of the following embeddings?",
+      "replacement": "Explain bidirectional contextual embeddings and compare their context access with causal embeddings.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0153",
+      "source_label": "17",
+      "original": "Which one of the following Word embeddings can be custom trained for a specific subject in NLP?",
+      "replacement": "Describe how word embeddings can be trained or adapted for a specialized subject. What data and evaluation would you need?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0154",
+      "source_label": "18",
+      "original": "Word embeddings capture multiple dimensions of data and are represented as vectors. True or False?",
+      "replacement": "Explain what the dimensions of a word embedding represent and why individual dimensions may not have simple labels.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0155",
+      "source_label": "19",
+      "original": "In NLP, Word embedding vectors help establish distance between two tokens. True or False?",
+      "replacement": "Explain how distances or similarities between embedding vectors can express token relationships and where this interpretation can fail.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0156",
+      "source_label": "20",
+      "original": "Language biases are introduced due to historical data used during training of word embeddings. Which one amongst the below is not an example of bias?",
+      "replacement": "Explain how historical training data can introduce bias into word embeddings. Give examples of biased and non-biased associations and describe an evaluation approach.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0157",
+      "source_label": "21",
+      "original": "Which of the following will be a better choice to address NLP use cases such as semantic similarity, reading comprehension, and common sense reasoning?",
+      "replacement": "Compare model choices for semantic similarity, reading comprehension and commonsense reasoning. Explain why model selection depends on data, metrics and constraints.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0158",
+      "source_label": "22",
+      "original": "Transformer architecture was first introduced with?",
+      "replacement": "Describe the original Transformer proposal and its encoder-decoder architecture. What task was it introduced for?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0159",
+      "source_label": "23",
+      "original": "Which of the following architecture can be trained faster and needs less amount of training data?",
+      "replacement": "Compare the training time and data requirements of candidate NLP architectures under a defined task and compute budget. Explain why no universal winner can be chosen without these conditions.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0160",
+      "source_label": "24",
+      "original": "Same word can have multiple word embeddings possible with which model?",
+      "replacement": "Explain how contextual embedding models can assign different representations to the same word in different sentences.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0161",
+      "source_label": "25",
+      "original": "Which architecture trains two independent LSTM language models left to right and right to left and shallowly concatenates them?",
+      "replacement": "Describe the bidirectional language-model components of ELMo and explain how their representations are combined. Distinguish contextual feature extraction from joint bidirectional attention.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0162",
+      "source_label": "26",
+      "original": "Which model uses a unidirectional language model for producing word embedding?",
+      "replacement": "Explain how a unidirectional language model produces contextual representations and compare it with bidirectional alternatives.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0163",
+      "source_label": "27",
+      "original": "In this architecture, the relationship between all words in a sentence is modelled irrespective of their position. Which architecture is this?",
+      "replacement": "Explain how self-attention models relationships between tokens and why positional information is still needed.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0164",
+      "source_label": "28",
+      "original": "List 10 use cases to be solved using NLP techniques.",
+      "replacement": "List 10 NLP use cases and describe the target output for each.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0165",
+      "source_label": "29",
+      "original": "Transformer model pays attention to the most important word in Sentence. True or False?",
+      "replacement": "Evaluate the claim that a Transformer pays attention only to the most important word in a sentence. Explain attention weights across tokens, layers and heads.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0166",
+      "source_label": "30",
+      "original": "Which NLP model gives the best accuracy amongst the following?",
+      "replacement": "Design a fair comparison of NLP models for a specific task. Which metrics, data splits and resource constraints would you use instead of claiming one model always has the best accuracy?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0167",
+      "source_label": "31",
+      "original": "Permutation Language models is a feature of which model?",
+      "replacement": "Explain permutation language modeling and its relationship to XLNet. How does it differ from standard left-to-right modeling?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0168",
+      "source_label": "32",
+      "original": "Transformer XL uses relative positional embedding. True or False?",
+      "replacement": "Explain how Transformer-XL uses relative positional information and segment recurrence.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0169",
+      "source_label": "33",
+      "original": "What is Naive Bayes algorithm, when can we use this algorithm in NLP?",
+      "replacement": "What is the Naive Bayes algorithm, and when would you use it for an NLP task?",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0170",
+      "source_label": "34",
+      "original": "Explain Dependency Parsing in NLP.",
+      "replacement": "Explain dependency parsing in NLP, including its output representation and typical uses.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0171",
+      "source_label": "35",
+      "original": "What is text Summarization?",
+      "replacement": "What is text summarization? Compare extractive and abstractive methods and explain how to evaluate them.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0172",
+      "source_label": "36",
+      "original": "What is NLTK? How is it different from Spacy?",
+      "replacement": "What is NLTK? Compare it with spaCy in terms of components, workflows and suitable tasks.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0173",
+      "source_label": "37",
+      "original": "What is information extraction?",
+      "replacement": "What is information extraction? Describe entities, relations and events as possible outputs.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0174",
+      "source_label": "38",
+      "original": "What is Bag of Words?",
+      "replacement": "What is Bag of Words? Explain its representation, strengths and limitations.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0175",
+      "source_label": "39",
+      "original": "What is Pragmatic Ambiguity in NLP?",
+      "replacement": "What is pragmatic ambiguity in NLP? Give an example and explain why sentence form alone may not resolve it.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0176",
+      "source_label": "40",
+      "original": "What is a Masked Language Model?",
+      "replacement": "What is a masked language model? Explain the training objective and how it differs from causal language modeling.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0177",
+      "source_label": "41",
+      "original": "What are the best NLP Tools?",
+      "replacement": "How would you choose NLP tools for a project? Compare libraries against the task, language support, deployment constraints and evaluation needs.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0178",
+      "source_label": "42",
+      "original": "What is POS tagging?",
+      "replacement": "What is POS tagging? Describe its inputs, outputs and common sources of ambiguity.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0179",
+      "source_label": "43",
+      "original": "What is NES?",
+      "replacement": "The source asks What is NES? but does not define the acronym. State what context you would request before interpreting NES in an NLP pipeline; do not assume it means NER.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0180",
+      "source_label": "44",
+      "original": "What is NES?",
+      "replacement": "The source repeats What is NES? without defining the acronym. Explain how you would disambiguate the term and verify its intended meaning before describing a component.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    },
+    {
+      "id": "data-science-0181",
+      "source_label": "44",
+      "original": "There have some various common elements of natural language processing.",
+      "replacement": "Describe common components of an NLP pipeline and explain how tokenization, normalization, tagging, parsing and task-specific modeling can fit together.",
+      "reason": "Convert to self-contained open response; missing options/data or ambiguous/presumptive wording not treated as verified facts."
+    }
+  ],
+  "missing_information": [
+    "Miscellaneous 9 lacks a matrix",
+    "Miscellaneous 18 lacks rule expressions",
+    "NLP answer choices absent",
+    "NES acronym undefined; not silently changed to NER"
+  ]
+}

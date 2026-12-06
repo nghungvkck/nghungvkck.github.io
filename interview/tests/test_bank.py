@@ -25,6 +25,8 @@ class RebuildTests(unittest.TestCase):
         original = json.loads((QUESTIONS_DIR/'docker.json').read_text())
         original_cv = json.loads((QUESTIONS_DIR/'cv.json').read_text())
         original_aws = json.loads((QUESTIONS_DIR/'aws.json').read_text())
+        original_llm = json.loads((QUESTIONS_DIR/'llm.json').read_text())
+        original_ds = json.loads((QUESTIONS_DIR/'data-science.json').read_text())
         authored = [q for q in original['questions'] if q['kind'] in ('command', 'code_reading')]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -33,6 +35,8 @@ class RebuildTests(unittest.TestCase):
             (questions/'docker.json').write_text(json.dumps(original))
             (questions/'cv.json').write_text(json.dumps(original_cv))
             (questions/'aws.json').write_text(json.dumps(original_aws))
+            (questions/'llm.json').write_text(json.dumps(original_llm))
+            (questions/'data-science.json').write_text(json.dumps(original_ds))
             shutil.copyfile(DATABASE_PATH, root/'bank.sqlite3')
             database_before = (root/'bank.sqlite3').read_bytes()
             original_open = Path.open
@@ -58,6 +62,8 @@ class RebuildTests(unittest.TestCase):
                     first = (questions/'docker.json').read_bytes()
                     first_cv = (questions/'cv.json').read_bytes()
                     first_aws = (questions/'aws.json').read_bytes()
+                    first_llm = (questions/'llm.json').read_bytes()
+                    first_ds = (questions/'data-science.json').read_bytes()
                     build.build()
                 self.assertEqual(first, (questions/'docker.json').read_bytes())
                 self.assertEqual(first_cv, (questions/'cv.json').read_bytes())
@@ -71,9 +77,15 @@ class RebuildTests(unittest.TestCase):
             self.assertEqual(index['topics'][0]['question_count'], 95)
             self.assertEqual(json.loads(first_cv), original_cv)
             self.assertEqual(index['topics'][1]['question_count'], 90)
+            self.assertEqual(json.loads(first_ds), original_ds)
+            self.assertEqual(first_ds, (questions/'data-science.json').read_bytes())
+            self.assertEqual(index['topics'][4]['question_count'], 181)
+            self.assertEqual(json.loads(first_llm), original_llm)
+            self.assertEqual(first_llm, (questions/'llm.json').read_bytes())
+            self.assertEqual(index['topics'][3]['question_count'], 201)
             self.assertEqual(json.loads(first_aws), original_aws)
             self.assertEqual(index['topics'][2]['question_count'], 120)
-            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 195)
+            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 527)
 
     def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -135,7 +147,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(set(counts),set(load_active_topics()))
         self.assertTrue(all(n>0 for n in counts.values()))
         # Documentary counts for complete interview collections; detect TOC/list pollution.
-        for topic,n in [('docker',35), ('cv',60), ('aws',100)]:
+        for topic,n in [('docker',35), ('cv',60), ('aws',100), ('llm',151), ('data-science',181)]:
             self.assertEqual(counts[topic],n,topic)
 
     def test_answer_page_references_are_valid(self):
@@ -145,9 +157,9 @@ class DatabaseTests(unittest.TestCase):
             self.assertTrue(1<=r['page_start']<=r['page_end']<=r['page_count'],r['id'])
 
     def test_only_enabled_topic_data_remains(self):
-        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv', 'aws'})
-        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv', 'aws'})
-        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'aws.json', 'index.json'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv', 'aws', 'llm', 'data-science'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv', 'aws', 'llm', 'data-science'})
+        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'aws.json', 'llm.json', 'data-science.json', 'index.json'})
         self.assertFalse((INTERVIEW_DIR/'data/extracted').exists())
         self.assertFalse((INTERVIEW_DIR/'data/practice').exists())
         overrides = json.loads((INTERVIEW_DIR/'data/overrides.json').read_text())
@@ -254,25 +266,31 @@ class DatabaseTests(unittest.TestCase):
             for key in ('answer', 'answers', 'choices', 'grading'):
                 self.assertNotIn(key, q)
 
-    def test_cv_has_sixty_source_questions_and_thirty_ungraded_python_exercises(self):
+    def test_cv_has_sixty_open_prompts_and_thirty_ungraded_python_exercises(self):
         data = json.loads((QUESTIONS_DIR/'cv.json').read_text())
         self.assertEqual(len(data['questions']), 90)
         self.assertEqual(len({q['id'] for q in data['questions']}), 90)
-        multiple_choice, exercises = data['questions'][:60], data['questions'][60:]
-        for index, q in enumerate(multiple_choice, 1):
+        import hashlib
+        theory, exercises = data['questions'][:60], data['questions'][60:]
+        audit = json.loads((INTERVIEW_DIR/'reports/cv-editorial-review.json').read_text())
+        self.assertEqual(len(audit['questions']), 60)
+        self.assertEqual(len({q['section'] for q in theory}), 6)
+        for index, q in enumerate(theory, 1):
             self.assertEqual(q['id'], f'cv-{index:04d}')
-            self.assertEqual(q['kind'], 'multiple_choice')
-            self.assertEqual([c['label'] for c in q['choices']], list('abcd'))
-            correct = [c for c in q['choices'] if c['is_correct'] == 1]
-            self.assertEqual(len(correct), 1, q['id'])
-            self.assertEqual(correct[0]['text'], q['answer'])
-            self.assertTrue(q['explanation'].strip())
-            source = self.db.execute('SELECT raw_text,page_start,page_end FROM questions WHERE id=?',
-                                     (q['id'],)).fetchone()
-            self.assertTrue(source['raw_text'].startswith(f'{index}. '))
-            self.assertTrue(1 <= source['page_start'] <= source['page_end'] <= 11)
-        self.assertEqual(multiple_choice[0]['question'], 'What is the primary goal of Computer Vision?')
-        self.assertIn('Optical Character Recognition', multiple_choice[-1]['question'])
+            self.assertEqual(q['kind'], 'open_ended')
+            for key in ('choices', 'answer', 'answers', 'explanation', 'answer_status', 'grading'):
+                self.assertNotIn(key, q)
+            row = self.db.execute('SELECT * FROM questions WHERE id=?', (q['id'],)).fetchone()
+            self.assertEqual(row['raw_text'], q['question'])
+            self.assertEqual(row['content_hash'], hashlib.sha256(q['question'].encode()).hexdigest())
+            search = self.db.execute('SELECT question,answer FROM question_search WHERE question_id=?', (q['id'],)).fetchone()
+            self.assertEqual(tuple(search), (q['question'], ''))
+            self.assertEqual(audit['questions'][index-1]['question'], q['question'])
+        for table in ('answers', 'choices'):
+            self.assertEqual(self.db.execute(f"SELECT COUNT(*) FROM {table} WHERE question_id IN (SELECT id FROM questions WHERE topic_id='cv')").fetchone()[0], 0)
+        prompts = ' '.join(q['question'] for q in theory)
+        for concept in ('ResNet', 'MobileNetV2', 'Vision Transformer', 'YOLO', 'U-Net', 'Canny', 'CTC'):
+            self.assertIn(concept, prompts)
         self.assertEqual(sum(q['section'] == 'OpenCV' for q in exercises), 15)
         self.assertEqual(sum(q['section'] == 'PyTorch' for q in exercises), 15)
         for q in exercises:
@@ -283,6 +301,88 @@ class DatabaseTests(unittest.TestCase):
             for key in ('answer', 'answers', 'choices', 'explanation', 'grading'):
                 self.assertNotIn(key, q)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM question_search WHERE topic_id='cv'").fetchone()[0], 60)
+
+    def test_llm_open_questions_code_and_source_audit(self):
+        import hashlib
+        import re
+        from collections import Counter
+        data = json.loads((QUESTIONS_DIR/'llm.json').read_text())
+        theory, code = data['questions'][:151], data['questions'][151:]
+        self.assertEqual(len(data['questions']), 201)
+        self.assertEqual(len({q['id'] for q in data['questions']}), 201)
+        audit = json.loads((INTERVIEW_DIR/'reports/llm-import-review.json').read_text())
+        self.assertEqual(audit['input_count'], 151)
+        self.assertEqual(audit['exact_duplicate_groups'], [])
+        self.assertEqual(len(audit['editorial_completions']), 6)
+        prompts = [re.sub(r'[^\w]+', ' ', q['question'].casefold()).strip() for q in theory]
+        self.assertEqual(len(set(prompts)), 151)
+        self.assertEqual(len({q['section'] for q in theory}), 15)
+        for index, q in enumerate(theory, 1):
+            self.assertEqual(q['id'], f'llm-{index:04d}')
+            self.assertEqual(q['kind'], 'open_ended')
+            self.assertNotIn('...', q['question'])
+            row = self.db.execute('SELECT * FROM questions WHERE id=?', (q['id'],)).fetchone()
+            self.assertEqual(row['content_hash'], hashlib.sha256(q['question'].encode()).hexdigest())
+            search = self.db.execute('SELECT question,answer FROM question_search WHERE question_id=?', (q['id'],)).fetchone()
+            self.assertEqual(tuple(search), (q['question'], ''))
+        self.assertEqual(Counter(q['section'] for q in code), {
+            'LangChain': 15, 'LangGraph': 15, 'Transformers, Datasets & PEFT': 10,
+            'Sentence Transformers': 5, 'Tokenization & NLP': 5})
+        self.assertEqual(len({q['code'] for q in code}), 50)
+        for index, q in enumerate(code, 1):
+            self.assertEqual(q['id'], f'llm-code-{index:04d}')
+            self.assertEqual(q['kind'], 'code_reading')
+            self.assertEqual(q['language'], 'python')
+            ast.parse(q['code'])
+        for q in data['questions']:
+            for key in ('answer', 'answers', 'choices', 'grading', 'explanation'):
+                self.assertNotIn(key, q)
+        for table in ('answers', 'choices'):
+            self.assertEqual(self.db.execute(f"SELECT COUNT(*) FROM {table} WHERE question_id IN (SELECT id FROM questions WHERE topic_id='llm')").fetchone()[0], 0)
+
+    def test_docker_editorial_review_and_runtime_env_snippet(self):
+        import os
+        import subprocess
+        data = json.loads((QUESTIONS_DIR/'docker.json').read_text())
+        bank = {q['id']: q for q in data['questions']}
+        review = json.loads((INTERVIEW_DIR/'reports/docker-editorial-review.json').read_text())
+        self.assertEqual(len(review['changes']), 29)
+        self.assertTrue(all(change['id'] in bank for change in review['changes']))
+        # Execute only the shell printf from the example, never Docker or image code.
+        command = json.loads(bank['docker-code-013']['code'].splitlines()[-1].removeprefix('CMD '))
+        for app_env in ('production', 'staging'):
+            env = {**os.environ, 'APP_VERSION': '2.4', 'APP_ENV': app_env}
+            output = subprocess.run(command, env=env, check=True, capture_output=True, text=True).stdout
+            self.assertEqual(output, f'2.4 {app_env}\n')
+        self.assertIn('--memory-swap=256m', bank['docker-code-008']['code'])
+        self.assertIn('redis-cli fail', bank['docker-code-006']['question'])
+        self.assertNotIn(['docker', 'buildx', 'build'], bank['docker-command-013']['commands'])
+
+    def test_data_science_preserves_all_source_entries_as_open_prompts(self):
+        import hashlib
+        from collections import Counter
+        data = json.loads((QUESTIONS_DIR/'data-science.json').read_text())
+        questions = data['questions']
+        self.assertEqual(len(questions), 181)
+        self.assertEqual(len({q['id'] for q in questions}), 181)
+        self.assertEqual(list(Counter(q['section'] for q in questions).values()), [8, 27, 12, 31, 31, 27, 45])
+        audit = json.loads((INTERVIEW_DIR/'reports/data-science-import-review.json').read_text())
+        self.assertEqual(audit['input_count'], 181)
+        self.assertEqual(len(audit['duplicate_groups']), 3)
+        for index, q in enumerate(questions, 1):
+            self.assertEqual(q['id'], f'data-science-{index:04d}')
+            self.assertEqual(q['kind'], 'open_ended')
+            self.assertTrue(q['question'].strip())
+            for key in ('choices', 'answer', 'answers', 'explanation', 'grading', 'answer_status'):
+                self.assertNotIn(key, q)
+            row = self.db.execute('SELECT * FROM questions WHERE id=?', (q['id'],)).fetchone()
+            self.assertEqual(row['content_hash'], hashlib.sha256(q['question'].encode()).hexdigest())
+            self.assertTrue(row['raw_text'].strip())
+            search = self.db.execute('SELECT question,answer FROM question_search WHERE question_id=?', (q['id'],)).fetchone()
+            self.assertEqual(tuple(search), (q['question'], ''))
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM questions WHERE topic_id='data-science' AND source_label='Q52'").fetchone()[0], 1)
+        for table in ('answers', 'choices'):
+            self.assertEqual(self.db.execute(f"SELECT COUNT(*) FROM {table} WHERE question_id IN (SELECT id FROM questions WHERE topic_id='data-science')").fetchone()[0], 0)
 
 
 if __name__=='__main__':unittest.main()

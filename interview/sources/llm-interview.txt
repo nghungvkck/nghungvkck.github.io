@@ -1,0 +1,166 @@
+Chương 2: Tokens, Tokenization, and Context Windows
+1. What is a token and why is it the real unit of computation in an LLM?
+2. Why do tokens not map cleanly to words?
+3. How does byte-pair encoding help modern language models?
+4. What is SentencePiece and when is it preferable to classic whitespace-based?
+5. What is a context window?
+6. Why does tokenization directly affect cost and latency?
+7. What happens when an input is longer than the model can accept?
+8. What is the difference between truncation, sliding windows, and summarization?
+9. Why are special tokens important in model behavior?
+10. How should engineers budget tokens in a production LLM system?
+Chương 3: Embeddings and Semantic Representations
+11. What is an embedding?
+12. Why do embeddings make semantic search possible?
+13. What is the difference between token embeddings, sentence embeddings, and...
+14. Why do engineers often L2-normalize embeddings?
+15. When should you use cosine similarity instead of dot product?
+16. What are hubness and anisotropy in embedding spaces?
+17. What is the difference between dense and sparse representations?
+18. What is the difference between a bi-encoder and a cross-encoder?
+19. How does embedding dimension affect system design?
+20. How do you evaluate an embedding model before using it in production?
+Chương 4: Transformer Architecture, Attention, and Positional Reasoning
+21. Why was the transformer such a major breakthrough?
+22. What is self-attention in simple terms?
+23. What roles do query, key, and value vectors play in attention?
+24. Why do transformers use multiple attention heads?
+25. Why do transformers need positional encodings or positional embeddings?
+26. What is the difference between encoder-only, decoder-only, and...
+27. What do the feed-forward block, residual path, and layer normalization...
+28. Why do transformers scale well but become expensive on long sequences?
+29. What is the difference between causal masking and bidirectional attention?
+30. What are common transformer failure modes engineers should understand?
+Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons
+31. What defines a language model and why is it called "large"?
+32. How do autoregressive and masked models differ?
+33. What is masked language modeling and what does it teach the model?
+34. What is next sentence prediction and why does it matter historically?
+35. How do language models handle out-of-vocabulary words?
+36. What is a sequence-to-sequence model and where is it most useful?
+37. Why did transformers replace many RNN-based Seq2Seq systems?
+38. How do foundation models differ from task-specific models?
+39. What is the difference between generative and discriminative models?
+40. How do LLMs differ from traditional statistical language models?
+Chương 6: Classification with Large Language Models
+41. How can a generative LLM perform classification?
+42. When should you use prompting instead of fine-tuning for classification?
+43. What is the difference between zero-shot and few-shot classification?
+44. How should you design a label taxonomy for an LLM classifier?
+45. How do you handle class imbalance in LLM-based classification?
+46. How is multi-label classification different from single-label classification?
+47. Which metrics matter most for classification systems built with LLMs?
+48. How do you estimate confidence for an LLM classifier?
+49. When should a classification pipeline include a human in the loop?
+50. What are common production failure modes in LLM classification systems?
+Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale
+51. How is topic modeling different from classification?
+52. Why have embedding-based clustering methods become popular for topic discovery?
+53. What is a practical pipeline for topic discovery at scale?
+54. Why do engineers often reduce dimensionality before clustering?
+55. How do you choose a clustering algorithm for topic discovery?
+56. How do you name clusters so business teams can actually use them?
+57. How do you handle evolving topics over time?
+58. How do you evaluate whether discovered topics are good?
+59. How can LLMs improve topic modeling workflows?
+60. What are common mistakes when teams run topic modeling at scale?
+Chương 8: Retrieval Foundations for Large Language Model Systems
+61. What is retrieval-augmented generation, or RAG?
+62. What is the difference between lexical retrieval and dense retrieval?
+63. Why is hybrid retrieval often better than using only one method?
+64. Why is chunking so important in RAG?
+65. How do metadata filters improve retrieval quality?
+66. What is a vector database and what problem does it solve?
+67. Why do production systems rely on approximate nearest-neighbor search?
+68. What is reranking and why is it useful?
+69. How does query rewriting help retrieval?
+70. Which offline metrics matter most for retrieval quality?
+Chương 9: Production RAG Architectures and Grounded Answering
+71. What is the difference between naive RAG and production RAG?
+72. What is the difference between single-hop and multi-hop retrieval?
+73. How do you reduce hallucinations in a RAG system?
+74. Why are citations and provenance so important in grounded systems?
+75. How should a RAG system handle freshness and knowledge updates?
+76. What is agentic RAG and when is it useful?
+77. Why do caching layers matter in production RAG?
+78. How do permissions and access control affect RAG design?
+79. How do you evaluate a production RAG system offline and online?
+80. When should you decide not to use RAG?
+Chương 10: Prompting, In-Context Learning, and LLM Orchestration
+81. What roles do system, user, and tool messages play in chat-based LLM systems?
+82. What makes a prompt reliably good rather than merely verbose?
+83. When does few-shot prompting materially help?
+84. How should you think about chain-of-thought prompting in a product setting?
+85. How do you prompt for structured outputs?
+86. What is tool or function calling and why does it matter?
+87. Why do prompt templates and versioning matter in engineering teams?
+88. What is prompt injection and why is it dangerous?
+89. How do you evaluate whether a prompt change is actually better?
+90. When do prompts stop being enough and a stronger intervention become necessary?
+Chương 11: Multimodal Large Language Models
+91. What is a multimodal LLM?
+92. What is the common architecture pattern behind text-image systems?
+93. Why is CLIP important in the history of multimodal systems?
+94. What does visual grounding mean in a multimodal model?
+95. When should you rely on OCR versus native vision-language understanding?
+96. How does multimodal prompting differ from text-only prompting?
+97. How do you evaluate a multimodal system?
+98. What are common failure modes in multimodal LLMs?
+99. How do audio and video change the design compared with static images?
+100. Which multimodal use cases usually deliver the best business value first?
+Chương 12: Custom Embeddings and Retrieval Optimization
+101. Why would a team choose custom embeddings instead of a general embedding model?
+102. What are the main approaches to domain adaptation for embeddings?
+103. Why are hard negatives important when training retrieval embeddings?
+104. Which training losses are common for embedding fine-tuning?
+105. How do you represent long documents when one embedding is not enough?
+106. What special considerations apply to multilingual embedding systems?
+107. How do index compression and quantization affect retrieval quality?
+108. How should you choose similarity thresholds in retrieval systems?
+109. How do you monitor retrieval drift after deploying custom embeddings?
+110. What should a team plan for when migrating from one embedding model to another?
+Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies
+111. What is the difference between full fine-tuning and parameter-efficient...
+112. What are LoRA and QLoRA, and how do they differ?
+113. What is the difference between supervised fine-tuning, instruction tuning,...
+114. What is model distillation and when is it useful?
+115. When is fine-tuning actually worth the effort?
+116. What makes a fine-tuning dataset high quality?
+117. What is catastrophic forgetting and why does it matter?
+118. How should you evaluate a fine-tuned model before release?
+119. How does alignment relate to fine-tuning?
+120. What are the main cost trade-offs in fine-tuning projects?
+121. When should a team avoid fine-tuning altogether?
+Chương 14: Optimization and Math Foundations for Language Models
+122. How is the softmax function used in attention?
+123. Why does the dot product appear in self-attention?
+124. Why is cross-entropy the standard loss for language modeling?
+125. How are gradients computed for embeddings during backpropagation?
+126. What does the Jacobian matrix represent in deep learning?
+127. How do eigenvalues and eigenvectors connect to dimensionality reduction?
+128. What is KL divergence and when is it useful in LLM training?
+129. Why does the ReLU derivative matter?
+130. How does the chain rule make backpropagation possible?
+131. How do residual connections and normalization help with vanishing gradients?
+Chương 15: Text Generation, Decoding, and Serving at Scale
+132. How do temperature, top-k, and top-p change model outputs?
+133. How does beam search compare with greedy decoding?
+134. Why is streaming generation important in user-facing systems?
+135. How do batching and concurrency improve serving efficiency?
+136. What is the KV cache and why does it matter for autoregressive decoding?
+137. How does quantization help deploy large models?
+138. How should engineers think about throughput versus latency?
+139. What makes long-context serving difficult?
+140. How do safety and moderation fit into generation pipelines?
+141. How would you describe a scalable LLM generation service in system-design terms?
+Chương 16: Architectures, Extensions, and Practical Deployment
+142. What is a Mixture of Experts model and why is it attractive?
+143. What new failure modes do MoE systems introduce?
+144. How can knowledge graphs complement language models?
+145. When does a knowledge graph help more than plain vector retrieval?
+146. What is adaptive softmax and when is it useful?
+147. How do Claude-style and GPT-style ecosystems commonly differ for developers?
+148. Why do hyperparameters matter beyond the learning rate?
+149. How do you address biased or systematically incorrect outputs?
+150. Why are interpretability and privacy hard in LLM deployment?
+151. What deployment bottlenecks do teams underestimate most often?

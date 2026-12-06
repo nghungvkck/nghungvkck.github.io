@@ -1,0 +1,1793 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "llm",
+    "name": "LLM & NLP",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "llm-user-text",
+    "topic_id": "llm",
+    "path": "interview/sources/llm-interview.txt",
+    "sha256": "a188d80decfad5b2fb2cbaa934e4d4d17894a23ca0f577b6881c6293c711dd29",
+    "page_count": 15,
+    "extraction_method": "user_text_sections"
+  },
+  "questions": [
+    {
+      "id": "llm-0001",
+      "kind": "open_ended",
+      "question": "What is a token and why is it the real unit of computation in an LLM?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0002",
+      "kind": "open_ended",
+      "question": "Why do tokens not map cleanly to words?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0003",
+      "kind": "open_ended",
+      "question": "How does byte-pair encoding help modern language models?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0004",
+      "kind": "open_ended",
+      "question": "What is SentencePiece and when is it preferable to classic whitespace-based tokenization?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0005",
+      "kind": "open_ended",
+      "question": "What is a context window?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0006",
+      "kind": "open_ended",
+      "question": "Why does tokenization directly affect cost and latency?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0007",
+      "kind": "open_ended",
+      "question": "What happens when an input is longer than the model can accept?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0008",
+      "kind": "open_ended",
+      "question": "What is the difference between truncation, sliding windows, and summarization?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0009",
+      "kind": "open_ended",
+      "question": "Why are special tokens important in model behavior?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0010",
+      "kind": "open_ended",
+      "question": "How should engineers budget tokens in a production LLM system?",
+      "section": "Chương 2: Tokens, Tokenization, and Context Windows",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "llm-0011",
+      "kind": "open_ended",
+      "question": "What is an embedding?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0012",
+      "kind": "open_ended",
+      "question": "Why do embeddings make semantic search possible?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0013",
+      "kind": "open_ended",
+      "question": "What is the difference between token embeddings, sentence embeddings, and document embeddings?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0014",
+      "kind": "open_ended",
+      "question": "Why do engineers often L2-normalize embeddings?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0015",
+      "kind": "open_ended",
+      "question": "When should you use cosine similarity instead of dot product?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0016",
+      "kind": "open_ended",
+      "question": "What are hubness and anisotropy in embedding spaces?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0017",
+      "kind": "open_ended",
+      "question": "What is the difference between dense and sparse representations?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0018",
+      "kind": "open_ended",
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0019",
+      "kind": "open_ended",
+      "question": "How does embedding dimension affect system design?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0020",
+      "kind": "open_ended",
+      "question": "How do you evaluate an embedding model before using it in production?",
+      "section": "Chương 3: Embeddings and Semantic Representations",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "llm-0021",
+      "kind": "open_ended",
+      "question": "Why was the transformer such a major breakthrough?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0022",
+      "kind": "open_ended",
+      "question": "What is self-attention in simple terms?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0023",
+      "kind": "open_ended",
+      "question": "What roles do query, key, and value vectors play in attention?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0024",
+      "kind": "open_ended",
+      "question": "Why do transformers use multiple attention heads?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0025",
+      "kind": "open_ended",
+      "question": "Why do transformers need positional encodings or positional embeddings?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0026",
+      "kind": "open_ended",
+      "question": "What is the difference between encoder-only, decoder-only, and encoder-decoder transformer architectures?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0027",
+      "kind": "open_ended",
+      "question": "What do the feed-forward block, residual path, and layer normalization contribute to a transformer?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0028",
+      "kind": "open_ended",
+      "question": "Why do transformers scale well but become expensive on long sequences?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0029",
+      "kind": "open_ended",
+      "question": "What is the difference between causal masking and bidirectional attention?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0030",
+      "kind": "open_ended",
+      "question": "What are common transformer failure modes engineers should understand?",
+      "section": "Chương 4: Transformer Architecture, Attention, and Positional Reasoning",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "llm-0031",
+      "kind": "open_ended",
+      "question": "What defines a language model and why is it called \"large\"?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0032",
+      "kind": "open_ended",
+      "question": "How do autoregressive and masked models differ?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0033",
+      "kind": "open_ended",
+      "question": "What is masked language modeling and what does it teach the model?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0034",
+      "kind": "open_ended",
+      "question": "What is next sentence prediction and why does it matter historically?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0035",
+      "kind": "open_ended",
+      "question": "How do language models handle out-of-vocabulary words?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0036",
+      "kind": "open_ended",
+      "question": "What is a sequence-to-sequence model and where is it most useful?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0037",
+      "kind": "open_ended",
+      "question": "Why did transformers replace many RNN-based Seq2Seq systems?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0038",
+      "kind": "open_ended",
+      "question": "How do foundation models differ from task-specific models?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0039",
+      "kind": "open_ended",
+      "question": "What is the difference between generative and discriminative models?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0040",
+      "kind": "open_ended",
+      "question": "How do LLMs differ from traditional statistical language models?",
+      "section": "Chương 5: Pretraining Objectives, Model Families, and Classical Comparisons",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "llm-0041",
+      "kind": "open_ended",
+      "question": "How can a generative LLM perform classification?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0042",
+      "kind": "open_ended",
+      "question": "When should you use prompting instead of fine-tuning for classification?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0043",
+      "kind": "open_ended",
+      "question": "What is the difference between zero-shot and few-shot classification?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0044",
+      "kind": "open_ended",
+      "question": "How should you design a label taxonomy for an LLM classifier?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0045",
+      "kind": "open_ended",
+      "question": "How do you handle class imbalance in LLM-based classification?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0046",
+      "kind": "open_ended",
+      "question": "How is multi-label classification different from single-label classification?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0047",
+      "kind": "open_ended",
+      "question": "Which metrics matter most for classification systems built with LLMs?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0048",
+      "kind": "open_ended",
+      "question": "How do you estimate confidence for an LLM classifier?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0049",
+      "kind": "open_ended",
+      "question": "When should a classification pipeline include a human in the loop?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0050",
+      "kind": "open_ended",
+      "question": "What are common production failure modes in LLM classification systems?",
+      "section": "Chương 6: Classification with Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "llm-0051",
+      "kind": "open_ended",
+      "question": "How is topic modeling different from classification?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0052",
+      "kind": "open_ended",
+      "question": "Why have embedding-based clustering methods become popular for topic discovery?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0053",
+      "kind": "open_ended",
+      "question": "What is a practical pipeline for topic discovery at scale?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0054",
+      "kind": "open_ended",
+      "question": "Why do engineers often reduce dimensionality before clustering?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0055",
+      "kind": "open_ended",
+      "question": "How do you choose a clustering algorithm for topic discovery?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0056",
+      "kind": "open_ended",
+      "question": "How do you name clusters so business teams can actually use them?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0057",
+      "kind": "open_ended",
+      "question": "How do you handle evolving topics over time?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0058",
+      "kind": "open_ended",
+      "question": "How do you evaluate whether discovered topics are good?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0059",
+      "kind": "open_ended",
+      "question": "How can LLMs improve topic modeling workflows?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0060",
+      "kind": "open_ended",
+      "question": "What are common mistakes when teams run topic modeling at scale?",
+      "section": "Chương 7: Topic Modeling, Clustering, and Theme Discovery at Scale",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "llm-0061",
+      "kind": "open_ended",
+      "question": "What is retrieval-augmented generation, or RAG?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0062",
+      "kind": "open_ended",
+      "question": "What is the difference between lexical retrieval and dense retrieval?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0063",
+      "kind": "open_ended",
+      "question": "Why is hybrid retrieval often better than using only one method?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0064",
+      "kind": "open_ended",
+      "question": "Why is chunking so important in RAG?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0065",
+      "kind": "open_ended",
+      "question": "How do metadata filters improve retrieval quality?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0066",
+      "kind": "open_ended",
+      "question": "What is a vector database and what problem does it solve?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0067",
+      "kind": "open_ended",
+      "question": "Why do production systems rely on approximate nearest-neighbor search?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0068",
+      "kind": "open_ended",
+      "question": "What is reranking and why is it useful?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0069",
+      "kind": "open_ended",
+      "question": "How does query rewriting help retrieval?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0070",
+      "kind": "open_ended",
+      "question": "Which offline metrics matter most for retrieval quality?",
+      "section": "Chương 8: Retrieval Foundations for Large Language Model Systems",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "llm-0071",
+      "kind": "open_ended",
+      "question": "What is the difference between naive RAG and production RAG?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0072",
+      "kind": "open_ended",
+      "question": "What is the difference between single-hop and multi-hop retrieval?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0073",
+      "kind": "open_ended",
+      "question": "How do you reduce hallucinations in a RAG system?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0074",
+      "kind": "open_ended",
+      "question": "Why are citations and provenance so important in grounded systems?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0075",
+      "kind": "open_ended",
+      "question": "How should a RAG system handle freshness and knowledge updates?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0076",
+      "kind": "open_ended",
+      "question": "What is agentic RAG and when is it useful?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0077",
+      "kind": "open_ended",
+      "question": "Why do caching layers matter in production RAG?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0078",
+      "kind": "open_ended",
+      "question": "How do permissions and access control affect RAG design?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0079",
+      "kind": "open_ended",
+      "question": "How do you evaluate a production RAG system offline and online?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0080",
+      "kind": "open_ended",
+      "question": "When should you decide not to use RAG?",
+      "section": "Chương 9: Production RAG Architectures and Grounded Answering",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "llm-0081",
+      "kind": "open_ended",
+      "question": "What roles do system, user, and tool messages play in chat-based LLM systems?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0082",
+      "kind": "open_ended",
+      "question": "What makes a prompt reliably good rather than merely verbose?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0083",
+      "kind": "open_ended",
+      "question": "When does few-shot prompting materially help?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0084",
+      "kind": "open_ended",
+      "question": "How should you think about chain-of-thought prompting in a product setting?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0085",
+      "kind": "open_ended",
+      "question": "How do you prompt for structured outputs?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0086",
+      "kind": "open_ended",
+      "question": "What is tool or function calling and why does it matter?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0087",
+      "kind": "open_ended",
+      "question": "Why do prompt templates and versioning matter in engineering teams?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0088",
+      "kind": "open_ended",
+      "question": "What is prompt injection and why is it dangerous?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0089",
+      "kind": "open_ended",
+      "question": "How do you evaluate whether a prompt change is actually better?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0090",
+      "kind": "open_ended",
+      "question": "When do prompts stop being enough and a stronger intervention become necessary?",
+      "section": "Chương 10: Prompting, In-Context Learning, and LLM Orchestration",
+      "difficulty": "intermediate",
+      "page_start": 9,
+      "page_end": 9
+    },
+    {
+      "id": "llm-0091",
+      "kind": "open_ended",
+      "question": "What is a multimodal LLM?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0092",
+      "kind": "open_ended",
+      "question": "What is the common architecture pattern behind text-image systems?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0093",
+      "kind": "open_ended",
+      "question": "Why is CLIP important in the history of multimodal systems?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0094",
+      "kind": "open_ended",
+      "question": "What does visual grounding mean in a multimodal model?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0095",
+      "kind": "open_ended",
+      "question": "When should you rely on OCR versus native vision-language understanding?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0096",
+      "kind": "open_ended",
+      "question": "How does multimodal prompting differ from text-only prompting?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0097",
+      "kind": "open_ended",
+      "question": "How do you evaluate a multimodal system?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0098",
+      "kind": "open_ended",
+      "question": "What are common failure modes in multimodal LLMs?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0099",
+      "kind": "open_ended",
+      "question": "How do audio and video change the design compared with static images?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0100",
+      "kind": "open_ended",
+      "question": "Which multimodal use cases usually deliver the best business value first?",
+      "section": "Chương 11: Multimodal Large Language Models",
+      "difficulty": "intermediate",
+      "page_start": 10,
+      "page_end": 10
+    },
+    {
+      "id": "llm-0101",
+      "kind": "open_ended",
+      "question": "Why would a team choose custom embeddings instead of a general embedding model?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0102",
+      "kind": "open_ended",
+      "question": "What are the main approaches to domain adaptation for embeddings?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0103",
+      "kind": "open_ended",
+      "question": "Why are hard negatives important when training retrieval embeddings?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0104",
+      "kind": "open_ended",
+      "question": "Which training losses are common for embedding fine-tuning?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0105",
+      "kind": "open_ended",
+      "question": "How do you represent long documents when one embedding is not enough?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0106",
+      "kind": "open_ended",
+      "question": "What special considerations apply to multilingual embedding systems?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0107",
+      "kind": "open_ended",
+      "question": "How do index compression and quantization affect retrieval quality?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0108",
+      "kind": "open_ended",
+      "question": "How should you choose similarity thresholds in retrieval systems?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0109",
+      "kind": "open_ended",
+      "question": "How do you monitor retrieval drift after deploying custom embeddings?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0110",
+      "kind": "open_ended",
+      "question": "What should a team plan for when migrating from one embedding model to another?",
+      "section": "Chương 12: Custom Embeddings and Retrieval Optimization",
+      "difficulty": "intermediate",
+      "page_start": 11,
+      "page_end": 11
+    },
+    {
+      "id": "llm-0111",
+      "kind": "open_ended",
+      "question": "What is the difference between full fine-tuning and parameter-efficient fine-tuning?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0112",
+      "kind": "open_ended",
+      "question": "What are LoRA and QLoRA, and how do they differ?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0113",
+      "kind": "open_ended",
+      "question": "What is the difference between supervised fine-tuning, instruction tuning, and preference optimization?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0114",
+      "kind": "open_ended",
+      "question": "What is model distillation and when is it useful?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0115",
+      "kind": "open_ended",
+      "question": "When is fine-tuning actually worth the effort?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0116",
+      "kind": "open_ended",
+      "question": "What makes a fine-tuning dataset high quality?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0117",
+      "kind": "open_ended",
+      "question": "What is catastrophic forgetting and why does it matter?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0118",
+      "kind": "open_ended",
+      "question": "How should you evaluate a fine-tuned model before release?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0119",
+      "kind": "open_ended",
+      "question": "How does alignment relate to fine-tuning?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0120",
+      "kind": "open_ended",
+      "question": "What are the main cost trade-offs in fine-tuning projects?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0121",
+      "kind": "open_ended",
+      "question": "When should a team avoid fine-tuning altogether?",
+      "section": "Chương 13: Fine-Tuning, PEFT, and Adaptation Strategies",
+      "difficulty": "intermediate",
+      "page_start": 12,
+      "page_end": 12
+    },
+    {
+      "id": "llm-0122",
+      "kind": "open_ended",
+      "question": "How is the softmax function used in attention?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0123",
+      "kind": "open_ended",
+      "question": "Why does the dot product appear in self-attention?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0124",
+      "kind": "open_ended",
+      "question": "Why is cross-entropy the standard loss for language modeling?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0125",
+      "kind": "open_ended",
+      "question": "How are gradients computed for embeddings during backpropagation?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0126",
+      "kind": "open_ended",
+      "question": "What does the Jacobian matrix represent in deep learning?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0127",
+      "kind": "open_ended",
+      "question": "How do eigenvalues and eigenvectors connect to dimensionality reduction?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0128",
+      "kind": "open_ended",
+      "question": "What is KL divergence and when is it useful in LLM training?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0129",
+      "kind": "open_ended",
+      "question": "Why does the ReLU derivative matter?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0130",
+      "kind": "open_ended",
+      "question": "How does the chain rule make backpropagation possible?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0131",
+      "kind": "open_ended",
+      "question": "How do residual connections and normalization help with vanishing gradients?",
+      "section": "Chương 14: Optimization and Math Foundations for Language Models",
+      "difficulty": "intermediate",
+      "page_start": 13,
+      "page_end": 13
+    },
+    {
+      "id": "llm-0132",
+      "kind": "open_ended",
+      "question": "How do temperature, top-k, and top-p change model outputs?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0133",
+      "kind": "open_ended",
+      "question": "How does beam search compare with greedy decoding?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0134",
+      "kind": "open_ended",
+      "question": "Why is streaming generation important in user-facing systems?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0135",
+      "kind": "open_ended",
+      "question": "How do batching and concurrency improve serving efficiency?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0136",
+      "kind": "open_ended",
+      "question": "What is the KV cache and why does it matter for autoregressive decoding?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0137",
+      "kind": "open_ended",
+      "question": "How does quantization help deploy large models?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0138",
+      "kind": "open_ended",
+      "question": "How should engineers think about throughput versus latency?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0139",
+      "kind": "open_ended",
+      "question": "What makes long-context serving difficult?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0140",
+      "kind": "open_ended",
+      "question": "How do safety and moderation fit into generation pipelines?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0141",
+      "kind": "open_ended",
+      "question": "How would you describe a scalable LLM generation service in system-design terms?",
+      "section": "Chương 15: Text Generation, Decoding, and Serving at Scale",
+      "difficulty": "intermediate",
+      "page_start": 14,
+      "page_end": 14
+    },
+    {
+      "id": "llm-0142",
+      "kind": "open_ended",
+      "question": "What is a Mixture of Experts model and why is it attractive?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0143",
+      "kind": "open_ended",
+      "question": "What new failure modes do MoE systems introduce?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0144",
+      "kind": "open_ended",
+      "question": "How can knowledge graphs complement language models?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0145",
+      "kind": "open_ended",
+      "question": "When does a knowledge graph help more than plain vector retrieval?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0146",
+      "kind": "open_ended",
+      "question": "What is adaptive softmax and when is it useful?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0147",
+      "kind": "open_ended",
+      "question": "How do Claude-style and GPT-style ecosystems commonly differ for developers?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0148",
+      "kind": "open_ended",
+      "question": "Why do hyperparameters matter beyond the learning rate?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0149",
+      "kind": "open_ended",
+      "question": "How do you address biased or systematically incorrect outputs?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0150",
+      "kind": "open_ended",
+      "question": "Why are interpretability and privacy hard in LLM deployment?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-0151",
+      "kind": "open_ended",
+      "question": "What deployment bottlenecks do teams underestimate most often?",
+      "section": "Chương 16: Architectures, Extensions, and Practical Deployment",
+      "difficulty": "intermediate",
+      "page_start": 15,
+      "page_end": 15
+    },
+    {
+      "id": "llm-code-0001",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Trace the prompt variables and return types in this LCEL chain. Explain why StrOutputParser is used. Assume llm is an initialized chat model.",
+      "language": "python",
+      "code": "from langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"Explain concepts precisely.\"),\n    (\"human\", \"Explain {concept} in {language}.\"),\n])\nchain = prompt | llm | StrOutputParser()\nresult = chain.invoke({\"concept\": \"attention\", \"language\": \"Vietnamese\"})"
+    },
+    {
+      "id": "llm-code-0002",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Find the intentional input-key bug and repair it without changing the prompt. Explain when validation fails.",
+      "language": "python",
+      "code": "from langchain_core.prompts import ChatPromptTemplate\nprompt = ChatPromptTemplate.from_template(\"Summarize: {document}\")\nmessages = prompt.invoke({\"text\": \"A transformer uses attention.\"})"
+    },
+    {
+      "id": "llm-code-0003",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain how MessagesPlaceholder inserts history. Describe a token-budget policy before invoking this chain. Assume llm is initialized.",
+      "language": "python",
+      "code": "from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder\nfrom langchain_core.messages import HumanMessage, AIMessage\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are a tutor.\"),\n    MessagesPlaceholder(\"history\"),\n    (\"human\", \"{question}\"),\n])\nchain = prompt | llm\nreply = chain.invoke({\"history\": [HumanMessage(content=\"Hi\"), AIMessage(content=\"Hello\")], \"question\": \"Explain BPE\"})"
+    },
+    {
+      "id": "llm-code-0004",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain invoke versus batch and how you would limit concurrent requests and preserve input/result ordering. Assume chain is a runnable.",
+      "language": "python",
+      "code": "inputs = [{\"topic\": \"RAG\"}, {\"topic\": \"LoRA\"}, {\"topic\": \"MoE\"}]\noutputs = chain.batch(inputs, config={\"max_concurrency\": 2})\nfor request, response in zip(inputs, outputs):\n    print(request[\"topic\"], response)"
+    },
+    {
+      "id": "llm-code-0005",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain why this streaming loop may receive empty or non-text chunks. Describe how to render text and handle failures without exposing raw tool data. Assume llm is a chat model.",
+      "language": "python",
+      "code": "for chunk in llm.stream(\"Explain embeddings\"):\n    print(chunk.content, end=\"\", flush=True)"
+    },
+    {
+      "id": "llm-code-0006",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain how the Pydantic schema constrains parsing and why structured output still needs business validation. Assume llm supports structured output.",
+      "language": "python",
+      "code": "from typing import Literal\nfrom pydantic import BaseModel, Field\nclass Ticket(BaseModel):\n    category: Literal[\"billing\", \"technical\"]\n    urgency: int = Field(ge=1, le=5)\nclassifier = llm.with_structured_output(Ticket)\nticket = classifier.invoke(\"I cannot access my account.\")"
+    },
+    {
+      "id": "llm-code-0007",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain tool schema inference from this function. Add an argument constraint and describe what bind_tools does versus executing a tool. Assume llm supports tool calling.",
+      "language": "python",
+      "code": "from langchain_core.tools import tool\n@tool\ndef search_docs(query: str, limit: int = 3) -> str:\n    \"\"\"Search the public documentation index.\"\"\"\n    return f\"Search request: {query}, limit={limit}\"\nbound = llm.bind_tools([search_docs])\nmessage = bound.invoke(\"Find documentation about tokenization\")\nprint(message.tool_calls)"
+    },
+    {
+      "id": "llm-code-0008",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Trace the tool-call/result message protocol. Explain why matching tool_call_id matters. Assume llm supports tools and search_docs is a registered tool; discuss handling multiple calls.",
+      "language": "python",
+      "code": "from langchain_core.messages import HumanMessage, ToolMessage\nmessages = [HumanMessage(content=\"Search documentation about RAG\")]\nbound = llm.bind_tools([search_docs])\nresponse = bound.invoke(messages)\nmessages.append(response)\nfor call in response.tool_calls:\n    result = search_docs.invoke(call[\"args\"])\n    messages.append(ToolMessage(content=str(result), tool_call_id=call[\"id\"]))\nanswer = bound.invoke(messages)"
+    },
+    {
+      "id": "llm-code-0009",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain how RunnableParallel branches and RunnablePassthrough build the prompt input. Assume retriever and llm are configured; discuss preserving source citations.",
+      "language": "python",
+      "code": "from langchain_core.runnables import RunnableParallel, RunnablePassthrough, RunnableLambda\nfrom langchain_core.prompts import ChatPromptTemplate\nformat_docs = RunnableLambda(lambda docs: \"\\n\".join(d.page_content for d in docs))\ninputs = RunnableParallel(context=retriever | format_docs, question=RunnablePassthrough())\nprompt = ChatPromptTemplate.from_template(\"Context: {context}\\nQuestion: {question}\")\nchain = inputs | prompt | llm\nanswer = chain.invoke(\"What is a KV cache?\")"
+    },
+    {
+      "id": "llm-code-0010",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain chunk_size and chunk_overlap units here. Modify the design to keep source metadata and avoid splitting a code block arbitrarily.",
+      "language": "python",
+      "code": "from langchain_text_splitters import RecursiveCharacterTextSplitter\nfrom langchain_core.documents import Document\nsplitter = RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=40)\ndocs = [Document(page_content=\"Long document text. \" * 100, metadata={\"source\": \"guide.txt\"})]\nchunks = splitter.split_documents(docs)\nprint([(len(c.page_content), c.metadata) for c in chunks])"
+    },
+    {
+      "id": "llm-code-0011",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain why a character budget is not a token budget. Describe a tokenizer-aware alternative and how to test multilingual text.",
+      "language": "python",
+      "code": "from langchain_text_splitters import RecursiveCharacterTextSplitter\nsplitter = RecursiveCharacterTextSplitter(chunk_size=100, chunk_overlap=10)\nchunks = splitter.split_text(\"Xin chào! Hello! こんにちは! \" * 30)\nfor chunk in chunks:\n    print(len(chunk), chunk)"
+    },
+    {
+      "id": "llm-code-0012",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain similarity retrieval versus MMR, and the roles of k and fetch_k. Assume vectorstore supports MMR and contains document metadata.",
+      "language": "python",
+      "code": "retriever = vectorstore.as_retriever(\n    search_type=\"mmr\",\n    search_kwargs={\"k\": 4, \"fetch_k\": 20},\n)\ndocuments = retriever.invoke(\"How does LoRA work?\")\nfor document in documents:\n    print(document.metadata)"
+    },
+    {
+      "id": "llm-code-0013",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Describe which errors should be retried and why retrying a side-effecting operation can be unsafe. Assume chain is a runnable.",
+      "language": "python",
+      "code": "resilient = chain.with_retry(stop_after_attempt=3)\nresult = resilient.invoke({\"question\": \"Explain beam search\"})\nprint(result)"
+    },
+    {
+      "id": "llm-code-0014",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Explain fallback execution, schema compatibility and the difference between availability and answer quality. Assume primary and backup are chat-model runnables.",
+      "language": "python",
+      "code": "model = primary.with_fallbacks([backup])\nresult = model.invoke(\"Summarize this public document.\")\nprint(result.content)"
+    },
+    {
+      "id": "llm-code-0015",
+      "kind": "code_reading",
+      "section": "LangChain",
+      "question": "Trace create_agent input and output messages. Assume model is a configured tool-capable chat model and search_docs is a tool. Explain how to bound execution and validate tool arguments.",
+      "language": "python",
+      "code": "from langchain.agents import create_agent\nagent = create_agent(model=model, tools=[search_docs], system_prompt=\"Use public documentation.\")\nresult = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"Find the LoRA docs\"}]}, config={\"recursion_limit\": 20})\nprint(result[\"messages\"][-1].content)"
+    },
+    {
+      "id": "llm-code-0016",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Trace state updates through this minimal graph. Explain the difference between the state schema and a node return value.",
+      "language": "python",
+      "code": "from typing import TypedDict\nfrom langgraph.graph import StateGraph, START, END\nclass State(TypedDict):\n    text: str\ndef clean(state: State):\n    return {\"text\": state[\"text\"].strip()}\nbuilder = StateGraph(State)\nbuilder.add_node(\"clean\", clean)\nbuilder.add_edge(START, \"clean\")\nbuilder.add_edge(\"clean\", END)\napp = builder.compile()\nprint(app.invoke({\"text\": \"  hello  \"}))"
+    },
+    {
+      "id": "llm-code-0017",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain why the reducer changes list-update behavior. What happens if Annotated and operator.add are removed?",
+      "language": "python",
+      "code": "from typing import Annotated, TypedDict\nimport operator\nclass State(TypedDict):\n    evidence: Annotated[list[str], operator.add]\ndef first(state: State):\n    return {\"evidence\": [\"source-a\"]}\ndef second(state: State):\n    return {\"evidence\": [\"source-b\"]}"
+    },
+    {
+      "id": "llm-code-0018",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Complete a graph using this router. Explain the route labels and how to handle an unexpected status.",
+      "language": "python",
+      "code": "from typing import TypedDict, Literal\nclass State(TypedDict):\n    documents: list[str]\ndef route(state: State) -> Literal[\"answer\", \"abstain\"]:\n    return \"answer\" if state[\"documents\"] else \"abstain\"\n# TODO: register both nodes and add conditional edges from retrieval."
+    },
+    {
+      "id": "llm-code-0019",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Identify the intentional infinite-loop design and add a termination condition and step budget. Assume builder is a StateGraph with a registered revise node.",
+      "language": "python",
+      "code": "from langgraph.graph import START\nbuilder.add_edge(START, \"revise\")\nbuilder.add_edge(\"revise\", \"revise\")\napp = builder.compile()\n# app.invoke(initial_state) would keep revising."
+    },
+    {
+      "id": "llm-code-0020",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain what is persisted and why thread_id separates conversations. Assume builder is a complete graph; explain why this checkpointer is unsuitable for restart durability.",
+      "language": "python",
+      "code": "from langgraph.checkpoint.memory import InMemorySaver\napp = builder.compile(checkpointer=InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"conversation-17\"}}\nresult = app.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}, config)\nsnapshot = app.get_state(config)\nprint(snapshot.values)"
+    },
+    {
+      "id": "llm-code-0021",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Find the intentional conversation-isolation bug. Describe how thread IDs must be selected and authorized outside the graph. Assume app has a checkpointer and message state.",
+      "language": "python",
+      "code": "config = {\"configurable\": {\"thread_id\": \"shared\"}}\nfor user_text in [\"User A private note\", \"User B question\"]:\n    app.invoke({\"messages\": [{\"role\": \"user\", \"content\": user_text}]}, config)"
+    },
+    {
+      "id": "llm-code-0022",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain interrupt/resume and why the node may restart from its beginning. Add a plan for idempotent side effects. Assume builder registers approval and is fully connected.",
+      "language": "python",
+      "code": "from langgraph.types import interrupt, Command\nfrom langgraph.checkpoint.memory import InMemorySaver\ndef approval(state):\n    approved = interrupt({\"question\": \"Approve draft?\", \"draft\": state[\"draft\"]})\n    return {\"approved\": bool(approved)}\napp = builder.compile(checkpointer=InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"review-1\"}}\napp.invoke({\"draft\": \"A draft\"}, config)\napp.invoke(Command(resume=True), config)"
+    },
+    {
+      "id": "llm-code-0023",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain how add_messages differs from ordinary list concatenation, including updates with the same message ID.",
+      "language": "python",
+      "code": "from typing import Annotated, TypedDict\nfrom langgraph.graph.message import add_messages\nfrom langchain_core.messages import HumanMessage\nclass State(TypedDict):\n    messages: Annotated[list, add_messages]\na = [HumanMessage(content=\"Old\", id=\"m1\")]\nb = [HumanMessage(content=\"Edited\", id=\"m1\")]\nprint(add_messages(a, b))"
+    },
+    {
+      "id": "llm-code-0024",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Trace the model/tool loop. Assume model_node uses a bound model and tools contains registered tools; explain when tools_condition terminates.",
+      "language": "python",
+      "code": "from langgraph.graph import StateGraph, MessagesState, START\nfrom langgraph.prebuilt import ToolNode, tools_condition\nbuilder = StateGraph(MessagesState)\nbuilder.add_node(\"assistant\", model_node)\nbuilder.add_node(\"tools\", ToolNode(tools))\nbuilder.add_edge(START, \"assistant\")\nbuilder.add_conditional_edges(\"assistant\", tools_condition, {\"tools\": \"tools\", \"__end__\": \"__end__\"})\nbuilder.add_edge(\"tools\", \"assistant\")\napp = builder.compile()"
+    },
+    {
+      "id": "llm-code-0025",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain fan-out/fan-in execution and why a reducer is required for results. Assume builder has start, left and right nodes and then terminates.",
+      "language": "python",
+      "code": "from typing import Annotated, TypedDict\nimport operator\nclass State(TypedDict):\n    results: Annotated[list[str], operator.add]\ndef left(state):\n    return {\"results\": [\"lexical\"]}\ndef right(state):\n    return {\"results\": [\"dense\"]}\nbuilder.add_edge(\"start\", \"left\")\nbuilder.add_edge(\"start\", \"right\")"
+    },
+    {
+      "id": "llm-code-0026",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain dynamic fan-out using Send. Specify the worker input and reducer needed to collect summaries. Assume graph wiring is supplied elsewhere.",
+      "language": "python",
+      "code": "from langgraph.types import Send\ndef dispatch(state):\n    return [Send(\"summarize\", {\"text\": text}) for text in state[\"chunks\"]]\ndef summarize(state):\n    return {\"summaries\": [state[\"text\"][:40]]}\n# TODO: connect dispatch through conditional edges and collect worker results."
+    },
+    {
+      "id": "llm-code-0027",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Compare updates and values streaming modes. Explain how the client could display progress without rendering internal state. Assume app and initial_state are configured.",
+      "language": "python",
+      "code": "for update in app.stream(initial_state, stream_mode=\"updates\"):\n    print(update)\nfor state in app.stream(initial_state, stream_mode=\"values\"):\n    print(state)"
+    },
+    {
+      "id": "llm-code-0028",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain why blocking I/O inside an async node can stall other tasks. Rewrite the node to use an asynchronous runnable. Assume chain supports ainvoke.",
+      "language": "python",
+      "code": "async def answer(state):\n    response = chain.invoke({\"question\": state[\"question\"]})\n    return {\"answer\": response}\n# TODO: call the graph with await app.ainvoke(initial_state)."
+    },
+    {
+      "id": "llm-code-0029",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Explain how this Command combines a state update and routing. What happens if an unconditional outgoing edge also exists? Assume both destination nodes are registered.",
+      "language": "python",
+      "code": "from langgraph.types import Command\ndef validate(state):\n    destination = \"publish\" if state[\"valid\"] else \"repair\"\n    return Command(update={\"checked\": True}, goto=destination)"
+    },
+    {
+      "id": "llm-code-0030",
+      "kind": "code_reading",
+      "section": "LangGraph",
+      "question": "Design a parent graph that uses this compiled graph as a node. Explain shared state keys and how to adapt incompatible schemas.",
+      "language": "python",
+      "code": "from typing import TypedDict\nfrom langgraph.graph import StateGraph, START, END\nclass State(TypedDict):\n    text: str\nsub = StateGraph(State)\nsub.add_node(\"normalize\", lambda state: {\"text\": state[\"text\"].lower()})\nsub.add_edge(START, \"normalize\")\nsub.add_edge(\"normalize\", END)\nchild = sub.compile()\n# TODO: integrate child in a parent graph."
+    },
+    {
+      "id": "llm-code-0031",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain padding, truncation, input_ids and attention_mask. Discuss the information lost by this truncation policy.",
+      "language": "python",
+      "code": "from transformers import AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-uncased\")\nbatch = tokenizer([\"Short text\", \"A much longer text about embeddings\"], padding=True, truncation=True, max_length=16, return_tensors=\"pt\")\nprint(batch[\"input_ids\"].shape, batch[\"attention_mask\"])"
+    },
+    {
+      "id": "llm-code-0032",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain why model-specific chat templates matter and how double-inserting special tokens can happen. Assume tokenizer comes from a chat model.",
+      "language": "python",
+      "code": "messages = [{\"role\": \"user\", \"content\": \"Explain attention\"}]\nencoded = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors=\"pt\")\nprint(encoded.shape)"
+    },
+    {
+      "id": "llm-code-0033",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Find the intentional mean-pooling bug involving padding. Describe the correct mask broadcasting and denominator. Assume tokenizer and encoder model are compatible.",
+      "language": "python",
+      "code": "import torch\nbatch = tokenizer([\"hello\", \"a longer document\"], padding=True, return_tensors=\"pt\")\nwith torch.no_grad():\n    hidden = model(**batch).last_hidden_state\nembeddings = hidden.mean(dim=1)\nprint(embeddings.shape)"
+    },
+    {
+      "id": "llm-code-0034",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain why decoder-only generation includes the prompt tokens. Describe the difference between max_new_tokens and total output length. Assume inputs are on the model device.",
+      "language": "python",
+      "code": "outputs = model.generate(**inputs, max_new_tokens=40, do_sample=False)\nprompt_length = inputs[\"input_ids\"].shape[1]\nnew_tokens = outputs[:, prompt_length:]\nprint(tokenizer.batch_decode(new_tokens, skip_special_tokens=True))"
+    },
+    {
+      "id": "llm-code-0035",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Compare these generation policies. Explain reproducibility and why temperature does not control greedy decoding. Assume model and inputs are compatible.",
+      "language": "python",
+      "code": "greedy = model.generate(**inputs, do_sample=False, max_new_tokens=30)\nsampled = model.generate(**inputs, do_sample=True, temperature=0.7, top_p=0.9, max_new_tokens=30)\nprint(greedy.shape, sampled.shape)"
+    },
+    {
+      "id": "llm-code-0036",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain why padded label positions are ignored. Identify the intentional issue when EOS is also used as the pad token and propose attention-mask-based masking.",
+      "language": "python",
+      "code": "import torch\nlabels = input_ids.clone()\nlabels[labels == tokenizer.pad_token_id] = -100\noutputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)\nprint(outputs.loss)"
+    },
+    {
+      "id": "llm-code-0037",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain Dataset.map batching and how to prevent document leakage between training and test sets before tokenization. Assume tokenizer is initialized.",
+      "language": "python",
+      "code": "from datasets import Dataset\ndata = Dataset.from_dict({\"text\": [\"first document\", \"second document\", \"third document\"]})\nsplits = data.train_test_split(test_size=1, seed=42)\nencoded = splits.map(lambda batch: tokenizer(batch[\"text\"], truncation=True), batched=True)\nprint(encoded)"
+    },
+    {
+      "id": "llm-code-0038",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain dynamic padding and causal-language-model labels. Why is mlm=False needed here? Assume tokenizer has a pad token.",
+      "language": "python",
+      "code": "from transformers import DataCollatorForLanguageModeling\ncollator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)\nexamples = [tokenizer(\"One short sample\"), tokenizer(\"Another longer training sample\")]\nbatch = collator(examples)\nprint(batch[\"input_ids\"].shape, batch[\"labels\"])"
+    },
+    {
+      "id": "llm-code-0039",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain LoRA rank, scaling and target_modules. Assume model is a compatible causal LM; describe how you would discover valid module names rather than assume these names work everywhere.",
+      "language": "python",
+      "code": "from peft import LoraConfig, get_peft_model\nconfig = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05, target_modules=[\"q_proj\", \"v_proj\"], task_type=\"CAUSAL_LM\")\nadapted = get_peft_model(model, config)\nadapted.print_trainable_parameters()"
+    },
+    {
+      "id": "llm-code-0040",
+      "kind": "code_reading",
+      "section": "Transformers, Datasets & PEFT",
+      "question": "Explain which weights save_pretrained stores here and why the original base model must match when loading an adapter. Assume adapted is a trained PEFT model and base_model is a compatible fresh base.",
+      "language": "python",
+      "code": "from peft import PeftModel\nadapted.save_pretrained(\"./adapter\")\nrestored = PeftModel.from_pretrained(base_model, \"./adapter\")\nrestored.eval()\nprint(restored.peft_config)"
+    },
+    {
+      "id": "llm-code-0041",
+      "kind": "code_reading",
+      "section": "Sentence Transformers",
+      "question": "Explain normalization and the shape of the similarity matrix. When is dot product equivalent to cosine similarity in this code?",
+      "language": "python",
+      "code": "from sentence_transformers import SentenceTransformer\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nembeddings = model.encode([\"attention\", \"self attention\", \"banana\"], normalize_embeddings=True)\nscores = embeddings @ embeddings.T\nprint(scores)"
+    },
+    {
+      "id": "llm-code-0042",
+      "kind": "code_reading",
+      "section": "Sentence Transformers",
+      "question": "Trace query/document encoding and top-k search. Explain when a model requires distinct query and document prompts.",
+      "language": "python",
+      "code": "from sentence_transformers import SentenceTransformer, util\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\ncorpus = [\"LoRA adapts weights\", \"RAG retrieves context\", \"BPE merges symbols\"]\nqueries = model.encode_query([\"How can retrieval help generation?\"], convert_to_tensor=True)\ndocuments = model.encode_document(corpus, convert_to_tensor=True)\nhits = util.semantic_search(queries, documents, top_k=2)\nprint(hits)"
+    },
+    {
+      "id": "llm-code-0043",
+      "kind": "code_reading",
+      "section": "Sentence Transformers",
+      "question": "Explain how a CrossEncoder scores query-document pairs and why this is usually a reranking stage rather than a full-corpus index.",
+      "language": "python",
+      "code": "from sentence_transformers import CrossEncoder\nmodel = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L6-v2\")\npairs = [(\"What is RAG?\", \"Retrieval augments generation.\"), (\"What is RAG?\", \"A recipe for soup.\")]\nscores = model.predict(pairs)\norder = sorted(range(len(scores)), key=lambda i: float(scores[i]), reverse=True)\nprint(order)"
+    },
+    {
+      "id": "llm-code-0044",
+      "kind": "code_reading",
+      "section": "Sentence Transformers",
+      "question": "Find the intentional embedding-space mismatch. Explain why matching dimensionality alone cannot make these two embedding spaces compatible.",
+      "language": "python",
+      "code": "from sentence_transformers import SentenceTransformer\nold_model = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nnew_model = SentenceTransformer(\"sentence-transformers/all-mpnet-base-v2\")\ndocuments = old_model.encode([\"A document about RAG\"])\nquery = new_model.encode([\"retrieval\"])\nscores = query @ documents.T"
+    },
+    {
+      "id": "llm-code-0045",
+      "kind": "code_reading",
+      "section": "Sentence Transformers",
+      "question": "Explain MultipleNegativesRankingLoss and in-batch negatives. Identify how duplicate positive texts or semantically equivalent positives can create false negatives.",
+      "language": "python",
+      "code": "from sentence_transformers import SentenceTransformer, losses\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nloss = losses.MultipleNegativesRankingLoss(model)\npairs = [(\"define RAG\", \"retrieval augmented generation\"), (\"what is RAG\", \"retrieval augmented generation\")]\n# TODO: prepare a training dataset and batches that avoid duplicate positives."
+    },
+    {
+      "id": "llm-code-0046",
+      "kind": "code_reading",
+      "section": "Tokenization & NLP",
+      "question": "Compare character count with token count and verify round-trip decoding. Why must production budgeting use the encoding appropriate to the actual model?",
+      "language": "python",
+      "code": "import tiktoken\nencoding = tiktoken.get_encoding(\"cl100k_base\")\ntext = \"Xin chào, tokenization!\"\ntokens = encoding.encode(text)\nprint(len(text), len(tokens))\nprint(encoding.decode(tokens))"
+    },
+    {
+      "id": "llm-code-0047",
+      "kind": "code_reading",
+      "section": "Tokenization & NLP",
+      "question": "Find the intentional context-budget error: output reservation alone is insufficient. Add room for system messages, retrieved context and message-format overhead.",
+      "language": "python",
+      "code": "import tiktoken\nenc = tiktoken.get_encoding(\"cl100k_base\")\ncontext_limit = 4096\nreserved_output = 512\nquestion = \"Explain RAG. \" * 1000\nfits = len(enc.encode(question)) + reserved_output <= context_limit\nprint(fits)"
+    },
+    {
+      "id": "llm-code-0048",
+      "kind": "code_reading",
+      "section": "Tokenization & NLP",
+      "question": "Explain sentence segmentation in a blank spaCy pipeline. Why does this not provide trained NER or POS tagging?",
+      "language": "python",
+      "code": "import spacy\nnlp = spacy.blank(\"en\")\nnlp.add_pipe(\"sentencizer\")\ndoc = nlp(\"Attention uses queries. Retrieval uses an index.\")\nprint([sentence.text for sentence in doc.sents])"
+    },
+    {
+      "id": "llm-code-0049",
+      "kind": "code_reading",
+      "section": "Tokenization & NLP",
+      "question": "Explain token matching and offsets. Extend the pattern to recognize singular and plural forms without matching arbitrary substrings.",
+      "language": "python",
+      "code": "import spacy\nfrom spacy.matcher import Matcher\nnlp = spacy.blank(\"en\")\nmatcher = Matcher(nlp.vocab)\nmatcher.add(\"VECTOR_DATABASE\", [[{\"LOWER\": \"vector\"}, {\"LOWER\": \"database\"}]])\ndoc = nlp(\"Use a vector database for retrieval.\")\nfor _, start, end in matcher(doc):\n    print(doc[start:end].text, doc[start:end].start_char)"
+    },
+    {
+      "id": "llm-code-0050",
+      "kind": "code_reading",
+      "section": "Tokenization & NLP",
+      "question": "Explain lazy batched processing with nlp.pipe and how to preserve document IDs. Discuss when batching improves throughput.",
+      "language": "python",
+      "code": "import spacy\nnlp = spacy.blank(\"en\")\nrecords = [(\"First document\", {\"id\": \"a\"}), (\"Second document\", {\"id\": \"b\"})]\nfor doc, context in nlp.pipe(records, as_tuples=True, batch_size=32):\n    print(context[\"id\"], [token.text for token in doc])"
+    }
+  ],
+  "references": [
+    "https://docs.langchain.com/oss/python/langchain/models",
+    "https://reference.langchain.com/python/langchain/agents/factory/create_agent",
+    "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "https://reference.langchain.com/python/langgraph/types/interrupt",
+    "https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter",
+    "https://huggingface.co/docs/transformers/main/en/llm_tutorial",
+    "https://huggingface.co/docs/transformers/main/en/chat_templating",
+    "https://huggingface.co/docs/datasets/en/process",
+    "https://huggingface.co/docs/peft/main/en/quicktour",
+    "https://www.sbert.net/docs/package_reference/sentence_transformer/SentenceTransformer.html",
+    "https://www.sbert.net/docs/package_reference/cross_encoder/model.html",
+    "https://www.sbert.net/docs/package_reference/sentence_transformer/losses.html",
+    "https://github.com/openai/tiktoken",
+    "https://spacy.io/usage/linguistic-features"
+  ]
+}

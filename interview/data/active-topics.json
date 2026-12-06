@@ -2,6 +2,8 @@
   "topic_ids": [
     "docker",
     "cv",
-    "aws"
+    "aws",
+    "llm",
+    "data-science"
   ]
 }

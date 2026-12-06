@@ -1,0 +1,193 @@
+Statistics – Thống kê (8 câu)
+1. What is the Central Limit Theorem and why is it important?
+2. What is sampling? How many sampling methods do you know?
+3. What is the difference between type I vs type II error?
+4. What is linear regression? What do the terms p-value, coefficient, and r-squared value mean? What is the significance of each of these components?
+5. What are the assumptions required for linear regression?
+6. What is a statistical interaction?
+7. What is selection bias?
+8. What is an example of a data set with a non-Gaussian distribution?
+2. Data Science (27 câu)
+1. What is Data Science? List the differences between supervised and unsupervised learning.
+2. What is Selection Bias?
+3. What is bias-variance trade-off?
+4. What is a confusion matrix?
+5. What is the difference between “long” and “wide” format data?
+6. What do you understand by the term Normal Distribution?
+7. What is correlation and covariance in statistics?
+8. What is the difference between Point Estimates and Confidence Interval?
+9. What is the goal of A/B Testing?
+10. What is p-value?
+11. In any 15-minute interval, there is a 20% probability that you will see at least one shooting star. What is the probability that you see at least one shooting star in the period of an hour?
+12. How can you generate a random number between 1–7 with only a die?
+13. A certain couple tells you that they have two children, at least one of which is a girl. What is the probability that they have two girls?
+14. A jar has 1000 coins, of which 999 are fair and 1 is double headed. Pick a coin at random and toss it 10 times. Given that you see 10 heads, what is the probability that the next toss of that coin is also a head?
+15. What do you understand by statistical power of sensitivity and how do you calculate it?
+16. Why is Re-sampling done?
+17. What are the differences between over-fitting and under-fitting?
+18. How to combat Overfitting and Underfitting?
+19. What is regularization? Why is it useful?
+20. What Is the Law of Large Numbers?
+21. What Are Confounding Variables?
+22. What Are the Types of Biases That Can Occur During Sampling?
+23. What is Survivorship Bias?
+24. What is Selection Bias? What is under coverage bias?
+25. Explain how a ROC curve works?
+26. What is TF/IDF vectorization?
+27. Why we generally use Soft-max (or sigmoid) non-linearity function as last operation in-network? Why RELU in an inner layer?
+3. Data Analysis (12 câu)
+1. Python or R – Which one would you prefer for text analytics?
+2. How does data cleaning play a vital role in the analysis?
+3. Differentiate between univariate, bivariate and multivariate analysis.
+4. Explain Star Schema.
+5. What is Cluster Sampling?
+6. What is Systematic Sampling?
+7. What are Eigenvectors and Eigenvalues?
+8. Can you cite some examples where a false positive is important than a false negative?
+9. Can you cite some examples where a false negative important than a false positive? And vice versa?
+10. Can you cite some examples where both false positive and false negatives are equally important?
+11. Can you explain the difference between a Validation Set and a Test Set?
+12. Explain cross-validation.
+4. Machine Learning (31 câu)
+1. What is Machine Learning?
+2. What is Supervised Learning?
+3. What is Unsupervised learning?
+4. What are the various algorithms?
+5. What is ‘Naive’ in a Naive Bayes?
+6. What is PCA? When do you use it?
+7. Explain SVM algorithm in detail.
+8. What are the support vectors in SVM?
+9. What are the different kernels in SVM?
+10. What are the most known ensemble algorithms?
+11. Explain Decision Tree algorithm in detail.
+12. What are Entropy and Information gain in Decision tree algorithm?
+13. What is pruning in Decision Tree?
+14. What is logistic regression? State an example when you have used logistic regression.
+15. What is Linear Regression?
+16. What Are the Drawbacks of the Linear Model?
+17. What is the difference between Regression and classification ML?
+18. What are Recommender Systems?
+19. What is Collaborative filtering? And a content based?
+20. How can outlier values be treated?
+21. What are the various steps involved in an analytics project?
+22. During analysis, how do you treat missing values?
+23. How will you define the number of clusters in a clustering algorithm?
+24. What is Ensemble Learning?
+25. Describe in brief any type of Ensemble Learning.
+26. What is a Random Forest? How does it work?
+27. How Do You Work Towards a Random Forest?
+28. What cross-validation technique would you use on a time series data set?
+29. What is a Box-Cox Transformation?
+30. How Regularly Must an Algorithm be Updated?
+31. If you are having 4GB RAM in your machine and you want to train your model, how would you go about it?
+5. Deep Learning (31 câu)
+1. What do you mean by Deep Learning?
+2. What is the difference between machine learning and deep learning?
+3. What, in your opinion, is the reason for the popularity of Deep Learning in recent years?
+4. What is reinforcement learning?
+5. What are Artificial Neural Networks?
+6. Describe the structure of Artificial Neural Networks?
+7. How Are Weights Initialized in a Network?
+8. What Is the Cost Function?
+9. What Are Hyperparameters?
+10. What Will Happen If the Learning Rate Is Set inaccurately (Too Low or Too High)?
+11. What Is The Difference Between Epoch, Batch, and Iteration in Deep Learning?
+12. What Are the Different Layers on CNN?
+13. What Is Pooling on CNN, and How Does It Work?
+14. What are Recurrent Neural Networks (RNNs)?
+15. How Does an LSTM Network Work?
+16. What Is a Multi-layer Perceptron (MLP)?
+17. Explain Gradient Descent.
+18. What is exploding gradients?
+19. What is vanishing gradients?
+20. What is Back Propagation and Explain how it Works?
+21. What are the variants of Back Propagation?
+22. What are the different Deep Learning Frameworks?
+23. What is the role of the Activation Function?
+24. Name a few Machine Learning libraries for various purposes.
+25. What is an Auto-Encoder?
+26. What is a Boltzmann Machine?
+27. What Is Dropout and Batch Normalization?
+28. Why Is TensorFlow the Most Preferred Library in Deep Learning?
+29. What Do You Mean by Tensor in TensorFlow?
+30. What is the Computational Graph?
+31. How is logistic regression done?
+6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)
+1. Explain the steps in making a decision tree.
+2. How do you build a random forest model?
+3. Differentiate between univariate, bivariate, and multivariate analysis.
+4. What are the feature selection methods used to select the right variables?
+5. In your choice of language, write a program that prints the numbers ranging from one to 50. But for multiples of three, print "Fizz" instead of the number, for multiples of five print "Buzz", and for multiples of both three and five print "FizzBuzz".
+6. You are given a data set consisting of variables with more than 30 percent missing values. How will you deal with them?
+7. For the given points, how will you calculate the Euclidean distance in Python?
+8. What are dimensionality reduction and its benefits?
+9. How will you calculate eigenvalues and eigenvectors of the following 3x3 matrix?
+10. How should you maintain a deployed model?
+11. How can a time-series data be declared as stationary?
+12. 'People who bought this also bought...' recommendations seen on Amazon are a result of which algorithm?
+13. What is a Generative Adversarial Network?
+14. You are given a dataset on cancer detection. You have built a classification model and achieved an accuracy of 96 percent. Why shouldn't you be happy with your model performance? What can you do about it?
+15. Below are the eight actual values of the target variable in the train file. What is the entropy of the target variable? [0, 0, 0, 1, 1, 1, 1, 1]
+16. We want to predict the probability of death from heart disease based on three risk factors: age, gender, and blood cholesterol level. What is the most appropriate algorithm for this case?
+17. After studying the behavior of a population, you have identified four specific individual types that are valuable to your study. You would like to find all users who are most similar to each individual type. Which algorithm is most appropriate for this study?
+18. You have run the association rules algorithm on your dataset, and the two rules  =>  and  =>  have been found to be relevant. What else must be true?
+19. Your organization has a website where visitors randomly receive one of two coupons. It is also possible that visitors to the website will not receive a coupon. You have been asked to determine if offering a coupon to website visitors has any impact on their purchase decisions. Which analysis method should you use?
+20. What are the feature vectors?
+21. What is root cause analysis?
+22. Do gradient descent methods always converge to similar points?
+23. What are the most popular Cloud Services used in Data Science?
+24. What is a Canary Deployment?
+25. What is a Blue Green Deployment?
+26. What Are Unsupervised Machine Learning Techniques?
+Lưu ý: Tài liệu còn có một câu được đánh số Q52:
+
+- In k-means or kNN, we use euclidean distance to calculate the distance between nearest neighbors. Why not manhattan distance?
+
+Đây là câu xuất hiện thêm trong tài liệu, không nằm trong chuỗi đánh số Q1–Q25 ở phần Miscellaneous.
+7. Natural Language Processing (NLP)
+Phần NLP chủ yếu là câu hỏi trắc nghiệm. Tài liệu đánh số không liên tục, có 44 mục được trích xuất.
+1. Which of the following techniques can be used for keyword normalization in NLP, the process of converting a keyword into its base form?
+2. Which of the following techniques can be used to compute the distance between two word vectors in NLP?
+3. What are the possible features of a text corpus in NLP?
+4. You created a document term matrix on the input data of 20K documents for a Machine Learning model. Which of the following can be used to reduce the dimensions of data?
+5. Which of the text parsing techniques can be used for noun phrase detection, verb phrase detection, subject detection, and object detection in NLP?
+6. Dissimilarity between words expressed using cosine similarity will have values significantly higher than 0.5. True or False?
+7. Which one of the following are keyword Normalization techniques in NLP?
+8. Which of the below are NLP use cases?
+9. In a corpus of N documents, one randomly chosen document contains a total of T terms and the term “hello” appears K times. What is the correct value for the product of TF (term frequency) and IDF (inverse-document-frequency), if the term “hello” appears in approximately one-third of the total documents?
+10. In NLP, the algorithm decreases the weight for commonly used words and increases the weight for words that are not used very much in a collection of documents. What is this technique?
+11. In NLP, the process of removing words like “and”, “is”, “a”, “an”, “the” from a sentence is called as what?
+12. In NLP, the process of converting a sentence or paragraph into tokens is referred to as Stemming. True or False?
+13. In NLP, tokens are converted into numbers before giving to any Neural Network. True or False?
+14. In NLP, words represented as vectors are called Neural Word Embeddings. True or False?
+15. In NLP, Context modeling is supported with which one of the following word embeddings?
+16. In NLP, Bidirectional context is supported by which of the following embeddings?
+17. Which one of the following Word embeddings can be custom trained for a specific subject in NLP?
+18. Word embeddings capture multiple dimensions of data and are represented as vectors. True or False?
+19. In NLP, Word embedding vectors help establish distance between two tokens. True or False?
+20. Language biases are introduced due to historical data used during training of word embeddings. Which one amongst the below is not an example of bias?
+21. Which of the following will be a better choice to address NLP use cases such as semantic similarity, reading comprehension, and common sense reasoning?
+22. Transformer architecture was first introduced with?
+23. Which of the following architecture can be trained faster and needs less amount of training data?
+24. Same word can have multiple word embeddings possible with which model?
+25. Which architecture trains two independent LSTM language models left to right and right to left and shallowly concatenates them?
+26. Which model uses a unidirectional language model for producing word embedding?
+27. In this architecture, the relationship between all words in a sentence is modelled irrespective of their position. Which architecture is this?
+28. List 10 use cases to be solved using NLP techniques.
+29. Transformer model pays attention to the most important word in Sentence. True or False?
+30. Which NLP model gives the best accuracy amongst the following?
+31. Permutation Language models is a feature of which model?
+32. Transformer XL uses relative positional embedding. True or False?
+33. What is Naive Bayes algorithm, when can we use this algorithm in NLP?
+34. Explain Dependency Parsing in NLP.
+35. What is text Summarization?
+36. What is NLTK? How is it different from Spacy?
+37. What is information extraction?
+38. What is Bag of Words?
+39. What is Pragmatic Ambiguity in NLP?
+40. What is a Masked Language Model?
+41. What are the best NLP Tools?
+42. What is POS tagging?
+43. What is NES?
+44. What is NES?
+44. There have some various common elements of natural language processing.

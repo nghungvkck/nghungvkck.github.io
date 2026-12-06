@@ -1,0 +1,1647 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "data-science",
+    "name": "Data Science",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "data-science-user-text",
+    "topic_id": "data-science",
+    "path": "interview/sources/data-science-interview.txt",
+    "sha256": "c89ddc884ba9ebaa21106551714ff3139cc02e28591f0056797b2de4705b8d62",
+    "page_count": 7,
+    "extraction_method": "user_text_sections"
+  },
+  "questions": [
+    {
+      "id": "data-science-0001",
+      "kind": "open_ended",
+      "question": "What is the Central Limit Theorem and why is it important?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0002",
+      "kind": "open_ended",
+      "question": "What is sampling? How many sampling methods do you know?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0003",
+      "kind": "open_ended",
+      "question": "What is the difference between type I vs type II error?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0004",
+      "kind": "open_ended",
+      "question": "What is linear regression? What do the terms p-value, coefficient, and r-squared value mean? What is the significance of each of these components?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0005",
+      "kind": "open_ended",
+      "question": "What are the assumptions required for linear regression?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0006",
+      "kind": "open_ended",
+      "question": "What is a statistical interaction?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0007",
+      "kind": "open_ended",
+      "question": "What is selection bias?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0008",
+      "kind": "open_ended",
+      "question": "What is an example of a data set with a non-Gaussian distribution?",
+      "section": "Statistics – Thống kê (8 câu)",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "data-science-0009",
+      "kind": "open_ended",
+      "question": "What is Data Science? List the differences between supervised and unsupervised learning.",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0010",
+      "kind": "open_ended",
+      "question": "What is Selection Bias?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0011",
+      "kind": "open_ended",
+      "question": "What is bias-variance trade-off?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0012",
+      "kind": "open_ended",
+      "question": "What is a confusion matrix?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0013",
+      "kind": "open_ended",
+      "question": "What is the difference between “long” and “wide” format data?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0014",
+      "kind": "open_ended",
+      "question": "What do you understand by the term Normal Distribution?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0015",
+      "kind": "open_ended",
+      "question": "What is correlation and covariance in statistics?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0016",
+      "kind": "open_ended",
+      "question": "What is the difference between Point Estimates and Confidence Interval?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0017",
+      "kind": "open_ended",
+      "question": "What is the goal of A/B Testing?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0018",
+      "kind": "open_ended",
+      "question": "What is p-value?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0019",
+      "kind": "open_ended",
+      "question": "In any 15-minute interval, there is a 20% probability that you will see at least one shooting star. What is the probability that you see at least one shooting star in the period of an hour?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0020",
+      "kind": "open_ended",
+      "question": "How can you generate a random number between 1–7 with only a die?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0021",
+      "kind": "open_ended",
+      "question": "A certain couple tells you that they have two children, at least one of which is a girl. What is the probability that they have two girls?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0022",
+      "kind": "open_ended",
+      "question": "A jar has 1000 coins, of which 999 are fair and 1 is double headed. Pick a coin at random and toss it 10 times. Given that you see 10 heads, what is the probability that the next toss of that coin is also a head?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0023",
+      "kind": "open_ended",
+      "question": "What do you understand by statistical power of sensitivity and how do you calculate it?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0024",
+      "kind": "open_ended",
+      "question": "Why is Re-sampling done?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0025",
+      "kind": "open_ended",
+      "question": "What are the differences between over-fitting and under-fitting?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0026",
+      "kind": "open_ended",
+      "question": "How to combat Overfitting and Underfitting?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0027",
+      "kind": "open_ended",
+      "question": "What is regularization? Why is it useful?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0028",
+      "kind": "open_ended",
+      "question": "What Is the Law of Large Numbers?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0029",
+      "kind": "open_ended",
+      "question": "What Are Confounding Variables?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0030",
+      "kind": "open_ended",
+      "question": "What Are the Types of Biases That Can Occur During Sampling?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0031",
+      "kind": "open_ended",
+      "question": "What is Survivorship Bias?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0032",
+      "kind": "open_ended",
+      "question": "What is Selection Bias? What is under coverage bias?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0033",
+      "kind": "open_ended",
+      "question": "Explain how a ROC curve works?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0034",
+      "kind": "open_ended",
+      "question": "What is TF/IDF vectorization?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0035",
+      "kind": "open_ended",
+      "question": "Why we generally use Soft-max (or sigmoid) non-linearity function as last operation in-network? Why RELU in an inner layer?",
+      "section": "2. Data Science (27 câu)",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "data-science-0036",
+      "kind": "open_ended",
+      "question": "Python or R – Which one would you prefer for text analytics?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0037",
+      "kind": "open_ended",
+      "question": "How does data cleaning play a vital role in the analysis?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0038",
+      "kind": "open_ended",
+      "question": "Differentiate between univariate, bivariate and multivariate analysis.",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0039",
+      "kind": "open_ended",
+      "question": "Explain Star Schema.",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0040",
+      "kind": "open_ended",
+      "question": "What is Cluster Sampling?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0041",
+      "kind": "open_ended",
+      "question": "What is Systematic Sampling?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0042",
+      "kind": "open_ended",
+      "question": "What are Eigenvectors and Eigenvalues?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0043",
+      "kind": "open_ended",
+      "question": "Can you cite some examples where a false positive is important than a false negative?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0044",
+      "kind": "open_ended",
+      "question": "Can you cite some examples where a false negative important than a false positive? And vice versa?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0045",
+      "kind": "open_ended",
+      "question": "Can you cite some examples where both false positive and false negatives are equally important?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0046",
+      "kind": "open_ended",
+      "question": "Can you explain the difference between a Validation Set and a Test Set?",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0047",
+      "kind": "open_ended",
+      "question": "Explain cross-validation.",
+      "section": "3. Data Analysis (12 câu)",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "data-science-0048",
+      "kind": "open_ended",
+      "question": "What is Machine Learning?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0049",
+      "kind": "open_ended",
+      "question": "What is Supervised Learning?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0050",
+      "kind": "open_ended",
+      "question": "What is Unsupervised learning?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0051",
+      "kind": "open_ended",
+      "question": "What are the various algorithms?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0052",
+      "kind": "open_ended",
+      "question": "What is ‘Naive’ in a Naive Bayes?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0053",
+      "kind": "open_ended",
+      "question": "What is PCA? When do you use it?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0054",
+      "kind": "open_ended",
+      "question": "Explain SVM algorithm in detail.",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0055",
+      "kind": "open_ended",
+      "question": "What are the support vectors in SVM?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0056",
+      "kind": "open_ended",
+      "question": "What are the different kernels in SVM?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0057",
+      "kind": "open_ended",
+      "question": "What are the most known ensemble algorithms?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0058",
+      "kind": "open_ended",
+      "question": "Explain Decision Tree algorithm in detail.",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0059",
+      "kind": "open_ended",
+      "question": "What are Entropy and Information gain in Decision tree algorithm?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0060",
+      "kind": "open_ended",
+      "question": "What is pruning in Decision Tree?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0061",
+      "kind": "open_ended",
+      "question": "What is logistic regression? State an example when you have used logistic regression.",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0062",
+      "kind": "open_ended",
+      "question": "What is Linear Regression?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0063",
+      "kind": "open_ended",
+      "question": "What Are the Drawbacks of the Linear Model?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0064",
+      "kind": "open_ended",
+      "question": "What is the difference between Regression and classification ML?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0065",
+      "kind": "open_ended",
+      "question": "What are Recommender Systems?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0066",
+      "kind": "open_ended",
+      "question": "What is Collaborative filtering? And a content based?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0067",
+      "kind": "open_ended",
+      "question": "How can outlier values be treated?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0068",
+      "kind": "open_ended",
+      "question": "What are the various steps involved in an analytics project?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0069",
+      "kind": "open_ended",
+      "question": "During analysis, how do you treat missing values?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0070",
+      "kind": "open_ended",
+      "question": "How will you define the number of clusters in a clustering algorithm?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0071",
+      "kind": "open_ended",
+      "question": "What is Ensemble Learning?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0072",
+      "kind": "open_ended",
+      "question": "Describe in brief any type of Ensemble Learning.",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0073",
+      "kind": "open_ended",
+      "question": "What is a Random Forest? How does it work?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0074",
+      "kind": "open_ended",
+      "question": "How Do You Work Towards a Random Forest?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0075",
+      "kind": "open_ended",
+      "question": "What cross-validation technique would you use on a time series data set?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0076",
+      "kind": "open_ended",
+      "question": "What is a Box-Cox Transformation?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0077",
+      "kind": "open_ended",
+      "question": "How Regularly Must an Algorithm be Updated?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0078",
+      "kind": "open_ended",
+      "question": "If you are having 4GB RAM in your machine and you want to train your model, how would you go about it?",
+      "section": "4. Machine Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "data-science-0079",
+      "kind": "open_ended",
+      "question": "What do you mean by Deep Learning?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0080",
+      "kind": "open_ended",
+      "question": "What is the difference between machine learning and deep learning?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0081",
+      "kind": "open_ended",
+      "question": "What, in your opinion, is the reason for the popularity of Deep Learning in recent years?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0082",
+      "kind": "open_ended",
+      "question": "What is reinforcement learning?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0083",
+      "kind": "open_ended",
+      "question": "What are Artificial Neural Networks?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0084",
+      "kind": "open_ended",
+      "question": "Describe the structure of Artificial Neural Networks?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0085",
+      "kind": "open_ended",
+      "question": "How Are Weights Initialized in a Network?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0086",
+      "kind": "open_ended",
+      "question": "What Is the Cost Function?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0087",
+      "kind": "open_ended",
+      "question": "What Are Hyperparameters?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0088",
+      "kind": "open_ended",
+      "question": "What Will Happen If the Learning Rate Is Set inaccurately (Too Low or Too High)?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0089",
+      "kind": "open_ended",
+      "question": "What Is The Difference Between Epoch, Batch, and Iteration in Deep Learning?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0090",
+      "kind": "open_ended",
+      "question": "What Are the Different Layers on CNN?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0091",
+      "kind": "open_ended",
+      "question": "What Is Pooling on CNN, and How Does It Work?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0092",
+      "kind": "open_ended",
+      "question": "What are Recurrent Neural Networks (RNNs)?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0093",
+      "kind": "open_ended",
+      "question": "How Does an LSTM Network Work?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0094",
+      "kind": "open_ended",
+      "question": "What Is a Multi-layer Perceptron (MLP)?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0095",
+      "kind": "open_ended",
+      "question": "Explain Gradient Descent.",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0096",
+      "kind": "open_ended",
+      "question": "What is exploding gradients?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0097",
+      "kind": "open_ended",
+      "question": "What is vanishing gradients?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0098",
+      "kind": "open_ended",
+      "question": "What is Back Propagation and Explain how it Works?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0099",
+      "kind": "open_ended",
+      "question": "What are the variants of Back Propagation?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0100",
+      "kind": "open_ended",
+      "question": "What are the different Deep Learning Frameworks?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0101",
+      "kind": "open_ended",
+      "question": "What is the role of the Activation Function?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0102",
+      "kind": "open_ended",
+      "question": "Name a few Machine Learning libraries for various purposes.",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0103",
+      "kind": "open_ended",
+      "question": "What is an Auto-Encoder?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0104",
+      "kind": "open_ended",
+      "question": "What is a Boltzmann Machine?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0105",
+      "kind": "open_ended",
+      "question": "What Is Dropout and Batch Normalization?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0106",
+      "kind": "open_ended",
+      "question": "Compare TensorFlow with other deep learning frameworks for a defined project. Which criteria would justify choosing it, and why is there no universally most-preferred library?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0107",
+      "kind": "open_ended",
+      "question": "What Do You Mean by Tensor in TensorFlow?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0108",
+      "kind": "open_ended",
+      "question": "What is the Computational Graph?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0109",
+      "kind": "open_ended",
+      "question": "How is logistic regression done?",
+      "section": "5. Deep Learning (31 câu)",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "data-science-0110",
+      "kind": "open_ended",
+      "question": "Explain the steps in making a decision tree.",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0111",
+      "kind": "open_ended",
+      "question": "How do you build a random forest model?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0112",
+      "kind": "open_ended",
+      "question": "Differentiate between univariate, bivariate, and multivariate analysis.",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0113",
+      "kind": "open_ended",
+      "question": "What are the feature selection methods used to select the right variables?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0114",
+      "kind": "open_ended",
+      "question": "In your choice of language, write a program that prints the numbers ranging from one to 50. But for multiples of three, print \"Fizz\" instead of the number, for multiples of five print \"Buzz\", and for multiples of both three and five print \"FizzBuzz\".",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0115",
+      "kind": "open_ended",
+      "question": "You are given a data set consisting of variables with more than 30 percent missing values. How will you deal with them?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0116",
+      "kind": "open_ended",
+      "question": "For the given points, how will you calculate the Euclidean distance in Python?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0117",
+      "kind": "open_ended",
+      "question": "What are dimensionality reduction and its benefits?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0118",
+      "kind": "open_ended",
+      "question": "Explain how to calculate eigenvalues and eigenvectors of a 3 x 3 matrix. The source matrix is missing: describe the general procedure and state what numerical input is needed for a numerical result.",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0119",
+      "kind": "open_ended",
+      "question": "How should you maintain a deployed model?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0120",
+      "kind": "open_ended",
+      "question": "How can a time-series data be declared as stationary?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0121",
+      "kind": "open_ended",
+      "question": "'People who bought this also bought...' recommendations seen on Amazon are a result of which algorithm?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0122",
+      "kind": "open_ended",
+      "question": "What is a Generative Adversarial Network?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0123",
+      "kind": "open_ended",
+      "question": "You are given a dataset on cancer detection. You have built a classification model and achieved an accuracy of 96 percent. Why shouldn't you be happy with your model performance? What can you do about it?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0124",
+      "kind": "open_ended",
+      "question": "Below are the eight actual values of the target variable in the train file. What is the entropy of the target variable? [0, 0, 0, 1, 1, 1, 1, 1]",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0125",
+      "kind": "open_ended",
+      "question": "We want to predict the probability of death from heart disease based on three risk factors: age, gender, and blood cholesterol level. What is the most appropriate algorithm for this case?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0126",
+      "kind": "open_ended",
+      "question": "After studying the behavior of a population, you have identified four specific individual types that are valuable to your study. You would like to find all users who are most similar to each individual type. Which algorithm is most appropriate for this study?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0127",
+      "kind": "open_ended",
+      "question": "The source association-rule expressions are missing. Explain support, confidence and lift, and what rule details and frequencies you would need before deriving an implication between two association rules.",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0128",
+      "kind": "open_ended",
+      "question": "Your organization has a website where visitors randomly receive one of two coupons. It is also possible that visitors to the website will not receive a coupon. You have been asked to determine if offering a coupon to website visitors has any impact on their purchase decisions. Which analysis method should you use?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0129",
+      "kind": "open_ended",
+      "question": "What are the feature vectors?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0130",
+      "kind": "open_ended",
+      "question": "What is root cause analysis?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0131",
+      "kind": "open_ended",
+      "question": "Do gradient descent methods always converge to similar points?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0132",
+      "kind": "open_ended",
+      "question": "What are the most popular Cloud Services used in Data Science?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0133",
+      "kind": "open_ended",
+      "question": "What is a Canary Deployment?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0134",
+      "kind": "open_ended",
+      "question": "What is a Blue Green Deployment?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0135",
+      "kind": "open_ended",
+      "question": "What Are Unsupervised Machine Learning Techniques?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0136",
+      "kind": "open_ended",
+      "question": "In k-means or kNN, we use euclidean distance to calculate the distance between nearest neighbors. Why not manhattan distance?",
+      "section": "6. Miscellaneous – Machine Learning & Data Science thực hành (26 mục)",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "data-science-0137",
+      "kind": "open_ended",
+      "question": "Explain stemming and lemmatization as keyword normalization techniques. Compare how they produce base forms.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0138",
+      "kind": "open_ended",
+      "question": "Compare cosine distance and Euclidean distance between word vectors. Explain how normalization affects them.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0139",
+      "kind": "open_ended",
+      "question": "Describe features that can represent a text corpus, including counts, TF-IDF, n-grams and embeddings.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0140",
+      "kind": "open_ended",
+      "question": "Given a document-term matrix for 20,000 documents, explain how you would reduce dimensionality and evaluate information loss.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0141",
+      "kind": "open_ended",
+      "question": "Compare syntactic parsing methods for detecting noun phrases, verb phrases, subjects and objects.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0142",
+      "kind": "open_ended",
+      "question": "Explain the difference between cosine similarity and cosine distance. Is a value above 0.5 a universal indication that two words are dissimilar? Justify your answer.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0143",
+      "kind": "open_ended",
+      "question": "Compare keyword normalization methods in NLP and discuss when normalization can remove useful information.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0144",
+      "kind": "open_ended",
+      "question": "Describe several NLP use cases and explain the input, output and evaluation goal of each.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0145",
+      "kind": "open_ended",
+      "question": "In a corpus of N documents, a selected document contains T terms and the word hello occurs K times. If hello appears in one-third of the documents, derive TF-IDF under an explicitly stated TF and IDF convention.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0146",
+      "kind": "open_ended",
+      "question": "Explain the weighting technique that downweights common corpus words and upweights distinctive words. Discuss its assumptions.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0147",
+      "kind": "open_ended",
+      "question": "Explain stop-word removal and discuss when removing words such as and, is, a and the may hurt a task.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0148",
+      "kind": "open_ended",
+      "question": "Distinguish tokenization from stemming and explain whether converting a paragraph into tokens is stemming.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0149",
+      "kind": "open_ended",
+      "question": "Explain how text tokens are represented numerically before being processed by a neural network. Distinguish token IDs from embeddings.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0150",
+      "kind": "open_ended",
+      "question": "Explain neural word embeddings and how they differ from one-hot word representations.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0151",
+      "kind": "open_ended",
+      "question": "Compare static and contextual word embeddings. How does each represent a word used in different contexts?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0152",
+      "kind": "open_ended",
+      "question": "Explain bidirectional contextual embeddings and compare their context access with causal embeddings.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0153",
+      "kind": "open_ended",
+      "question": "Describe how word embeddings can be trained or adapted for a specialized subject. What data and evaluation would you need?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0154",
+      "kind": "open_ended",
+      "question": "Explain what the dimensions of a word embedding represent and why individual dimensions may not have simple labels.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0155",
+      "kind": "open_ended",
+      "question": "Explain how distances or similarities between embedding vectors can express token relationships and where this interpretation can fail.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0156",
+      "kind": "open_ended",
+      "question": "Explain how historical training data can introduce bias into word embeddings. Give examples of biased and non-biased associations and describe an evaluation approach.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0157",
+      "kind": "open_ended",
+      "question": "Compare model choices for semantic similarity, reading comprehension and commonsense reasoning. Explain why model selection depends on data, metrics and constraints.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0158",
+      "kind": "open_ended",
+      "question": "Describe the original Transformer proposal and its encoder-decoder architecture. What task was it introduced for?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0159",
+      "kind": "open_ended",
+      "question": "Compare the training time and data requirements of candidate NLP architectures under a defined task and compute budget. Explain why no universal winner can be chosen without these conditions.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0160",
+      "kind": "open_ended",
+      "question": "Explain how contextual embedding models can assign different representations to the same word in different sentences.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0161",
+      "kind": "open_ended",
+      "question": "Describe the bidirectional language-model components of ELMo and explain how their representations are combined. Distinguish contextual feature extraction from joint bidirectional attention.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0162",
+      "kind": "open_ended",
+      "question": "Explain how a unidirectional language model produces contextual representations and compare it with bidirectional alternatives.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0163",
+      "kind": "open_ended",
+      "question": "Explain how self-attention models relationships between tokens and why positional information is still needed.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0164",
+      "kind": "open_ended",
+      "question": "List 10 NLP use cases and describe the target output for each.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0165",
+      "kind": "open_ended",
+      "question": "Evaluate the claim that a Transformer pays attention only to the most important word in a sentence. Explain attention weights across tokens, layers and heads.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0166",
+      "kind": "open_ended",
+      "question": "Design a fair comparison of NLP models for a specific task. Which metrics, data splits and resource constraints would you use instead of claiming one model always has the best accuracy?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0167",
+      "kind": "open_ended",
+      "question": "Explain permutation language modeling and its relationship to XLNet. How does it differ from standard left-to-right modeling?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0168",
+      "kind": "open_ended",
+      "question": "Explain how Transformer-XL uses relative positional information and segment recurrence.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0169",
+      "kind": "open_ended",
+      "question": "What is the Naive Bayes algorithm, and when would you use it for an NLP task?",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0170",
+      "kind": "open_ended",
+      "question": "Explain dependency parsing in NLP, including its output representation and typical uses.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0171",
+      "kind": "open_ended",
+      "question": "What is text summarization? Compare extractive and abstractive methods and explain how to evaluate them.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0172",
+      "kind": "open_ended",
+      "question": "What is NLTK? Compare it with spaCy in terms of components, workflows and suitable tasks.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0173",
+      "kind": "open_ended",
+      "question": "What is information extraction? Describe entities, relations and events as possible outputs.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0174",
+      "kind": "open_ended",
+      "question": "What is Bag of Words? Explain its representation, strengths and limitations.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0175",
+      "kind": "open_ended",
+      "question": "What is pragmatic ambiguity in NLP? Give an example and explain why sentence form alone may not resolve it.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0176",
+      "kind": "open_ended",
+      "question": "What is a masked language model? Explain the training objective and how it differs from causal language modeling.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0177",
+      "kind": "open_ended",
+      "question": "How would you choose NLP tools for a project? Compare libraries against the task, language support, deployment constraints and evaluation needs.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0178",
+      "kind": "open_ended",
+      "question": "What is POS tagging? Describe its inputs, outputs and common sources of ambiguity.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0179",
+      "kind": "open_ended",
+      "question": "The source asks What is NES? but does not define the acronym. State what context you would request before interpreting NES in an NLP pipeline; do not assume it means NER.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0180",
+      "kind": "open_ended",
+      "question": "The source repeats What is NES? without defining the acronym. Explain how you would disambiguate the term and verify its intended meaning before describing a component.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "data-science-0181",
+      "kind": "open_ended",
+      "question": "Describe common components of an NLP pipeline and explain how tokenization, normalization, tagging, parsing and task-specific modeling can fit together.",
+      "section": "7. Natural Language Processing (NLP)",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    }
+  ]
+}

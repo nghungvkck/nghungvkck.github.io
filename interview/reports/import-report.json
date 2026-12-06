@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
   "collection_year": 2026,
-  "topics": 3,
-  "sources": 3,
-  "pages": 83,
-  "questions": 195,
-  "duplicate_content_groups": 1,
+  "topics": 5,
+  "sources": 5,
+  "pages": 105,
+  "questions": 527,
+  "duplicate_content_groups": 0,
   "answer_status": {
-    "missing": 35,
-    "source_unverified": 60,
+    "missing": 427,
     "verified": 100
   },
   "by_topic": [
@@ -27,7 +26,7 @@
       "collection_year": 2026,
       "question_count": 60,
       "answer_status": {
-        "source_unverified": 60
+        "missing": 60
       }
     },
     {
@@ -37,6 +36,24 @@
       "question_count": 100,
       "answer_status": {
         "verified": 100
+      }
+    },
+    {
+      "id": "llm",
+      "name": "LLM & NLP",
+      "collection_year": 2026,
+      "question_count": 151,
+      "answer_status": {
+        "missing": 151
+      }
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "collection_year": 2026,
+      "question_count": 181,
+      "answer_status": {
+        "missing": 181
       }
     }
   ]
