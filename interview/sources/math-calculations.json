@@ -1,0 +1,1510 @@
+{
+  "topic": {
+    "id": "math",
+    "name": "Linear Algebra & Probability / Statistics",
+    "collection_year": 2026
+  },
+  "grading_note": "Enter one real number: an integer, decimal, scientific notation, or fraction a/b. Use a decimal point, not a comma. Do not enter units, percent signs, vectors, or unevaluated expressions. Round nonexact decimals to at least 6 decimal places. Absolute error up to 0.000001 is accepted. Matrix indices start at 1; vectors are column vectors unless specified. ln/log denotes the natural logarithm.",
+  "questions": [
+    {
+      "id": "math-calc-001",
+      "kind": "numeric",
+      "question": "For u=(2,-1,3) and v=(4,0,-2), compute u·v.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-002",
+      "kind": "numeric",
+      "question": "Compute the Euclidean norm of (3,-4,12).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 13,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-003",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[3,4]], compute det(A).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-004",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[3,5]], compute trace(A).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-005",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[0,3]] and B=[[2,0],[1,4]], find entry (1,2) of AB (indices start at 1).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-006",
+      "kind": "numeric",
+      "question": "Solve 2x+y=7 and x-y=2. Enter x only.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-007",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,1]], find entry (1,1) of A^(-1).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-008",
+      "kind": "numeric",
+      "question": "Find the rank of [[1,2,3],[2,4,6],[0,1,1]].",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "basic",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-009",
+      "kind": "numeric",
+      "question": "The vectors u=(1,2,-1) and v=(2,0,2) span a plane. Compute the squared area of their parallelogram.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": 48,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-010",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[3,4]], solve Ax=(5,11)^T. Enter x_2.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-011",
+      "kind": "numeric",
+      "question": "A 4×7 matrix has rank 3. Find the dimension of its null space.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": 4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-012",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[2,4]], find the minimum Euclidean norm squared among solutions of Ax=(3,6)^T.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": 1.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-013",
+      "kind": "numeric",
+      "question": "Let A be invertible of size 3×3 with det(A)=-2. Compute det(3A^(-1)).",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": -13.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-014",
+      "kind": "numeric",
+      "question": "Find t for which [[1,2,3],[0,1,4],[5,6,t]] is singular.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": -1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-015",
+      "kind": "numeric",
+      "question": "Solve x+y+z=6, x+2y+3z=14, and 2x-y+z=3. Enter z.",
+      "section": "Vectors, Matrices & Linear Systems",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-016",
+      "kind": "numeric",
+      "question": "Project b=(3,4) onto span{(1,2)}. Enter the first coordinate of the projection.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 2.2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-017",
+      "kind": "numeric",
+      "question": "Compute the distance from (1,2,3) to the plane x+y+z=0.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 3.464101615137755,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-018",
+      "kind": "numeric",
+      "question": "Find the squared norm of the residual when projecting (1,0,1) onto span{(1,1,0)}.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-019",
+      "kind": "numeric",
+      "question": "Apply Gram–Schmidt to v1=(1,1,0), v2=(1,0,1). Subtract the projection of v2 onto v1 without normalizing. Enter the third coordinate.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-020",
+      "kind": "numeric",
+      "question": "Fit y=a+bx by least squares to (0,1),(1,2),(2,2). Enter b.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-021",
+      "kind": "numeric",
+      "question": "For A=[[1,0],[1,1],[1,2]], b=(1,2,4)^T, compute the slope component of the least-squares solution.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-022",
+      "kind": "numeric",
+      "question": "For u=(1,2,2), let P=uu^T/(u^Tu). Compute trace(P).",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-023",
+      "kind": "numeric",
+      "question": "Subspaces U,V of R^8 have dimensions 5 and 6, and dim(U+V)=8. Find dim(U∩V).",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-024",
+      "kind": "numeric",
+      "question": "A has orthonormal columns and b=(2,3,6)^T. If A^Tb=(1,4)^T, find the squared least-squares residual norm.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "intermediate",
+      "answer": 32,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-025",
+      "kind": "numeric",
+      "question": "For A=[[1,0],[1,1],[1,2]], b=(1,2,4)^T, compute the squared least-squares residual norm.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 0.16666666666666666,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-026",
+      "kind": "numeric",
+      "question": "Find the minimum of x^2+y^2+z^2 subject to x+2y+2z=9.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 9,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-027",
+      "kind": "numeric",
+      "question": "For A=[[1,1],[1,-1]], b=(4,2)^T, minimize ||Ax-b||²+2||x||². Enter x_1.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-028",
+      "kind": "numeric",
+      "question": "An orthogonal projection P on R^10 has rank 4. Compute det(I+2P).",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 81,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-029",
+      "kind": "numeric",
+      "question": "Let H be the orthogonal projector onto span{(1,1,1)} in R^3. Compute the Frobenius norm squared of I-H.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-030",
+      "kind": "numeric",
+      "question": "Find the minimum of ||x||² for x in R^3 subject to x1+x2=1 and x2+x3=1.",
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "difficulty": "advanced",
+      "answer": 0.6666666666666666,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-031",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,2]], compute its largest eigenvalue.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-032",
+      "kind": "numeric",
+      "question": "For A=[[4,1],[0,-2]], compute trace(A^3).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 56,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-033",
+      "kind": "numeric",
+      "question": "For A=[[0,1],[-2,3]], compute det(A^5).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 32,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-034",
+      "kind": "numeric",
+      "question": "For A=[[1,1],[0,1]], find entry (1,2) of A^10.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 10,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-035",
+      "kind": "numeric",
+      "question": "A symmetric matrix has eigenvalues -2,1,5. Compute its spectral norm.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-036",
+      "kind": "numeric",
+      "question": "For A=[[2,0],[0,3]], compute trace(exp(A)), where exp is the matrix exponential.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 27.47459302211832,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-037",
+      "kind": "numeric",
+      "question": "A has eigenvalues 1,2,4. Compute det(A+2I).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 72,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-038",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,2]], compute the smallest eigenvalue of A^(-1).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 0.3333333333333333,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-039",
+      "kind": "numeric",
+      "question": "For the iteration x_(k+1)=Ax_k with A=[[0.8,0.1],[0,0.5]], compute the spectral radius.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "intermediate",
+      "answer": 0.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-040",
+      "kind": "numeric",
+      "question": "Let A=[[2,1],[1,2]]. Compute entry (1,1) of A^5.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 122,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-041",
+      "kind": "numeric",
+      "question": "For A=[[0,1],[-1,0]], compute trace(exp((π/3)A)).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-042",
+      "kind": "numeric",
+      "question": "For A=[[3,1],[0,3]], compute entry (1,2) of exp(A).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 20.085536923187668,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-043",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,2]] and x=(1,2)^T, compute the Rayleigh quotient x^TAx/(x^Tx).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 2.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-044",
+      "kind": "numeric",
+      "question": "A diagonalizable 3×3 matrix has eigenvalues 1,2,3. Find trace((A²-2A+I)^3).",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 65,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-045",
+      "kind": "numeric",
+      "question": "Let A=[[2,1],[1,2]] and P be its orthogonal spectral projector for eigenvalue 3. Find entry (1,2) of P.",
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "difficulty": "advanced",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-046",
+      "kind": "numeric",
+      "question": "For A=[[3,0],[0,-4]], compute its largest singular value.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-047",
+      "kind": "numeric",
+      "question": "A matrix has singular values 5,3,1. Compute its Frobenius norm squared.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 35,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-048",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[2,1]], compute the 2-norm condition number.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-049",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,2]], find the minimum of x^TAx over ||x||=1.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-050",
+      "kind": "numeric",
+      "question": "For A=diag(9,4,1), compute the squared Frobenius error of its best rank-1 approximation.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 17,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-051",
+      "kind": "numeric",
+      "question": "For A=[[4,2],[2,5]]=LL^T with L lower triangular and positive diagonal, compute L_22.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-052",
+      "kind": "numeric",
+      "question": "For A=[[1,2],[2,5]], compute det(A^TA).",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-053",
+      "kind": "numeric",
+      "question": "Let x=(1,-2)^T and A=[[3,1],[1,2]]. Compute x^TAx.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 7,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-054",
+      "kind": "numeric",
+      "question": "For A=[[2,t],[t,8]], positive definiteness holds for |t|<c. Enter c.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "intermediate",
+      "answer": 4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-055",
+      "kind": "numeric",
+      "question": "A 4×3 matrix has singular values 6,2,0.5. Compute det(A^TA).",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 36,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-056",
+      "kind": "numeric",
+      "question": "For A=[[1,1],[0,1]], compute the largest eigenvalue of A^TA.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 2.618033988749895,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-057",
+      "kind": "numeric",
+      "question": "For A=diag(8,3,1), find the spectral-norm error of the best rank-1 approximation.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-058",
+      "kind": "numeric",
+      "question": "Find the minimum of 2x²+2xy+2y² subject to x+y=2.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-059",
+      "kind": "numeric",
+      "question": "For A=[[2,1],[1,2]], compute the spectral condition number of A².",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 9,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-060",
+      "kind": "numeric",
+      "question": "A covariance matrix has eigenvalues 9,4,2,1. Find the smallest number of principal components explaining at least 90% of total variance.",
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "difficulty": "advanced",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-061",
+      "kind": "numeric",
+      "question": "For f(x,y)=3x²+2xy+4y², compute ∂f/∂x at (1,2).",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 10,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-062",
+      "kind": "numeric",
+      "question": "For f(x)=||Ax-b||² with A=[[1,2],[0,1]], b=(1,3)^T, compute the first coordinate of ∇f at x=(1,1)^T.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-063",
+      "kind": "numeric",
+      "question": "For f(x,y)=x²+3y²-4x+6y, enter the y-coordinate of the minimizer.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": -1,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-064",
+      "kind": "numeric",
+      "question": "For f(x)=0.5 x^TAx-b^Tx, A=[[4,1],[1,3]], b=(1,2)^T, enter the first coordinate of its minimizer.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 0.09090909090909091,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-065",
+      "kind": "numeric",
+      "question": "For f(x,y)=x²+xy+y², compute the determinant of its Hessian.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-066",
+      "kind": "numeric",
+      "question": "One gradient descent step with learning rate 0.1 starts at x=3 for f(x)=2x². Enter the updated x.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 1.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-067",
+      "kind": "numeric",
+      "question": "For f(t)=log(det(tI_3)) with t>0 and natural log, compute f′(2).",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-068",
+      "kind": "numeric",
+      "question": "For A(t)=[[t,1],[1,2]], compute d(det A(t))/dt at t=3.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-069",
+      "kind": "numeric",
+      "question": "Minimize x²+2y² subject to x+y=3. Enter x.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "intermediate",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-070",
+      "kind": "numeric",
+      "question": "For f(x,y)=x^4+y², apply one full Newton step from (1,2). Enter the new x.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": 0.6666666666666666,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-071",
+      "kind": "numeric",
+      "question": "For f(t)=log(det([[t,1],[1,3]])), compute f″(1), using natural log.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": -2.25,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-072",
+      "kind": "numeric",
+      "question": "Let A(t)=diag(1+t,2+t,4+t). Compute d trace(A(t)^(-1))/dt at t=0.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": -1.3125,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-073",
+      "kind": "numeric",
+      "question": "Minimize 0.5 x^TAx subject to c^Tx=1, with A=diag(2,8) and c=(1,1)^T. Enter the minimum objective value.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": 0.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-074",
+      "kind": "numeric",
+      "question": "For f(X)=trace(X^TX), use the Frobenius inner product. At X=[[1,2],[3,4]], compute the Frobenius norm squared of the gradient.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": 120,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-075",
+      "kind": "numeric",
+      "question": "For f(x)=0.5 x^TAx with A=diag(2,8), gradient descent uses a constant positive step α. Convergence for every initial x holds for 0<α<c. Enter c.",
+      "section": "Matrix Calculus & Constrained Optimization",
+      "difficulty": "advanced",
+      "answer": 0.25,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-076",
+      "kind": "numeric",
+      "question": "How many unordered groups of 3 can be chosen from 8 distinct people?",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 56,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-077",
+      "kind": "numeric",
+      "question": "Two fair six-sided dice are independent. Find P(their sum is 9).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.1111111111111111,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-078",
+      "kind": "numeric",
+      "question": "A bag holds 5 red and 3 blue balls. Draw two without replacement. Find P(both are red).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.35714285714285715,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-079",
+      "kind": "numeric",
+      "question": "If P(A)=0.4, P(B)=0.5 and P(A∩B)=0.2, find P(A∪B).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.7,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-080",
+      "kind": "numeric",
+      "question": "If P(A∩B)=0.12 and P(B)=0.3, find P(A|B).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-081",
+      "kind": "numeric",
+      "question": "Independent events A,B have probabilities 0.3 and 0.4. Find P(neither occurs).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.42,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-082",
+      "kind": "numeric",
+      "question": "A fair coin is tossed 5 times independently. Find P(exactly 3 heads).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "basic",
+      "answer": 0.3125,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-083",
+      "kind": "numeric",
+      "question": "A disease has prevalence 0.01. A test has sensitivity 0.95 and specificity 0.90. Find P(disease|positive).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.08755760368663594,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-084",
+      "kind": "numeric",
+      "question": "Factory A makes 60% of parts with defect rate 2%; B makes 40% with defect rate 5%. A randomly chosen part is defective. Find P(it came from B).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.625,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-085",
+      "kind": "numeric",
+      "question": "Five distinct books are arranged uniformly at random in a row. Find P(two specified books are adjacent).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-086",
+      "kind": "numeric",
+      "question": "A uniformly random permutation of 4 distinct objects is chosen. Find P(no object stays in its original position).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.375,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-087",
+      "kind": "numeric",
+      "question": "Choose a committee of 4 uniformly from 6 women and 5 men. Find P(exactly 2 women).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.45454545454545453,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-088",
+      "kind": "numeric",
+      "question": "A fair coin is tossed until two consecutive heads first appear. Find P(the stopping time is exactly 4).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.125,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-089",
+      "kind": "numeric",
+      "question": "A bag starts with 2 red and 1 blue ball. Twice, draw a ball uniformly, return it and add one extra ball of the same color. Find P(both draws are red).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-090",
+      "kind": "numeric",
+      "question": "Choose uniformly one of three coins with head probabilities 0.2,0.5,0.8, then toss it twice independently conditional on that coin. Given two heads, find P(the coin has head probability 0.8).",
+      "section": "Counting, Conditional Probability & Bayes",
+      "difficulty": "intermediate",
+      "answer": 0.6881720430107526,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-091",
+      "kind": "numeric",
+      "question": "X~Binomial(10,0.3). Find P(X=2).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 0.23347444049999988,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-092",
+      "kind": "numeric",
+      "question": "X~Poisson(3). Find P(X≥2).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 0.8008517265285442,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-093",
+      "kind": "numeric",
+      "question": "X is the number of independent Bernoulli(0.2) trials up to and including the first success. Find P(X>4).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 0.4096000000000001,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-094",
+      "kind": "numeric",
+      "question": "X~Uniform(2,8). Find Var(X).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-095",
+      "kind": "numeric",
+      "question": "X is exponential with rate 0.5. Find P(X>6|X>2).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 0.1353352832366127,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-096",
+      "kind": "numeric",
+      "question": "X has density f(x)=c x² on 0≤x≤2, zero elsewhere. Find c.",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "intermediate",
+      "answer": 0.375,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-097",
+      "kind": "numeric",
+      "question": "X~Gamma(shape=3, rate=2). Find E[X²].",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-098",
+      "kind": "numeric",
+      "question": "X~Beta(2,3). Find P(X<0.5).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.6875,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-099",
+      "kind": "numeric",
+      "question": "X has density f(x)=2x on [0,1]. Find the median.",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.7071067811865475,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-100",
+      "kind": "numeric",
+      "question": "X,Y are independent exponential random variables with rates 2 and 3. Find P(X<Y).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-101",
+      "kind": "numeric",
+      "question": "X_1,...,X_4 are independent Uniform(0,1). Find E[max_i X_i].",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-102",
+      "kind": "numeric",
+      "question": "X~Poisson(2), Y~Poisson(3), independently. Find P(X=2|X+Y=5).",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.3456,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-103",
+      "kind": "numeric",
+      "question": "X~N(0,1). Find E[X^6].",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 15,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-104",
+      "kind": "numeric",
+      "question": "X~Gamma(shape=2, rate=3). Find E[exp(-2X)].",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.36,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-105",
+      "kind": "numeric",
+      "question": "X,Y are independent Uniform(0,1). Find P(XY≤0.25), using natural log as needed.",
+      "section": "Discrete & Continuous Distributions",
+      "difficulty": "advanced",
+      "answer": 0.5965735902799727,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-106",
+      "kind": "numeric",
+      "question": "E[X]=2 and Var(X)=3. Find E[(X+1)²].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": 12,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-107",
+      "kind": "numeric",
+      "question": "Var(X)=4, Var(Y)=9, Cov(X,Y)=2. Find Var(2X-Y).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": 17,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-108",
+      "kind": "numeric",
+      "question": "X,Y are independent with means 2,3 and variances 1,4. Find E[XY].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": 6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-109",
+      "kind": "numeric",
+      "question": "X,Y have standard deviations 2,3 and correlation -0.5. Find Cov(X,Y).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": -3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-110",
+      "kind": "numeric",
+      "question": "X~Uniform(0,1), and Y|X=x is Bernoulli(x). Find E[Y].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-111",
+      "kind": "numeric",
+      "question": "X~Uniform(0,1), and Y|X=x is Poisson(2x). Find Var(Y).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "intermediate",
+      "answer": 1.3333333333333333,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-112",
+      "kind": "numeric",
+      "question": "X,Y have joint density 2 on 0<x<y<1, zero elsewhere. Find E[X].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 0.3333333333333333,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-113",
+      "kind": "numeric",
+      "question": "X,Y have joint density 2 on 0<x<y<1, zero elsewhere. Find Cov(X,Y).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 0.027777777777777776,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-114",
+      "kind": "numeric",
+      "question": "X,Y are jointly normal with means 1,2, variances 4,9 and covariance 3. Find E[Y|X=3].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 3.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-115",
+      "kind": "numeric",
+      "question": "X,Y are jointly normal with variances 4,9 and covariance 3. Find Var(Y|X).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 6.75,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-116",
+      "kind": "numeric",
+      "question": "X~N(0,4). Find Var(X²).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 32,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-117",
+      "kind": "numeric",
+      "question": "X,Y are independent with means 2,3 and variances 1,4. Find Var(XY).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 29,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-118",
+      "kind": "numeric",
+      "question": "N~Poisson(3). Given N, let S be the sum of N independent exponential(rate=2) variables, independent of N; S=0 if N=0. Find Var(S).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-119",
+      "kind": "numeric",
+      "question": "X,Y are independent N(0,1). Find E[X²Y²(X+Y)²].",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-120",
+      "kind": "numeric",
+      "question": "X,Y are independent Uniform(0,1). Find Corr(min(X,Y),max(X,Y)).",
+      "section": "Joint Laws, Expectations & Covariance",
+      "difficulty": "advanced",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-121",
+      "kind": "numeric",
+      "question": "A normal population has unknown mean and known variance 16. For n=25 independent observations, find the standard error of the sample mean.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 0.8,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-122",
+      "kind": "numeric",
+      "question": "The sample is 2,4,6,8. Compute the unbiased sample variance (denominator n-1).",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 6.666666666666667,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-123",
+      "kind": "numeric",
+      "question": "For 20 independent Bernoulli(p) observations with 7 successes, find the maximum-likelihood estimate of p.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 0.35,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-124",
+      "kind": "numeric",
+      "question": "Five independent exponential(rate=λ) observations sum to 10. Find the maximum-likelihood estimate of λ.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-125",
+      "kind": "numeric",
+      "question": "Use a Beta(2,3) prior for Bernoulli p. Observe 8 successes and 2 failures. Find the posterior mean.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 0.6666666666666666,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-126",
+      "kind": "numeric",
+      "question": "For n=100 independent Bernoulli(p) observations with p=0.25, find the Fisher information for p in the entire sample.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "intermediate",
+      "answer": 533.3333333333334,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-127",
+      "kind": "numeric",
+      "question": "X_i~Uniform(0,θ), independently, n=5. The sample maximum is 8. Find the unbiased estimate of θ obtained by scaling the maximum.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 9.6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-128",
+      "kind": "numeric",
+      "question": "X_i~N(μ,9), independently, n=12. Find the Cramér–Rao variance lower bound for an unbiased estimate of μ.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 0.75,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-129",
+      "kind": "numeric",
+      "question": "For X_i~N(μ,σ²), independently, n=10, define S² with denominator n-1. Find E[Σ_i(X_i-Xbar)²/σ²].",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 9,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-130",
+      "kind": "numeric",
+      "question": "A Poisson rate λ has Gamma(shape=2, rate=3) prior. Four independent Poisson(λ) observations sum to 10. Find the posterior mean of λ.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 1.7142857142857142,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-131",
+      "kind": "numeric",
+      "question": "Observe x=4 from N(μ, variance=9), with prior μ~N(1, variance=4). Find the posterior mean.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 1.9230769230769231,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-132",
+      "kind": "numeric",
+      "question": "Observe x=4 from N(μ, variance=9), with prior μ~N(1, variance=4). Find the posterior variance.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 2.769230769230769,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-133",
+      "kind": "numeric",
+      "question": "X_1,...,X_5~Exponential(rate=λ), independently, with sum 10. Find the unbiased estimate of λ of the form c/ΣX_i.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 0.4,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-134",
+      "kind": "numeric",
+      "question": "For n independent N(0,θ) observations, θ>0 denotes variance. With n=8 and Σx_i²=20, find the maximum-likelihood estimate of θ.",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 2.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-135",
+      "kind": "numeric",
+      "question": "A Bernoulli p has Beta(3,4) posterior. Find the posterior predictive probability that the next two trials are both successes (conditionally independent given p).",
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "difficulty": "advanced",
+      "answer": 0.21428571428571427,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-136",
+      "kind": "numeric",
+      "question": "For n=100 independent observations from a population with known standard deviation 15, compute the half-width of a two-sided normal 95% confidence interval for the mean. Use z=1.96.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 2.94,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-137",
+      "kind": "numeric",
+      "question": "Under H0: μ=10, a normal population has known σ=4, n=16, and sample mean 12. Compute the z statistic.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-138",
+      "kind": "numeric",
+      "question": "A 2×2 contingency table has observed counts [[30,20],[10,40]]. Compute Pearson’s chi-square statistic for independence, with no continuity correction.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 16.666666666666668,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-139",
+      "kind": "numeric",
+      "question": "Simple linear regression has centered sums Sxx=20 and Sxy=30. Find the fitted slope.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 1.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-140",
+      "kind": "numeric",
+      "question": "A regression with intercept and 2 predictors has n=30 and residual sum of squares 81. Find the unbiased residual variance estimate.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 3,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-141",
+      "kind": "numeric",
+      "question": "A two-state Markov chain has transition matrix [[0.8,0.2],[0.3,0.7]], rows=current state, columns=next state. Find the stationary probability of state 1 (the first state).",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "intermediate",
+      "answer": 0.6,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-142",
+      "kind": "numeric",
+      "question": "For a Poisson process of rate 2 per hour, find the probability of no arrivals in 1.5 hours.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 0.049787068367863944,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-143",
+      "kind": "numeric",
+      "question": "A two-state Markov chain has transition matrix [[0.8,0.2],[0.3,0.7]]. Starting in state 1, find P(state 1 after two steps).",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 0.7,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-144",
+      "kind": "numeric",
+      "question": "For independent observations with mean μ=2 and variance 9, use the delta method to approximate Var(log(Xbar)) at sample size n=100. Use natural log and the first-order approximation.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 0.0225,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-145",
+      "kind": "numeric",
+      "question": "For independent Bernoulli(0.4) observations, use the CLT with NO continuity correction to approximate P(Xbar≤0.5) for n=96. Use Φ(2)=0.977250.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 0.97725,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-146",
+      "kind": "numeric",
+      "question": "In simple linear regression with intercept, n=12, Sxx=20 and residual sum of squares 50. Find the estimated standard error of the slope.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 0.5,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-147",
+      "kind": "numeric",
+      "question": "An intercept-only normal model has RSS=100; adding 2 predictors gives RSS=60 at n=23. Compute the nested-model F statistic.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 6.666666666666667,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-148",
+      "kind": "numeric",
+      "question": "A fair random walk on {0,1,...,10} starts at 3 and is absorbed at 0 or 10. Find the expected number of steps until absorption.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 21,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-149",
+      "kind": "numeric",
+      "question": "For the stationary AR(1) process X_t=0.6 X_(t-1)+ε_t, innovations are independent with mean 0 and variance 4. Find Cov(X_t,X_(t-2)).",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 2.25,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    },
+    {
+      "id": "math-calc-150",
+      "kind": "numeric",
+      "question": "For independent X_i~N(0,1), define T_n=√n[(1/n)Σ_i X_i²-1]. Find the variance of its limiting normal distribution as n→∞.",
+      "section": "Inference, Regression & Stochastic Processes",
+      "difficulty": "advanced",
+      "answer": 2,
+      "absolute_tolerance": 1e-06,
+      "placeholder": "Enter a number or fraction (e.g. -0.25 or -1/4)…"
+    }
+  ]
+}

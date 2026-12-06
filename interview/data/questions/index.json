@@ -57,6 +57,20 @@
       "collection_year": 2026,
       "file": "git.json",
       "question_count": 50
+    },
+    {
+      "id": "freertos",
+      "name": "MCU & FreeRTOS",
+      "collection_year": 2026,
+      "file": "freertos.json",
+      "question_count": 120
+    },
+    {
+      "id": "math",
+      "name": "Linear Algebra & Probability / Statistics",
+      "collection_year": 2026,
+      "file": "math.json",
+      "question_count": 150
     }
   ]
 }

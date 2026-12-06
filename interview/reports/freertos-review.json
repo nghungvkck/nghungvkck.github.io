@@ -1,0 +1,77 @@
+{
+  "topic": "freertos",
+  "name": "MCU & FreeRTOS",
+  "review_date": "2026-12-06",
+  "audience": "Under two years of embedded software experience; MCU and upstream single-core FreeRTOS",
+  "total": 120,
+  "sqlite_theory": 90,
+  "json_debugging": 20,
+  "json_coding": 10,
+  "sections": {
+    "C & Memory Fundamentals": 35,
+    "MCU Hardware & Interrupts": 20,
+    "UART, SPI & I2C": 20,
+    "FreeRTOS Fundamentals": 15,
+    "Debugging & Bug Fixes": 20,
+    "Coding & System Flow": 10
+  },
+  "provenance": "New editorial prompts authored from the user-requested scope and the supplied preparation outline. No original question bank content was supplied or scraped. Interview-frequency percentages were not adopted. Archive is a creation snapshot, not an input to export.",
+  "review_focus": [
+    "Explicit object lifetimes, pointer ownership, integer/shift limits and ordinary versus special register behavior.",
+    "MCU clock/ADC models and timer counting conventions provided where calculations require them.",
+    "Upstream FreeRTOS task stack units, tick units, queue copying and bounded work.",
+    "Cortex-M4 IRQ priority/encoding distinguished from task priority; FromISR calls restricted to permitted interrupts.",
+    "Debugging fragments labeled as intentionally faulty; coding interfaces include failure and boundary contracts."
+  ],
+  "validation": {
+    "data": "120 unique IDs/prompts; six groups; 90 theory/20 debugging/10 coding; no answer keys or solutions.",
+    "sqlite": "Integrity, foreign keys, source SHA-256, 90 synchronized theory hashes/search entries and six archival sections.",
+    "ui": "DOM interaction tests visit all 120 questions and check code text, textarea sizing, navigation and temporary state.",
+    "export": "Repeated read-only export preserves the full FreeRTOS JSON; other banks checked by existing regressions.",
+    "snippets": "All 30 C snippets checked with host C11 compiler in syntax-only mode against declared mock interfaces; intentionally faulty code is never executed."
+  },
+  "limitations": [
+    "No hardware execution, real FreeRTOS build/link or target-ABI validation.",
+    "No proof of timing, scheduling, concurrency, protocol electrical behavior or correctness of user-written answers.",
+    "C code uses safe plain-text fallback rather than syntax highlighting.",
+    "Memory/cache/multicore security internals and advanced driver design are outside this junior scope."
+  ],
+  "references": [
+    {
+      "title": "FreeRTOS task creation (upstream API)",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/01-xTaskCreate"
+    },
+    {
+      "title": "FreeRTOS periodic task delay",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/03-xTaskDelayUntil"
+    },
+    {
+      "title": "FreeRTOS Cortex-M interrupt priority rules",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/04-Demos/ARM-Cortex/RTOS-Cortex-M3-M4"
+    },
+    {
+      "title": "FreeRTOS kernel book: tasks",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch04.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: queues",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch05.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: software timers",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch06.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: interrupt management",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch07.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: resource management",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch08.md"
+    },
+    {
+      "title": "C11 committee draft N1570",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+    }
+  ]
+}

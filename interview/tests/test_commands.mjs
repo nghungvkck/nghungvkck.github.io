@@ -113,7 +113,7 @@ test('rejects wrong arguments, missing/extra flags, shell expressions and case c
 
 test('topic UI provides temporary theory writing spaces and checks command answers on submit', async () => {
     class Element {
-        constructor(tagName) { this.tagName = tagName; this.children = []; this.events = {}; this.attributes = {}; this.dataset = {}; this.value = ''; }
+        constructor(tagName) { this.tagName = tagName; this.children = []; this.events = {}; this.attributes = {}; this.dataset = {}; this.style = {}; this.value = ''; }
         get textContent() { return this.children.map(child => typeof child === 'string' ? child : child.textContent).join(''); }
         set textContent(value) { this.children = value ? [value] : []; }
         append(...nodes) { this.children.push(...nodes); }
@@ -141,7 +141,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
     try {
         await import('../../js/interview.js');
         await new Promise(resolve => setImmediate(resolve));
-        assert.equal(get('topic-list').children.length, 8);
+        assert.equal(get('topic-list').children.length, 10);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
         assert.equal(get('question-list').children.length, 1);
@@ -499,6 +499,68 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         assert.equal(get('question-list').children[0].children[1].children[0].value, git.questions[0].answers[0]);
         assert.equal(get('question-list').children[0].children[2].dataset.result, 'correct');
         await get('topic-list').children[7].events.click();
+        assert.equal(get('question-list').children[0].children[1].children[0].value, '');
+        assert.equal(get('question-list').children[0].children[2].textContent, '');
+        await get('topic-list').children[8].events.click();
+        assert.equal(get('questions-view').hidden, false);
+        assert.equal(get('question-count').textContent, '120 questions');
+        const freertos = JSON.parse(fs.readFileSync(new URL('../data/questions/freertos.json', import.meta.url)));
+        assert.equal(get('question-navigation').children.length, 6);
+        assert.deepEqual(get('question-navigation').children.map(group => group.children[1].children.length), [35, 20, 20, 15, 20, 10]);
+        for (let index = 0; index < 120; index++) {
+            buttons()[index].events.click();
+            const item = get('question-list').children[0];
+            const question = freertos.questions[index];
+            assert.equal(item.children[0].textContent, question.question);
+            const input = item.children.at(-1);
+            assert.equal(input.tagName, 'textarea');
+            assert.equal(input.id, question.id);
+            assert.equal(input.rows, index >= 110 ? 16 : 4);
+            assert.equal(item.children.length, index < 90 ? 2 : 3);
+            if (index >= 90) {
+                assert.equal(item.children[1].children[0].textContent, question.code);
+                assert.equal(item.children[1].children[0].className, 'language-c');
+            }
+            if (index >= 110) assert.equal(input.placeholder, 'Write your C code and explain your reasoning…');
+            assert.equal(item.children.some(node => node.className === 'command-feedback'), false);
+            input.value = `notes for ${index}`;
+        }
+        for (const index of [0, 89, 90, 109, 110, 119]) {
+            buttons()[index].events.click();
+            assert.equal(get('question-list').children[0].children.at(-1).value, `notes for ${index}`);
+        }
+        await get('topic-list').children[8].events.click();
+        buttons()[119].events.click();
+        assert.equal(get('question-list').children[0].children.at(-1).value, '');
+        // Numeric exercises share the navigation and temporary state contract.
+        await get('topic-list').children[9].events.click();
+        assert.equal(get('question-count').textContent, '150 questions');
+        assert.equal(get('question-navigation').children.length, 10);
+        assert.deepEqual(get('question-navigation').children.map(g => g.children[1].children.length), Array(10).fill(15));
+        const math = JSON.parse(fs.readFileSync(new URL('../data/questions/math.json', import.meta.url)));
+        for (let index = 0; index < 150; index++) {
+            buttons()[index].events.click();
+            const [label, form, feedback, help] = get('question-list').children[0].children;
+            const input = form.children[0];
+            assert.equal(get('question-list').children[0].className, 'math-question');
+            assert.equal(label.className, 'math-prompt');
+            assert.ok(label.textContent.length > 0);
+            assert.equal(/[\^_]|\[\[/.test(label.textContent), false, math.questions[index].id);
+            assert.equal(input.tagName, 'input');
+            assert.equal(label.htmlFor, input.id);
+            assert.ok(help.textContent.includes('0.000001'));
+            input.value = String(math.questions[index].answer + 1);
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'incorrect');
+            input.value = Number(math.questions[index].answer).toFixed(6);
+            input.events.input();
+            assert.equal(feedback.textContent, '');
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'correct', math.questions[index].id);
+        }
+        buttons()[0].events.click();
+        assert.equal(get('question-list').children[0].children[2].dataset.result, 'correct');
+        await get('topic-list').children[9].events.click();
         assert.equal(get('question-list').children[0].children[1].children[0].value, '');
         assert.equal(get('question-list').children[0].children[2].textContent, '');
         // Switching back keeps the Docker renderer and its bank intact.

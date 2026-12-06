@@ -7,6 +7,8 @@
     "data-science",
     "databases",
     "embedded-linux",
-    "git"
+    "git",
+    "freertos",
+    "math"
   ]
 }

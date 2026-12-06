@@ -26,6 +26,8 @@ class RebuildTests(unittest.TestCase):
         original_cv = json.loads((QUESTIONS_DIR/'cv.json').read_text())
         original_aws = json.loads((QUESTIONS_DIR/'aws.json').read_text())
         original_llm = json.loads((QUESTIONS_DIR/'llm.json').read_text())
+        original_math = json.loads((QUESTIONS_DIR/'math.json').read_text())
+        original_freertos = json.loads((QUESTIONS_DIR/'freertos.json').read_text())
         original_git = json.loads((QUESTIONS_DIR/'git.json').read_text())
         original_linux = json.loads((QUESTIONS_DIR/'embedded-linux.json').read_text())
         original_databases = json.loads((QUESTIONS_DIR/'databases.json').read_text())
@@ -43,6 +45,8 @@ class RebuildTests(unittest.TestCase):
             (questions/'databases.json').write_text(json.dumps(original_databases))
             (questions/'embedded-linux.json').write_text(json.dumps(original_linux))
             (questions/'git.json').write_text(json.dumps(original_git))
+            (questions/'math.json').write_text(json.dumps(original_math))
+            (questions/'freertos.json').write_text(json.dumps(original_freertos))
             shutil.copyfile(DATABASE_PATH, root/'bank.sqlite3')
             database_before = (root/'bank.sqlite3').read_bytes()
             original_open = Path.open
@@ -77,7 +81,9 @@ class RebuildTests(unittest.TestCase):
             self.assertEqual(json.loads((questions/'databases.json').read_text()), original_databases)
             self.assertEqual(json.loads((questions/'embedded-linux.json').read_text()), original_linux)
             self.assertEqual(json.loads((questions/'git.json').read_text()), original_git)
-            self.assertEqual(json.loads((questions/'index.json').read_text())['topics'][-1]['question_count'], 50)
+            self.assertEqual(json.loads((questions/'freertos.json').read_text()), original_freertos)
+            self.assertEqual(json.loads((questions/'math.json').read_text()), original_math)
+            self.assertEqual({t['id']: t['question_count'] for t in json.loads((questions/'index.json').read_text())['topics']}['git'], 50)
             self.assertEqual(database_before, (root/'bank.sqlite3').read_bytes())
             rebuilt = json.loads(first)
             self.assertEqual(len(rebuilt['questions']), 105)
@@ -95,7 +101,7 @@ class RebuildTests(unittest.TestCase):
             self.assertEqual(index['topics'][3]['question_count'], 201)
             self.assertEqual(json.loads(first_aws), original_aws)
             self.assertEqual(index['topics'][2]['question_count'], 120)
-            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 577)
+            self.assertEqual(json.loads((root/'report.json').read_text())['questions'], 667)
 
     def test_export_uses_database_edits_and_keeps_overrides_read_only(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -154,12 +160,12 @@ class DatabaseTests(unittest.TestCase):
 
     def test_active_topics_have_questions(self):
         counts=dict(self.db.execute('SELECT topic_id,COUNT(*) FROM questions GROUP BY topic_id'))
-        self.assertEqual(set(counts), set(load_active_topics()) - {'embedded-linux', 'git'})
+        self.assertEqual(set(counts), set(load_active_topics()) - {'embedded-linux', 'git', 'math'})
         linux = json.loads((QUESTIONS_DIR/'embedded-linux.json').read_text())
         self.assertEqual(len(linux['questions']), 200)
         self.assertTrue(all(n>0 for n in counts.values()))
         # Documentary counts for complete interview collections; detect TOC/list pollution.
-        for topic,n in [('docker',35), ('cv',60), ('aws',100), ('llm',151), ('data-science',181), ('databases',50)]:
+        for topic,n in [('docker',35), ('cv',60), ('aws',100), ('llm',151), ('data-science',181), ('databases',50), ('freertos',90)]:
             self.assertEqual(counts[topic],n,topic)
 
     def test_answer_page_references_are_valid(self):
@@ -169,9 +175,9 @@ class DatabaseTests(unittest.TestCase):
             self.assertTrue(1<=r['page_start']<=r['page_end']<=r['page_count'],r['id'])
 
     def test_only_enabled_topic_data_remains(self):
-        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git'})
-        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git'})
-        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'aws.json', 'llm.json', 'data-science.json', 'databases.json', 'embedded-linux.json', 'git.json', 'index.json'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT id FROM topics')}, {'docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git', 'freertos', 'math'})
+        self.assertEqual({r[0] for r in self.db.execute('SELECT topic_id FROM sources')}, {'docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git', 'freertos', 'math'})
+        self.assertEqual({p.name for p in QUESTIONS_DIR.glob('*.json')}, {'docker.json', 'cv.json', 'aws.json', 'llm.json', 'data-science.json', 'databases.json', 'embedded-linux.json', 'git.json', 'freertos.json', 'math.json', 'index.json'})
         self.assertFalse((INTERVIEW_DIR/'data/extracted').exists())
         self.assertFalse((INTERVIEW_DIR/'data/practice').exists())
         overrides = json.loads((INTERVIEW_DIR/'data/overrides.json').read_text())
@@ -204,7 +210,7 @@ class DatabaseTests(unittest.TestCase):
         for t in self.db.execute('SELECT id FROM topics'):
             data=json.loads((QUESTIONS_DIR/(t[0]+'.json')).read_text())
             for q in data['questions']:
-                if q['kind'] in ('command', 'code_reading', 'code_writing'):
+                if q['kind'] in ('command', 'code_reading', 'code_writing', 'numeric'):
                     continue
                 row=self.db.execute('SELECT * FROM question_bank WHERE id=?',(q['id'],)).fetchone()
                 self.assertEqual(q['question'],row['question'])

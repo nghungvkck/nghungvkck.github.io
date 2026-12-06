@@ -1,0 +1,953 @@
+{
+  "topic": "freertos",
+  "name": "MCU & FreeRTOS",
+  "audience": "Junior embedded software, under two years; single-core MCU and upstream FreeRTOS APIs",
+  "sections": [
+    "C & Memory Fundamentals",
+    "MCU Hardware & Interrupts",
+    "UART, SPI & I2C",
+    "FreeRTOS Fundamentals",
+    "Debugging & Bug Fixes",
+    "Coding & System Flow"
+  ],
+  "questions": [
+    {
+      "id": "freertos-0001",
+      "kind": "open_ended",
+      "question": "On a microcontroller using 8-bit bytes and a 32-bit uint32_t, why are fixed-width integer types useful for protocol fields and registers? Explain why the size of int and the signedness of plain char should not be assumed portable.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0002",
+      "kind": "open_ended",
+      "question": "Compare signed and unsigned integer overflow in C. A uint8_t sample counter wraps from 255 to 0: explain the defined conversion involved and why the same reasoning cannot justify overflowing a signed int.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0003",
+      "kind": "open_ended",
+      "question": "For a uint8_t variable x, explain the integer promotions applied in an expression such as x + 1. Why can assigning the result back to x produce a different value from the expression itself?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0004",
+      "kind": "open_ended",
+      "question": "Compare an array uint8_t buffer[16] with a pointer uint8_t *buffer. Explain storage, assignment, and why sizeof behaves differently when an array is passed as a function parameter.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0005",
+      "kind": "open_ended",
+      "question": "A function receives uint16_t *p pointing into an array. Explain what p + 1 means, when the one-past pointer may be formed, and why it may not be dereferenced.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0006",
+      "kind": "open_ended",
+      "question": "Explain the differences between const uint8_t *p, uint8_t *const p, and const uint8_t *const p. Give a firmware use case for each without casting away const.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0007",
+      "kind": "open_ended",
+      "question": "A peripheral status register can change independently of normal program execution. Explain why its C access is commonly volatile-qualified and what volatile does not guarantee about atomicity, synchronization, or device memory ordering.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0008",
+      "kind": "open_ended",
+      "question": "A task and an ISR both increment a shared volatile uint32_t. Explain why volatile alone does not prevent lost updates, even if an aligned 32-bit load/store is atomic on the selected MCU.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0009",
+      "kind": "open_ended",
+      "question": "Compare local automatic variables, function-local static variables, and file-scope static variables in C: lifetime, initialization and visibility. How would each affect a function called by multiple tasks?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0010",
+      "kind": "open_ended",
+      "question": "Explain extern declarations versus a variable definition across two C files. How would you share a module status value while keeping its storage defined in exactly one translation unit?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0011",
+      "kind": "open_ended",
+      "question": "Compare typical uses and failure modes of stack, static storage and heap in MCU firmware. Which storage has automatic lifetime, and which allocation failures must the application handle explicitly?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0012",
+      "kind": "open_ended",
+      "question": "A function returns the address of one of its local automatic variables. Explain when that object ceases to exist and propose two caller-safe interface designs.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0013",
+      "kind": "open_ended",
+      "question": "A task stores a pointer to a temporary buffer for another task to use later. What lifetime and ownership rules must hold? Compare copying the data with transferring ownership of a longer-lived buffer.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0014",
+      "kind": "open_ended",
+      "question": "Before writing count elements of size elem_size into a buffer, what checks are needed to avoid overflowing count * elem_size and exceeding the destination capacity? Assume size_t arithmetic and untrusted count.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0015",
+      "kind": "open_ended",
+      "question": "Compare sizeof on a character array with strlen on its contents. What must be true before calling strlen, and why is a received UART byte buffer not automatically a C string?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0016",
+      "kind": "open_ended",
+      "question": "Compare memcpy and memmove for overlapping memory regions. Give an example involving shifting bytes in a receive buffer and explain the required destination-capacity check.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0017",
+      "kind": "open_ended",
+      "question": "An MCU uses little-endian storage, while a packet contains a big-endian 16-bit value. Explain how to decode it from two uint8_t bytes without unaligned pointer casts or depending on host endianness.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0018",
+      "kind": "open_ended",
+      "question": "For a uint32_t software flag word, explain how to set, clear, toggle and test a selected bit while preserving other bits. State the valid bit-index range and distinguish a software word from a special hardware register.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0019",
+      "kind": "open_ended",
+      "question": "Why can expressions such as 1 << bit be unsafe for some bit values? Explain operand type, shift-count limits and signed left-shift concerns when constructing a 32-bit mask.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0020",
+      "kind": "open_ended",
+      "question": "An ordinary read/write register contains a three-bit field at bits 4 through 6. Describe a masked update that preserves all other bits, and state the concurrency assumptions needed for a read-modify-write sequence.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0021",
+      "kind": "open_ended",
+      "question": "A register clears a status flag when software writes a one to that bit. Explain why a generic read-modify-write clear operation is inappropriate for this write-one-to-clear register. What must be checked in its datasheet?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0022",
+      "kind": "open_ended",
+      "question": "For struct Sample { uint8_t tag; uint32_t value; }, explain why sizeof may exceed five on an MCU ABI. Why should padding bytes and native struct layout not be sent directly as a portable wire format?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0023",
+      "kind": "open_ended",
+      "question": "A packed packet buffer contains a 32-bit field at an unaligned address. What can go wrong when casting that address to uint32_t *? Describe a portable decoding strategy and where alignment requirements come from.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0024",
+      "kind": "open_ended",
+      "question": "Compare a function-like macro with a static inline function. How can repeated evaluation of a macro argument cause a firmware bug? Does inline guarantee that a call is expanded at the call site?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0025",
+      "kind": "open_ended",
+      "question": "Explain what an include guard prevents and what it does not prevent. Why can defining a non-static global variable in a guarded header still cause linker errors across multiple C files?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0026",
+      "kind": "open_ended",
+      "question": "Explain the purpose of a function pointer in a driver callback interface. What must match between the callback declaration and implementation, and what lifetime assumptions apply to its context pointer?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0027",
+      "kind": "open_ended",
+      "question": "How would you use an enum and switch to represent IDLE, RECEIVING and ERROR states? Explain handling of invalid states and how to avoid hidden state shared accidentally between two device instances.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0028",
+      "kind": "open_ended",
+      "question": "For a monotonically incrementing uint32_t millisecond counter, explain unsigned-subtraction elapsed-time testing across wraparound. State the bound on elapsed time and the assumptions needed to avoid missing an entire counter cycle.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0029",
+      "kind": "open_ended",
+      "question": "What symptoms suggest task stack exhaustion rather than heap exhaustion? Describe how stack high-water marks, overflow hooks and worst-case call paths help investigate them, including their limitations.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0030",
+      "kind": "open_ended",
+      "question": "Compare the upstream FreeRTOS heap_4 allocator with static allocation at startup. Discuss allocation failure, fragmentation and lifetime predictability; do not assume allocation is always forbidden after the scheduler starts.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0031",
+      "kind": "open_ended",
+      "question": "Explain null pointers, dangling pointers, double free and memory leaks using four distinct firmware examples. Which of these can still occur in code with no operating system?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0032",
+      "kind": "open_ended",
+      "question": "A C function updates a caller-owned result through an output pointer and returns a status code. How should it define null-pointer handling and the validity of the output when the operation fails?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0033",
+      "kind": "open_ended",
+      "question": "Explain why reading an uninitialized automatic variable is a bug. How do static-storage initialization and explicit initialization of automatic objects differ?",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0034",
+      "kind": "open_ended",
+      "question": "What is undefined behavior in C? Use an out-of-bounds access and a signed-overflow example to explain why behavior seen at -O0 is not a reliable contract at -O2.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0035",
+      "kind": "open_ended",
+      "question": "An ISR and a task need to exchange a measurement and a sequence number as a consistent pair. What can go wrong if the two fields are read separately? Describe a short, port-appropriate protected copy and explain why volatile alone is insufficient.",
+      "section": "C & Memory Fundamentals",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0036",
+      "kind": "open_ended",
+      "question": "An LED is wired from VDD through a resistor to a GPIO pin. Explain whether driving the output low or high turns it on, and how you would verify the active level from the schematic.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0037",
+      "kind": "open_ended",
+      "question": "Compare push-pull output, open-drain output and high-impedance input. Why does an open-drain signal normally need a pull-up, and what limits a safe voltage on the pin?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0038",
+      "kind": "open_ended",
+      "question": "A button connects a GPIO input to ground when pressed. Explain the purpose of a pull-up and why an unconnected input without a defined bias can produce unstable readings.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0039",
+      "kind": "open_ended",
+      "question": "A mechanical button generates several edges during one press. Describe a debounce method using periodic sampling and a stable-time requirement, without blocking inside the GPIO ISR.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0040",
+      "kind": "open_ended",
+      "question": "A GPIO pin does not respond after peripheral initialization. What would you check about pin multiplexing, alternate functions, peripheral clocks and conflicting board connections before changing the application logic?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0041",
+      "kind": "open_ended",
+      "question": "Describe the purpose of the reset vector and a typical Cortex-M startup sequence before main: initial stack, initialized data, zero-initialized data, runtime setup and clock initialization. Identify which details depend on the toolchain startup code.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0042",
+      "kind": "open_ended",
+      "question": "Compare power-on reset, external reset, watchdog reset and software-requested reset. How can reset-cause flags help diagnose an intermittent reboot, and when should they be captured?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0043",
+      "kind": "open_ended",
+      "question": "An MCU timer has an explicitly supplied timer input clock of 48 MHz, prescaler register value 47 and auto-reload value 999. Assume a counter from 0 through auto-reload, and a prescaler division of register value plus one. Calculate the update frequency and explain each step.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0044",
+      "kind": "open_ended",
+      "question": "Why can changing the system or peripheral clock break a previously working UART baud rate or timer period? Explain how you would trace the relevant clock source and divider values from the reference manual.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0045",
+      "kind": "open_ended",
+      "question": "Explain PWM period versus duty cycle. For an active-high PWM output, what does 25% duty cycle mean, and what boundary behavior should be checked before using 0% or 100%?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0046",
+      "kind": "open_ended",
+      "question": "Describe the sequence from a peripheral event to ISR execution and return on a Cortex-M MCU. Distinguish peripheral enable/status flags, NVIC configuration and the interrupt vector entry.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0047",
+      "kind": "open_ended",
+      "question": "What work should a short ISR perform, and what should usually be deferred to a task? Discuss execution-time bounds, blocking calls and peripheral-specific interrupt acknowledgement.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0048",
+      "kind": "open_ended",
+      "question": "On a Cortex-M4, smaller numeric NVIC priority values represent higher interrupt urgency. Contrast this with FreeRTOS task priority numbers, and explain why confusing them can break ISR-to-task communication.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0049",
+      "kind": "open_ended",
+      "question": "A status flag is cleared by writing one, and the ISR keeps retriggering. Explain how you would confirm the source, inspect the acknowledgement sequence and distinguish a level condition that remains active from a missing clear.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0050",
+      "kind": "open_ended",
+      "question": "Compare interrupt latency with the total time until a task finishes handling an event. Which hardware, ISR and scheduler delays contribute to each?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0051",
+      "kind": "open_ended",
+      "question": "A 12-bit ADC produces codes from 0 through 4095. Using the explicitly simplified model Vin = code * Vref / 4095 with Vref = 3.3 V, estimate the input for code 2048. What reference, source-impedance and sampling assumptions limit this estimate?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0052",
+      "kind": "open_ended",
+      "question": "Explain what a watchdog checks and what it cannot prove. Why might feeding it unconditionally from a timer ISR hide a stalled application task?",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0053",
+      "kind": "open_ended",
+      "question": "How would you design a basic health check for two required tasks before refreshing the watchdog? Explain the monitoring window, stale heartbeat detection and what should happen if one task stops reporting.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0054",
+      "kind": "open_ended",
+      "question": "Compare polling, interrupt-driven transfers and DMA for receiving a block of UART data. Discuss CPU work, buffer lifetime, completion/error reporting and the conditions under which DMA may not be worth the complexity.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0055",
+      "kind": "open_ended",
+      "question": "An MCU enters sleep while waiting for a sensor event. What must be checked about wake sources, running peripheral clocks, pending interrupts and timekeeping? Explain why low-power behavior is MCU- and RTOS-port-dependent.",
+      "section": "MCU Hardware & Interrupts",
+      "difficulty": "basic"
+    },
+    {
+      "id": "freertos-0056",
+      "kind": "open_ended",
+      "question": "Describe the start bit, data bits, optional parity and stop bits of an asynchronous UART frame. What settings must agree between transmitter and receiver?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0057",
+      "kind": "open_ended",
+      "question": "At 115200 baud using 8N1, how many wire bits carry one eight-bit payload byte? Estimate the maximum payload bytes per second for continuous transmission with no flow-control pauses.",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0058",
+      "kind": "open_ended",
+      "question": "A UART receiver gets corrupted characters. How would you distinguish a baud/clock mismatch, parity mismatch, voltage-level problem and electrical noise using configuration checks and a logic analyzer?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0059",
+      "kind": "open_ended",
+      "question": "Explain why MCU logic-level UART pins should not be connected directly to a traditional RS-232 port. Distinguish UART framing from the electrical interface standard.",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0060",
+      "kind": "open_ended",
+      "question": "For an RS-485 half-duplex link, explain the role of driver enable, turnaround timing and a shared ground/reference strategy. What can happen if two nodes transmit at once?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0061",
+      "kind": "open_ended",
+      "question": "Explain UART hardware flow control with RTS/CTS and how it differs from an application-level acknowledgement. What should happen when the peer stops accepting data?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0062",
+      "kind": "open_ended",
+      "question": "A UART message may arrive in several interrupts or DMA chunks. Why should the parser not assume one callback equals one complete message? Propose a framing rule and a bounded receive buffer.",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0063",
+      "kind": "open_ended",
+      "question": "Compare SPI clock, controller-out/peripheral-in, controller-in/peripheral-out and chip-select signals with UART signals. Why does SPI normally require clock generation during a receive operation?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0064",
+      "kind": "open_ended",
+      "question": "Explain CPOL and CPHA in SPI modes 0 through 3. How would you use a timing diagram to identify the required sampling and data-change edges for a sensor?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0065",
+      "kind": "open_ended",
+      "question": "Two SPI peripherals share clock and data lines but have separate chip selects. What must be true about chip-select timing and inactive peripherals releasing the shared return-data line?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0066",
+      "kind": "open_ended",
+      "question": "A sensor returns a status byte followed by two data bytes during one SPI transaction. Explain why keeping chip select asserted across all required bytes can matter, and how the datasheet defines the transaction boundary.",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0067",
+      "kind": "open_ended",
+      "question": "An SPI transfer works at 100 kHz but fails at 10 MHz. Which timing, wiring, clock-mode and signal-quality checks would you prioritize before blaming the packet parser?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0068",
+      "kind": "open_ended",
+      "question": "Explain why ordinary I2C SDA/SCL lines use open-drain signaling and pull-ups. How can pull-up strength and bus capacitance affect rise time?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0069",
+      "kind": "open_ended",
+      "question": "Compare a seven-bit I2C target address with the address byte containing the read/write bit. Why can a driver expecting a shifted address disagree with a datasheet that lists the unshifted address?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0070",
+      "kind": "open_ended",
+      "question": "Describe START, repeated START, STOP and ACK/NACK in I2C. In a register-read transaction, why might a repeated START be required instead of a STOP between the write and read phases?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0071",
+      "kind": "open_ended",
+      "question": "An I2C target NACKs its address. Describe checks for wiring/power, address convention, bus speed and target readiness. Why is a NACK not proof of one specific hardware fault?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0072",
+      "kind": "open_ended",
+      "question": "What is I2C clock stretching, and what timeout behavior should the controller driver define? Why should support and timing limits be confirmed for the selected MCU and target?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0073",
+      "kind": "open_ended",
+      "question": "An I2C transaction stalls with SDA low. Describe a bounded recovery plan: inspect controller state, check whether a target is powered or stuck, and consider a datasheet-supported bus-clear procedure. Why is blindly pulsing clocks not a universal remedy?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0074",
+      "kind": "open_ended",
+      "question": "Compare a checksum and a CRC for accidental transmission-error detection. Why does either still require framing, length validation and a response to failed integrity checks?",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0075",
+      "kind": "open_ended",
+      "question": "A task requests a sensor reading over a serial link. Design bounded handling for success, malformed response, timeout and retry. Explain when retrying a command can repeat a side effect and how transaction identifiers or idempotent operations can help.",
+      "section": "UART, SPI & I2C",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0076",
+      "kind": "open_ended",
+      "question": "For an upstream single-core FreeRTOS application with preemption enabled, explain Running, Ready, Blocked and Suspended task states. What makes a blocked task eligible to run again?",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0077",
+      "kind": "open_ended",
+      "question": "Two tasks are Ready at different FreeRTOS priorities. Which one is selected under preemptive scheduling? How can a high-priority task that never blocks starve lower-priority tasks?",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0078",
+      "kind": "open_ended",
+      "question": "Compare preemptive and cooperative FreeRTOS scheduling. For equal-priority Ready tasks, explain why configUSE_TIME_SLICING and explicit blocking/yield behavior matter rather than assuming universal round-robin behavior.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0079",
+      "kind": "open_ended",
+      "question": "Compare vTaskDelay with xTaskDelayUntil for a periodic task. Explain relative delay, a maintained release-time reference and what the application must decide if processing overruns a period.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0080",
+      "kind": "open_ended",
+      "question": "In upstream FreeRTOS, how are timeouts expressed in ticks and how does pdMS_TO_TICKS help? Explain why a sub-tick duration can convert to zero and why a tick-based delay is not an exact wall-clock deadline guarantee.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0081",
+      "kind": "open_ended",
+      "question": "For upstream xTaskCreate, explain task entry parameters, the priority, stack depth in StackType_t elements and the return value. Distinguish this interface from vendor wrappers that may specify stack size in bytes.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0082",
+      "kind": "open_ended",
+      "question": "Compare xTaskCreate with xTaskCreateStatic. What storage and configuration does each require, and why does static allocation not remove the need to size a task stack correctly?",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0083",
+      "kind": "open_ended",
+      "question": "A producer sends a struct by value through a FreeRTOS queue. Explain queue item size, data copying, receiver buffer size and what happens to the producer buffer after a successful send.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0084",
+      "kind": "open_ended",
+      "question": "Compare queueing a struct by value with queueing a pointer to that struct. For the pointer case, who owns the object and when may it be reused or freed?",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0085",
+      "kind": "open_ended",
+      "question": "Compare a binary semaphore with a mutex for waking a task versus protecting a task-owned shared resource. Discuss ownership, priority inheritance and why a mutex should not be taken from an ISR.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0086",
+      "kind": "open_ended",
+      "question": "Explain direct-to-task notifications for one ISR waking one task. Compare counting notifications with a single shared event flag when multiple events arrive before the task runs.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0087",
+      "kind": "open_ended",
+      "question": "Give a three-task priority-inversion scenario involving a low-priority mutex owner, a high-priority waiter and a medium-priority CPU-bound task. Explain how priority inheritance helps and why it does not fix deadlocks.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0088",
+      "kind": "open_ended",
+      "question": "Two tasks take mutexes A and B in opposite orders. Explain a possible deadlock and propose a common lock order with bounded waiting. Why is merely raising task priorities insufficient?",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0089",
+      "kind": "open_ended",
+      "question": "For a Cortex-M4 upstream FreeRTOS port, explain why an ISR using kernel services needs a documented FromISR API and an interrupt priority permitted by configMAX_SYSCALL_INTERRUPT_PRIORITY. Discuss priority encoding rather than assuming raw NVIC numbers can be copied into that constant.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-0090",
+      "kind": "open_ended",
+      "question": "Explain where FreeRTOS software-timer callbacks execute. Why should they avoid blocking, and how could a callback hand lengthy work to an application task? Distinguish a software timer callback from a hardware timer ISR.",
+      "section": "FreeRTOS Fundamentals",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "freertos-debug-001",
+      "kind": "code_reading",
+      "question": "Intentional bug: sample() returns a pointer used after it returns. Identify the lifetime violation and rewrite the interface so the caller supplies storage or receives the value by copy. Explain your choice. Assume a valid output pointer if you use one.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "uint16_t *sample(void) {\n    uint16_t value = 123;\n    return &value;\n}\nvoid consume(void) {\n    uint16_t *p = sample();\n    use_value(*p);\n}"
+    },
+    {
+      "id": "freertos-debug-002",
+      "kind": "code_reading",
+      "question": "Intentional bug: clear_flag() is meant to clear only bit 3 of an ordinary uint32_t software flag word. Identify the incorrect operation, correct the mask, and explain how you would test that unrelated bits remain unchanged. Assume no concurrent access.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "uint32_t flags = 0xA5U;\nvoid clear_flag(void) {\n    flags &= (1U << 3);\n}"
+    },
+    {
+      "id": "freertos-debug-003",
+      "kind": "code_reading",
+      "question": "Intentional bug: a UART frame can contain exactly 16 data bytes with no NUL terminator. Identify the out-of-bounds read risk in report(); rewrite it to pass an explicit length or to build a safely terminated string in a sufficiently large buffer. Assume log_text expects a NUL-terminated string.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "void report(void) {\n    char frame[16];\n    uart_read_exact((uint8_t *)frame, sizeof frame);\n    log_text(frame);\n}"
+    },
+    {
+      "id": "freertos-debug-004",
+      "kind": "code_reading",
+      "question": "Intentional bug: copy_frame() receives a pointer, not an array object. Explain what sizeof src measures and fix the interface to accept source length and destination capacity, reject an oversized request and copy exactly that length. Assume non-overlapping valid ranges for a successful copy.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "void copy_frame(uint8_t *dst, const uint8_t *src) {\n    memcpy(dst, src, sizeof src);\n}"
+    },
+    {
+      "id": "freertos-debug-005",
+      "kind": "code_reading",
+      "question": "Intentional bug: this target has 32-bit int and uint32_t. Explain the type/range problem in make_mask() when bit is 31 and the shift-count problem when it is 32 or greater. Write a checked replacement for valid indices 0 through 31.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "uint32_t make_mask(unsigned bit) {\n    return 1 << bit;\n}"
+    },
+    {
+      "id": "freertos-debug-006",
+      "kind": "code_reading",
+      "question": "Intentional bug: the loop reads one element past the end. Fix the bounds and explain how you would test empty and single-element inputs in a generalized sum function. The array contains four uint16_t values, so the uint32_t sum cannot overflow.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "uint32_t sum_samples(void) {\n    uint16_t samples[4] = {1, 2, 3, 4};\n    uint32_t sum = 0;\n    for (size_t i = 0; i <= 4; ++i) {\n        sum += samples[i];\n    }\n    return sum;\n}"
+    },
+    {
+      "id": "freertos-debug-007",
+      "kind": "code_reading",
+      "question": "Intentional bug: rx_queue stores pointers and the producer reuses the same stack buffer on every iteration. Assume the producer stays alive and receiver runs later. Explain why successful queue sends do not snapshot the payload, then propose a by-value queue or explicit buffer-ownership design. Keep the ISR out of this example.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern QueueHandle_t rx_queue; /* item size: sizeof(uint8_t *) */\nvoid producer(void *arg) {\n    (void)arg;\n    uint8_t buffer[16];\n    for (;;) {\n        uart_read_exact(buffer, sizeof buffer);\n        uint8_t *p = buffer;\n        xQueueSend(rx_queue, &p, portMAX_DELAY);\n    }\n}"
+    },
+    {
+      "id": "freertos-debug-008",
+      "kind": "code_reading",
+      "question": "Intentional bug: rx_queue was created to hold uint32_t items, but the receiver supplies storage for only one byte. Identify the overwrite and fix the receiver type. Explain why a successful receive does not validate the destination capacity.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern QueueHandle_t rx_queue; /* item size: sizeof(uint32_t) */\nvoid receiver(void *arg) {\n    (void)arg;\n    for (;;) {\n        uint8_t value;\n        if (xQueueReceive(rx_queue, &value, portMAX_DELAY) == pdPASS) {\n            use_value(value);\n        }\n    }\n}"
+    },
+    {
+      "id": "freertos-debug-009",
+      "kind": "code_reading",
+      "question": "Intentional bug: UART_IRQHandler runs in interrupt context on a Cortex-M4 and calls a task-context queue API with a blocking timeout. Rewrite the handoff using the documented FromISR API, initialize the wake flag, handle queue-full and request a context switch using this port's portYIELD_FROM_ISR macro. Assume rx_queue holds uint8_t, byte is available and the IRQ priority is permitted to call FreeRTOS.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern QueueHandle_t rx_queue;\nvoid UART_IRQHandler(void) {\n    uint8_t byte = uart_read_byte();\n    xQueueSend(rx_queue, &byte, portMAX_DELAY);\n}"
+    },
+    {
+      "id": "freertos-debug-010",
+      "kind": "code_reading",
+      "question": "Intentional bug: worker uses a nonblocking receive in a busy loop at a higher priority than producer. Both are ordinary FreeRTOS tasks on a single-core preemptive system and the queue starts empty. Explain the starvation and rewrite worker to block for data. Do not solve it by adding an arbitrary busy-wait.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern QueueHandle_t rx_queue;\nvoid worker(void *arg) {\n    (void)arg;\n    uint8_t byte;\n    for (;;) {\n        if (xQueueReceive(rx_queue, &byte, 0) == pdPASS) {\n            use_value(byte);\n        }\n    }\n}"
+    },
+    {
+      "id": "freertos-debug-011",
+      "kind": "code_reading",
+      "question": "Intentional bug: the sensor work takes variable time, so delaying after each iteration causes release-time drift. Rewrite this task using upstream xTaskDelayUntil with a persistent reference initialized once. Assume a 1 kHz tick, a 100 ms period and work completing within that period; discuss what must change if it overruns.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "void sensor_task(void *arg) {\n    (void)arg;\n    for (;;) {\n        sample_sensor();\n        vTaskDelay(pdMS_TO_TICKS(100));\n    }\n}"
+    },
+    {
+      "id": "freertos-debug-012",
+      "kind": "code_reading",
+      "question": "Intentional bug: one task and one ISR can interleave the read-modify-write of events. Aligned uint32_t accesses are atomic on this MCU, but ++ is not. Explain a lost-update timeline and replace the shared-counter design with a counting task notification. State the ISR-priority and handoff assumptions.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "volatile uint32_t events;\nvoid GPIO_IRQHandler(void) { events++; }\nvoid task_step(void) { events++; }"
+    },
+    {
+      "id": "freertos-debug-013",
+      "kind": "code_reading",
+      "question": "Intentional bug: a FreeRTOS software-timer callback performs a potentially blocking queue send. Explain which task executes callbacks, how other timers can be delayed, and propose a nonblocking notification or queue handoff with an explicit overflow policy. Assume the timer daemon must stay responsive.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern QueueHandle_t jobs;\nvoid timer_callback(TimerHandle_t timer) {\n    (void)timer;\n    uint32_t job = 1;\n    xQueueSend(jobs, &job, portMAX_DELAY);\n}"
+    },
+    {
+      "id": "freertos-debug-014",
+      "kind": "code_reading",
+      "question": "Intentional bug: this function can return without releasing the mutex. Assume only task-context callers, a valid mutex and a successful take. Fix all exit paths and describe a test showing another task can acquire it after the invalid-input case.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern SemaphoreHandle_t bus_lock;\nbool send_command(const uint8_t *data, size_t len) {\n    if (xSemaphoreTake(bus_lock, portMAX_DELAY) != pdTRUE) return false;\n    if (data == NULL || len == 0) return false;\n    bool ok = bus_write(data, len);\n    xSemaphoreGive(bus_lock);\n    return ok;\n}"
+    },
+    {
+      "id": "freertos-debug-015",
+      "kind": "code_reading",
+      "question": "Intentional bug: the launch function assumes allocation always succeeds and uses a possibly invalid task handle. Identify both unchecked results and write a startup failure path that does not start the scheduler with missing required resources. Assume upstream dynamic allocation is enabled.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "QueueHandle_t jobs;\nTaskHandle_t worker_handle;\nvoid launch(void) {\n    jobs = xQueueCreate(8, sizeof(uint32_t));\n    xTaskCreate(worker, \"worker\", 256, NULL, 2, &worker_handle);\n    vTaskPrioritySet(worker_handle, 3);\n    vTaskStartScheduler();\n}"
+    },
+    {
+      "id": "freertos-debug-016",
+      "kind": "code_reading",
+      "question": "Intentional bug: STATUS is a hypothetical 32-bit write-one-to-clear register. Bits 0 through 3 are clearable flags, reserved bits must be written zero, and bit 0 is the only flag to acknowledge. Explain why this read-modify-write may clear other pending flags; rewrite the acknowledgement as a direct masked write.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern volatile uint32_t STATUS;\nvoid acknowledge(void) {\n    STATUS |= (1U << 0);\n}"
+    },
+    {
+      "id": "freertos-debug-017",
+      "kind": "code_reading",
+      "question": "Intentional bug: this timeout comparison fails around uint32_t wraparound. Replace it using unsigned elapsed-time subtraction. Assume ticks are milliseconds, no interval reaches a full 2^32-tick cycle and the required timeout is 100 ticks. Explain a test with start near UINT32_MAX.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "bool expired(uint32_t start, uint32_t now) {\n    return now >= start + 100U;\n}"
+    },
+    {
+      "id": "freertos-debug-018",
+      "kind": "code_reading",
+      "question": "Intentional bug: decode() assumes host endianness, sufficient alignment and permitted aliasing. The input points to at least two readable bytes containing a big-endian unsigned value. Replace the cast with byte-based decoding and explain the test vectors 00 01 and 12 34.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "uint16_t decode(const uint8_t *data) {\n    return *(const uint16_t *)data;\n}"
+    },
+    {
+      "id": "freertos-debug-019",
+      "kind": "code_reading",
+      "question": "Intentional bug: a Cortex-M4 IRQ is configured with highest urgency 0 and later uses vTaskNotifyGiveFromISR. The port has configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY = 5, four implemented NVIC priority bits and priority grouping entirely devoted to preemption. Explain the invalid priority, choose a permitted CMSIS unshifted value and state why it differs from the shifted configMAX_SYSCALL_INTERRUPT_PRIORITY representation.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "extern TaskHandle_t worker_handle;\nvoid setup_irq(void) {\n    NVIC_SetPriority(UART_IRQn, 0);\n    NVIC_EnableIRQ(UART_IRQn);\n}\nvoid UART_IRQHandler(void) {\n    BaseType_t woken = pdFALSE;\n    vTaskNotifyGiveFromISR(worker_handle, &woken);\n    portYIELD_FROM_ISR(woken);\n}"
+    },
+    {
+      "id": "freertos-debug-020",
+      "kind": "code_reading",
+      "question": "Intentional bug: two UART packets can arrive before loop_step() runs, but a shared Boolean records only one pending event. Explain the information loss even if flag accesses are atomic; propose a bounded queue for payloads or a counting notification for events, including an overflow strategy and an ISR-safe handoff.",
+      "section": "Debugging & Bug Fixes",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "volatile bool packet_ready;\nvoid UART_IRQHandler(void) { packet_ready = true; }\nvoid loop_step(void) {\n    if (packet_ready) {\n        packet_ready = false;\n        process_one_packet();\n    }\n}"
+    },
+    {
+      "id": "freertos-code-001",
+      "kind": "code_writing",
+      "question": "Implement set_bit32() to validate a bit index from 0 through 31 and set that bit in a caller-owned uint32_t without changing other bits. Return false for a null pointer or invalid index without modifying storage. Assume task-local storage with no concurrent access. Explain boundary tests and why this helper is not automatically safe for hardware registers.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdint.h>\n#include <stdbool.h>\nbool set_bit32(uint32_t *value, unsigned bit);\n/* Write the implementation. */"
+    },
+    {
+      "id": "freertos-code-002",
+      "kind": "code_writing",
+      "question": "Implement read_be16() to decode two big-endian bytes after checking pointers and input length. Return false on null pointers or fewer than two bytes and leave *out unchanged. Assume all non-null ranges are valid and out does not overlap data. Explain how this avoids alignment and host-endian assumptions.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdbool.h>\nbool read_be16(const uint8_t *data, size_t length, uint16_t *out);\n/* Write the implementation. */"
+    },
+    {
+      "id": "freertos-code-003",
+      "kind": "code_writing",
+      "question": "Implement a fixed-capacity eight-byte ring buffer with count, head and tail using all eight slots. Provide init, push and pop; push returns false when full, pop returns false when empty, and failures leave state/output unchanged. Non-null valid arguments are guaranteed. Assume single-context access with no ISR/task concurrency. Explain FIFO behavior, wraparound and tests; state what a concurrent version would additionally require.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdbool.h>\ntypedef struct {\n    uint8_t data[8];\n    size_t head, tail, count;\n} Ring;\nvoid ring_init(Ring *r);\nbool ring_push(Ring *r, uint8_t value);\nbool ring_pop(Ring *r, uint8_t *out);\n/* Write the implementations. */"
+    },
+    {
+      "id": "freertos-code-004",
+      "kind": "code_writing",
+      "question": "Implement a sampled button debounce state machine. update_button() is called every 1 ms with raw_pressed=true when the active-low input is physically low. Initialize the stable state to released. Change stable state only after 20 consecutive samples disagree with it; emit return value true only on a stable released-to-pressed transition. All arguments are valid and calls occur in one context. Explain press, release and bouncing timelines.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdbool.h>\n#include <stdint.h>\ntypedef struct { bool pressed; uint8_t different_samples; } Debouncer;\nvoid debounce_init(Debouncer *d);\nbool update_button(Debouncer *d, bool raw_pressed);\n/* Write the implementations. */"
+    },
+    {
+      "id": "freertos-code-005",
+      "kind": "code_writing",
+      "question": "Write an upstream FreeRTOS sensor task that releases every 100 ms using xTaskDelayUntil, reads read_sensor(), and sends a uint16_t by value to sensor_queue without blocking. Count failed sends in a task-local counter and continue. Assume a valid queue with matching item size, a 1 kHz tick, enabled APIs and work shorter than the period. Show initialization of the release reference and explain the queue-full policy and overrun limitation.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include \"FreeRTOS.h\"\n#include \"task.h\"\n#include \"queue.h\"\n#include <stdint.h>\nextern QueueHandle_t sensor_queue;\nuint16_t read_sensor(void);\nvoid sensor_task(void *arg);\n/* Write the task. */"
+    },
+    {
+      "id": "freertos-code-006",
+      "kind": "code_writing",
+      "question": "Write a Cortex-M4 GPIO ISR and worker task using a counting direct-to-task notification. The ISR acknowledges one event using ack_gpio_irq(), increments the notification count and requests a yield when needed. The worker blocks for notifications and calls handle_event() once per count received. Assume one ISR notification source, a valid worker_handle before IRQ enable, permitted IRQ priority, no counter overflow and the portYIELD_FROM_ISR convention shown in FreeRTOS documentation. Explain the complete interrupt-to-task flow.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include \"FreeRTOS.h\"\n#include \"task.h\"\nextern TaskHandle_t worker_handle;\nvoid ack_gpio_irq(void);\nvoid handle_event(void);\nvoid GPIO_IRQHandler(void);\nvoid worker_task(void *arg);\n/* Write the ISR and task. */"
+    },
+    {
+      "id": "freertos-code-007",
+      "kind": "code_writing",
+      "question": "Implement read_sensor_locked() for task-context use. Acquire bus_mutex with a timeout of pdMS_TO_TICKS(50); return false if it cannot be taken. Call sensor_read_raw(), release the mutex on every acquired-lock path, and return whether the operation succeeded. Leave *out unchanged on failure by using a temporary result. Assume valid pointers, initialized mutex, 1 kHz tick and a bounded sensor_read_raw(). Explain why the same interface cannot run in an ISR.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include \"FreeRTOS.h\"\n#include \"semphr.h\"\n#include <stdint.h>\n#include <stdbool.h>\nextern SemaphoreHandle_t bus_mutex;\nbool sensor_read_raw(uint16_t *value);\nbool read_sensor_locked(uint16_t *out);\n/* Write the implementation. */"
+    },
+    {
+      "id": "freertos-code-008",
+      "kind": "code_writing",
+      "question": "Implement a nonblocking command state machine with states IDLE and WAITING. A request in IDLE calls send_request() once and records the supplied uint32_t millisecond time. In WAITING, a matching reply reports success and returns to IDLE; otherwise elapsed time of at least 100 ms reports timeout and returns to IDLE. Ignore new requests while waiting; a reply wins if reply and timeout occur in the same call. Assume one outstanding transaction, reply already matched by the caller and no whole counter cycle elapses. Explain timing and wraparound tests.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdbool.h>\n#include <stdint.h>\ntypedef enum { IDLE, WAITING } State;\ntypedef enum { NO_RESULT, SUCCESS, TIMEOUT } Result;\ntypedef struct { State state; uint32_t started; } Command;\nvoid send_request(void);\nvoid command_init(Command *c);\nResult command_step(Command *c, bool request, bool matching_reply, uint32_t now);\n/* Write the implementations; pointers are valid. */"
+    },
+    {
+      "id": "freertos-code-009",
+      "kind": "code_writing",
+      "question": "Implement feed_byte() for a UART stream assembled across arbitrary receive chunks. A frame starts with byte 0xAA, followed by one length byte from 1 through 8 and then exactly that many payload bytes. Invalid length resets to waiting for a new 0xAA; discard that invalid byte. Payload may contain 0xAA. Return true only when one complete payload is available in the parser buffer; keep it valid until the next call and reset parsing for the following frame. All access is single-context. Explain resynchronization limits without a checksum, and tests for split/back-to-back frames.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdbool.h>\n#include <stdint.h>\ntypedef enum { SEEK_START, READ_LENGTH, READ_PAYLOAD } ParseState;\ntypedef struct {\n    ParseState state;\n    uint8_t length, used, payload[8];\n} Parser;\nvoid parser_init(Parser *p);\nbool feed_byte(Parser *p, uint8_t byte);\n/* Write the implementations; pointers are valid. */"
+    },
+    {
+      "id": "freertos-code-010",
+      "kind": "code_writing",
+      "question": "Implement the task-context decision part of a two-task watchdog monitor. Each 100 ms window supplies one Boolean heartbeat for task A and one for task B, already collected with race-free synchronization. Feed the watchdog only if both are true; otherwise call record_fault() with a bitmask where bit 0 means A missing and bit 1 means B missing. Return whether it fed. Do not feed from record_fault(). Explain how the caller resets per-window heartbeats, excludes stale reports and chooses a watchdog timeout compatible with the window and scheduling jitter.",
+      "section": "Coding & System Flow",
+      "difficulty": "intermediate",
+      "language": "c",
+      "code": "#include <stdbool.h>\n#include <stdint.h>\nvoid feed_watchdog(void);\nvoid record_fault(uint8_t missing_mask);\nbool monitor_window(bool a_seen, bool b_seen);\n/* Write the implementation and explain the surrounding task flow. */"
+    }
+  ],
+  "references": [
+    {
+      "title": "FreeRTOS task creation (upstream API)",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/01-xTaskCreate"
+    },
+    {
+      "title": "FreeRTOS periodic task delay",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/03-xTaskDelayUntil"
+    },
+    {
+      "title": "FreeRTOS Cortex-M interrupt priority rules",
+      "url": "https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/04-Demos/ARM-Cortex/RTOS-Cortex-M3-M4"
+    },
+    {
+      "title": "FreeRTOS kernel book: tasks",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch04.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: queues",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch05.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: software timers",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch06.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: interrupt management",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch07.md"
+    },
+    {
+      "title": "FreeRTOS kernel book: resource management",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch08.md"
+    },
+    {
+      "title": "C11 committee draft N1570",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+    }
+  ]
+}

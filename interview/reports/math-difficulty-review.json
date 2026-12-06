@@ -1,0 +1,1772 @@
+{
+  "topic": "math",
+  "review_date": "2026-12-06",
+  "reason": "Replace one-formula intermediate/advanced prompts with substantive multistep calculation problems after user difficulty feedback.",
+  "changed_count": 135,
+  "unchanged_basic_count": 15,
+  "preserved": [
+    "150 total questions",
+    "75 linear algebra and 75 probability/statistics",
+    "15 basic,75 intermediate,60 advanced",
+    "existing IDs,sections and grading tolerance",
+    "immutable creation archive and SQLite archival sections"
+  ],
+  "changes": [
+    {
+      "id": "math-calc-009",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "The vectors u=(1,2,-1) and v=(2,0,2) span a plane. Compute the squared area of their parallelogram.",
+        "answer": 48
+      },
+      "after": {
+        "question": "Two calibration directions are u=(1,2,-1) and v=(2,0,2). A third direction is w=(1,1,2).\nResolve w into a component in span{u,v} and an orthogonal residual r.\nFind ||r||²; the directions are not assumed to form an orthonormal basis.",
+        "answer": 1.3333333333333333
+      },
+      "solution_check": "Orthogonal spanning vectors: residual²=6-(1)²/6-6²/8=4/3."
+    },
+    {
+      "id": "math-calc-010",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,2],[3,4]], solve Ax=(5,11)^T. Enter x_2.",
+        "answer": 2
+      },
+      "after": {
+        "question": "A measurement model is Ax=b with A=[[1,2,-1],[2,1,1],[3,3,0]] and b=(3,4,t)^T.\nChoose the unique t for which the equations are consistent, then among all corresponding solutions choose the one of smallest Euclidean norm.\nEnter the third coordinate of that minimum-norm solution.",
+        "answer": 0.3333333333333333
+      },
+      "solution_check": "The third row is the sum of the first two, so t=7. Min-norm solution via two independent constraints."
+    },
+    {
+      "id": "math-calc-011",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A 4×7 matrix has rank 3. Find the dimension of its null space.",
+        "answer": 4
+      },
+      "after": {
+        "question": "Let U={x in R^4: x1+x2+x3+x4=0, x1-x2+x3-x4=0}.\nLet V=span{(1,0,-1,0),(0,1,0,-1),(1,1,1,1)}. Find the orthogonal projection of b=(3,1,0,2) onto U∩V.\nEnter the squared norm of that projection.",
+        "answer": 5.0
+      },
+      "solution_check": "U is span{(1,0,-1,0),(0,1,0,-1)}, contained in V. Squared projection=9/2+1/2=5."
+    },
+    {
+      "id": "math-calc-012",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,2],[2,4]], find the minimum Euclidean norm squared among solutions of Ax=(3,6)^T.",
+        "answer": 1.8
+      },
+      "after": {
+        "question": "An underdetermined sensor model imposes x1+2x2+x3=4 and 2x1+x2-x3=1.\nOf all feasible vectors, choose the one minimizing x1²+2x2²+3x3².\nEnter the minimum value of this weighted energy.",
+        "answer": 6.592592592592593
+      },
+      "solution_check": "Minimum weighted norm=b^T(C W^-1 C^T)^-1 b."
+    },
+    {
+      "id": "math-calc-013",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Let A be invertible of size 3×3 with det(A)=-2. Compute det(3A^(-1)).",
+        "answer": -13.5
+      },
+      "after": {
+        "question": "A=diag(2,3,4), u=(1,1,0)^T and v=(1,-1,2)^T.\nA rank-one update produces B=A+uv^T. You must evaluate the transformed inverse without expanding a 3×3 inverse by hand.\nCompute det(2B^(-1)); if B is nonsingular the requested value is finite.",
+        "answer": 0.2857142857142857
+      },
+      "solution_check": "det B=24(1+v^T A^-1 u)=28; det(2B^-1)=8/28."
+    },
+    {
+      "id": "math-calc-014",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Find t for which [[1,2,3],[0,1,4],[5,6,t]] is singular.",
+        "answer": -1
+      },
+      "after": {
+        "question": "For t in R let A(t)=[[1,2,3],[0,1,4],[5,6,t]].\nFirst identify the value of t at which A(t) loses rank. At that t, consider A(t)x=(1,2,c)^T.\nFind the unique c for which this singular system is still consistent.",
+        "answer": -3.0
+      },
+      "solution_check": "At t=-1, row3=5 row1-4 row2, so c=5·1-4·2=-3."
+    },
+    {
+      "id": "math-calc-015",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Solve x+y+z=6, x+2y+3z=14, and 2x-y+z=3. Enter z.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A(t)x(t)=b(t), where A(t)=[[2+t,1,0],[1,3,1],[0,1,2]] and b(t)=(1,2+t,3)^T.\nThe solution is differentiable near t=0. The parameter changes both the matrix and the right-hand side.\nFind the derivative of the second coordinate, x2′(0).",
+        "answer": 0.625
+      },
+      "solution_check": "Differentiate Ax=b: A x′=b′-A′x; solve twice."
+    },
+    {
+      "id": "math-calc-016",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Project b=(3,4) onto span{(1,2)}. Enter the first coordinate of the projection.",
+        "answer": 2.2
+      },
+      "after": {
+        "question": "A signal b=(2,-1,3) is approximated by α(1,1,0)+β(1,0,1).\nSelect α and β jointly to minimize the Euclidean squared reconstruction error; the two directions are not orthogonal.\nEnter the optimal value of α-β.",
+        "answer": -4.0
+      },
+      "solution_check": "Solve Gram system [[2,1],[1,2]](α,β)=(1,5)."
+    },
+    {
+      "id": "math-calc-017",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Compute the distance from (1,2,3) to the plane x+y+z=0.",
+        "answer": 3.464101615137755
+      },
+      "after": {
+        "question": "A point b=(3,-1,2) must be moved to satisfy two affine constraints: x1+x2+x3=1 and x1-x2=2.\nFind the closest feasible point to b in Euclidean distance.\nEnter the squared distance moved.",
+        "answer": 5.0
+      },
+      "solution_check": "Projection onto affine intersection via KKT; squared displacement."
+    },
+    {
+      "id": "math-calc-018",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Find the squared norm of the residual when projecting (1,0,1) onto span{(1,1,0)}.",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "A signal b=(2,1,3,0) is projected onto the orthogonal complement of span{u,v}, where u=(1,1,0,0), v=(1,0,1,1).\nLet r be this projected signal. Both basis vectors contribute to the removed component.\nCompute ||r||².",
+        "answer": 4.6
+      },
+      "solution_check": "Residual²=||b||²-(U^Tb)^T(U^TU)^-1(U^Tb)."
+    },
+    {
+      "id": "math-calc-019",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Apply Gram–Schmidt to v1=(1,1,0), v2=(1,0,1). Subtract the projection of v2 onto v1 without normalizing. Enter the third coordinate.",
+        "answer": 1
+      },
+      "after": {
+        "question": "Apply Gram–Schmidt, in the stated order, to v1=(1,1,0), v2=(1,0,1), v3=(0,1,1).\nLet u3 be the third orthogonal vector after subtracting both earlier projections, without normalizing u3.\nEnter ||u3||².",
+        "answer": 1.3333333333333333
+      },
+      "solution_check": "The squared third residual equals det(V^TV)/det(first-two Gram)=4/3."
+    },
+    {
+      "id": "math-calc-020",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Fit y=a+bx by least squares to (0,1),(1,2),(2,2). Enter b.",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "Fit y=a+bx to observations (0,1),(1,2),(2,2),(3,5).\nTheir squared residuals receive weights 1,2,1,2 respectively. Use weighted least squares with an unpenalized intercept.\nEnter the fitted prediction at x=4.",
+        "answer": 5.909090909090909
+      },
+      "solution_check": "Weighted normal equations; predict using the fitted intercept and slope."
+    },
+    {
+      "id": "math-calc-021",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,0],[1,1],[1,2]], b=(1,2,4)^T, compute the slope component of the least-squares solution.",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "Fit an ordinary least-squares line with intercept to (0,1),(1,2),(2,4),(3,8).\nThen remove the observation at x=3 and refit from scratch to the three remaining points.\nEnter the original prediction at x=4 minus the refitted prediction at x=4.",
+        "answer": 2.6666666666666665
+      },
+      "solution_check": "Original fit (0.3,2.3), reduced fit (5/6,3/2); compare predictions."
+    },
+    {
+      "id": "math-calc-022",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For u=(1,2,2), let P=uu^T/(u^Tu). Compute trace(P).",
+        "answer": 1
+      },
+      "after": {
+        "question": "Let U=span{(1,1,0),(0,1,1)} and let P project onto U along span{(1,0,0)}.\nThus every b decomposes uniquely as b=u+z, with u in U and z in the stated one-dimensional direction; P b=u. This is an oblique projection.\nFor b=(2,3,4), compute ||Pb||².",
+        "answer": 26.0
+      },
+      "solution_check": "Pb=(-1,3,4), from matching coordinates 2 and 3; squared norm=26."
+    },
+    {
+      "id": "math-calc-023",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Subspaces U,V of R^8 have dimensions 5 and 6, and dim(U+V)=8. Find dim(U∩V).",
+        "answer": 3
+      },
+      "after": {
+        "question": "Let U=span{(1,1,0,0),(0,1,1,0),(0,0,1,1)} and V={x in R^4: x1+x4=0}.\nFind the orthogonal projection p of b=(2,0,1,3) onto U∩V.\nEnter ||b-p||².",
+        "answer": 12.5
+      },
+      "solution_check": "The two orthogonal normals give residual²=(2-0+1-3)²/4+(2+3)²/2=25/2."
+    },
+    {
+      "id": "math-calc-024",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A has orthonormal columns and b=(2,3,6)^T. If A^Tb=(1,4)^T, find the squared least-squares residual norm.",
+        "answer": 32
+      },
+      "after": {
+        "question": "Choose x=(x1,x2) to minimize (x1-1)²+(x1-2)²+(x2-3)²+x1²+x2².\nThe calibration constraint x1+x2=1 must hold exactly; solving the unconstrained problem and renormalizing is not permitted.\nEnter the optimal value of x1.",
+        "answer": 0.4
+      },
+      "solution_check": "Use Hessian diag(6,4), linear target (6,6) and an equality multiplier."
+    },
+    {
+      "id": "math-calc-025",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[1,0],[1,1],[1,2]], b=(1,2,4)^T, compute the squared least-squares residual norm.",
+        "answer": 0.16666666666666666
+      },
+      "after": {
+        "question": "A line a+bx is fitted to (0,1),(1,2),(2,2),(3,5), with residual weights 1,2,1,2.\nThe objective is the weighted sum of squared residuals plus 3b²; the intercept is not penalized.\nFind the minimum objective value, including the penalty.",
+        "answer": 5.790322580645161
+      },
+      "solution_check": "Solve weighted ridge normal equations with penalty diag(0,3), then evaluate full objective."
+    },
+    {
+      "id": "math-calc-026",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Find the minimum of x^2+y^2+z^2 subject to x+2y+2z=9.",
+        "answer": 9
+      },
+      "after": {
+        "question": "A state x in R^3 must satisfy x1+x2+x3=2 and x1-x2=1.\nIts cost is (x1-1)²+2(x2+1)²+3(x3-2)², so Euclidean projection alone does not solve the problem.\nFind the minimum cost.",
+        "answer": 0.7333333333333333
+      },
+      "solution_check": "Weighted affine projection through the KKT system; evaluate the original cost."
+    },
+    {
+      "id": "math-calc-027",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[1,1],[1,-1]], b=(4,2)^T, minimize ||Ax-b||²+2||x||². Enter x_1.",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "Let A=[[1,2,0],[0,1,1],[1,0,1]] and b=(1,2,3)^T.\nMinimize ||Ax-b||²+||x||² subject to x1+x2+x3=1. The constraint must be enforced during the optimization.\nEnter the minimum objective value.",
+        "answer": 6.7368421052631575
+      },
+      "solution_check": "Equality-constrained Tikhonov problem with Hessian 2(A^TA+I)."
+    },
+    {
+      "id": "math-calc-028",
+      "difficulty": "advanced",
+      "before": {
+        "question": "An orthogonal projection P on R^10 has rank 4. Compute det(I+2P).",
+        "answer": 81
+      },
+      "after": {
+        "question": "P is the orthogonal projector onto span{(1,1,0)} and Q onto span{(0,1,1)} in R^3.\nThey are not commuting projectors. Form the commutator C=PQ-QP.\nCompute ||C||_F², where ||·||_F is the Frobenius norm.",
+        "answer": 0.375
+      },
+      "solution_check": "For unit directions with inner product 1/2, ||PQ-QP||_F²=2c²(1-c²)=3/8."
+    },
+    {
+      "id": "math-calc-029",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Let H be the orthogonal projector onto span{(1,1,1)} in R^3. Compute the Frobenius norm squared of I-H.",
+        "answer": 2
+      },
+      "after": {
+        "question": "Fit an ordinary least-squares line with intercept to (0,1),(1,2),(2,2),(4,5).\nFor each observation, form its leave-one-out residual: observed y minus the prediction made after excluding that observation.\nEnter the squared leave-one-out residual for the observation (4,5); use the genuinely refitted model, not its full-data residual.",
+        "answer": 3.361111111111111
+      },
+      "solution_check": "Fit the first three points: a=7/6,b=1/2; residual at x=4 is 11/6; square=121/36."
+    },
+    {
+      "id": "math-calc-030",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Find the minimum of ||x||² for x in R^3 subject to x1+x2=1 and x2+x3=1.",
+        "answer": 0.6666666666666666
+      },
+      "after": {
+        "question": "Find x in R^4 satisfying x1+x2+x4=2, x2+x3-x4=1, and x1+2x2+x3=3.\nThe third equation is redundant, so its presence does not make the feasible solution unique. Select the feasible vector of minimum Euclidean norm.\nEnter ||x||².",
+        "answer": 1.6666666666666667
+      },
+      "solution_check": "Remove the redundant constraint; minimum norm²=b^T(CC^T)^-1b=5/3."
+    },
+    {
+      "id": "math-calc-031",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[2,1],[1,2]], compute its largest eigenvalue.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A=[[4,1],[2,3]] drives x_(k+1)=Ax_k, with x_0=(1,0)^T.\nOne eigenmode grows faster than the other. Account for both modes when expanding the initial state.\nFind the first coordinate of x_4.",
+        "answer": 422.0
+      },
+      "solution_check": "Compute A^4 or decompose into eigenvalues 5 and 2."
+    },
+    {
+      "id": "math-calc-032",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[4,1],[0,-2]], compute trace(A^3).",
+        "answer": 56
+      },
+      "after": {
+        "question": "A real 3×3 matrix has trace(A)=6, trace(A²)=14 and det(A)=6.\nIts characteristic polynomial therefore determines higher power sums without the entries of A being known.\nCompute trace(A^4).",
+        "answer": 98.0
+      },
+      "solution_check": "Newton identities give e2=11; trace A³=36 and trace A⁴=6·36-11·14+6·6=98."
+    },
+    {
+      "id": "math-calc-033",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[0,1],[-2,3]], compute det(A^5).",
+        "answer": 32
+      },
+      "after": {
+        "question": "A=[[2,1],[0,2]], and B=A²-3A+3I.\nYou apply B repeatedly to an initial state x_0=(0,1)^T; the repeated eigenvalue does not make B diagonal.\nFind the first coordinate of B^6 x_0.",
+        "answer": 6.0
+      },
+      "solution_check": "B=I+N with N12=1,N²=0; B^6=I+6N."
+    },
+    {
+      "id": "math-calc-034",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,1],[0,1]], find entry (1,2) of A^10.",
+        "answer": 10
+      },
+      "after": {
+        "question": "A=[[1,1,0],[0,1,1],[0,0,1]] has a Jordan block of size 3.\nStarting at x_0=(0,0,1)^T, update x_(k+1)=Ax_k for 12 steps.\nEnter the first coordinate of x_12.",
+        "answer": 66.0
+      },
+      "solution_check": "A=I+N, so entry13 of A^12 is binom(12,2)."
+    },
+    {
+      "id": "math-calc-035",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A symmetric matrix has eigenvalues -2,1,5. Compute its spectral norm.",
+        "answer": 5
+      },
+      "after": {
+        "question": "A is symmetric with eigenvalues -2,1,5 and orthonormal eigenvectors q1,q2,q3 in that order.\nLet x=q1+2q2-q3. A filter produces y=(A²-2A)x.\nCompute ||y||²/||x||².",
+        "answer": 48.833333333333336
+      },
+      "solution_check": "Filter eigenvalues 8,-1,15; squared weighted norm ratio=(64+4+225)/6."
+    },
+    {
+      "id": "math-calc-036",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[2,0],[0,3]], compute trace(exp(A)), where exp is the matrix exponential.",
+        "answer": 27.47459302211832
+      },
+      "after": {
+        "question": "For t≥0 a continuous-time system obeys x′(t)=Ax(t), A=[[-1,2],[0,-1]], x(0)=(0,1)^T.\nAlthough both eigenvalues are negative, a coordinate can grow before it decays.\nFind the maximum value of x1(t) over t≥0.",
+        "answer": 0.7357588823428847
+      },
+      "solution_check": "x1(t)=2t exp(-t); maximum at t=1."
+    },
+    {
+      "id": "math-calc-037",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A has eigenvalues 1,2,4. Compute det(A+2I).",
+        "answer": 72
+      },
+      "after": {
+        "question": "An invertible 3×3 matrix satisfies A²-3A+2I=0 and trace(A)=5.\nThese constraints determine the multiplicities of its possible eigenvalues; no individual matrix entries are supplied.\nCompute det(A^(-1)+I).",
+        "answer": 4.5
+      },
+      "solution_check": "Eigenvalues are 1,2,2; transformed determinant=2·(3/2)²=9/2."
+    },
+    {
+      "id": "math-calc-038",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[2,1],[1,2]], compute the smallest eigenvalue of A^(-1).",
+        "answer": 0.3333333333333333
+      },
+      "after": {
+        "question": "Let A=[[2,1],[1,2]] and b=(1,0)^T.\nThe state x solves (A²+A+I)x=b. Solve using the action on the two eigenspaces, or by direct matrix algebra.\nEnter x1-x2.",
+        "answer": 0.3333333333333333
+      },
+      "solution_check": "On the antisymmetric eigenspace, eigenvalue of A is 1 and of the polynomial is 3; difference=1/3."
+    },
+    {
+      "id": "math-calc-039",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For the iteration x_(k+1)=Ax_k with A=[[0.8,0.1],[0,0.5]], compute the spectral radius.",
+        "answer": 0.8
+      },
+      "after": {
+        "question": "Let A=[[0.5,4],[0,0.5]], x0=(0,1)^T and x_(k+1)=Ax_k.\nThe spectral radius is below 1, but the coordinates can show transient amplification.\nFind the largest value of x1_k over all integer k≥0.",
+        "answer": 4.0
+      },
+      "solution_check": "x1_k=4k(1/2)^(k-1); maximum 4 at k=1,2."
+    },
+    {
+      "id": "math-calc-040",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Let A=[[2,1],[1,2]]. Compute entry (1,1) of A^5.",
+        "answer": 122
+      },
+      "after": {
+        "question": "Consider x_(k+1)=Ax_k+b with A=[[2,1],[1,2]], b=(1,0)^T and x0=(0,0)^T.\nBoth the eigenvalue-3 and eigenvalue-1 components of the forcing accumulate; a formula requiring (A-I)^(-1) is inapplicable.\nFind the second coordinate of x_8.",
+        "answer": 1636.0
+      },
+      "solution_check": "Sum A^j b, j=0,...,7; second coordinate=((3^8-1)/2-8)/2=1636."
+    },
+    {
+      "id": "math-calc-041",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[0,1],[-1,0]], compute trace(exp((π/3)A)).",
+        "answer": 1
+      },
+      "after": {
+        "question": "Let A=[[1,2,0],[0,1,3],[0,0,1]]. The matrix exponential describes x′=Ax.\nStart at x(0)=(0,0,1)^T and evaluate x at t=2; two successive couplings contribute to x1.\nEnter exp(-2)·x1(2).",
+        "answer": 12.0
+      },
+      "solution_check": "A=I+N,N13²=6, exp(tN)13=t²·6/2; at t=2 gives 12."
+    },
+    {
+      "id": "math-calc-042",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[3,1],[0,3]], compute entry (1,2) of exp(A).",
+        "answer": 20.085536923187668
+      },
+      "after": {
+        "question": "A=[[2,1,0],[0,2,1],[0,0,2]] and R(s)=(sI-A)^(-1), s>2.\nThe repeated eigenvalue produces a third-order pole in one resolvent entry.\nCompute dR13(s)/ds at s=4.",
+        "answer": -0.1875
+      },
+      "solution_check": "R13=(s-2)^-3; derivative=-3(s-2)^-4."
+    },
+    {
+      "id": "math-calc-043",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[2,1],[1,2]] and x=(1,2)^T, compute the Rayleigh quotient x^TAx/(x^Tx).",
+        "answer": 2.8
+      },
+      "after": {
+        "question": "A=[[4,1,0],[1,3,0],[0,0,2]] is symmetric. Restrict x to nonzero vectors satisfying x1+x3=0.\nThe coordinate parametrization of this plane is not orthonormal, so a standard eigenvalue calculation on an unadjusted 2×2 coordinate matrix can give the wrong result.\nFind the minimum of x^TAx/(x^Tx) over this plane.",
+        "answer": 2.2928932188134525
+      },
+      "solution_check": "Set x=(a,b,-a); in orthonormal coordinates (sqrt2 a,b), restricted matrix [[3,1/sqrt2],[1/sqrt2,3]], minimum3-1/sqrt2."
+    },
+    {
+      "id": "math-calc-044",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A diagonalizable 3×3 matrix has eigenvalues 1,2,3. Find trace((A²-2A+I)^3).",
+        "answer": 65
+      },
+      "after": {
+        "question": "A=[[2,1,0],[1,2,0],[0,0,5]] has three distinct eigenvalues. Let P be its spectral projector onto the eigenspace for eigenvalue 3.\nThe projector can be constructed as a polynomial in A; it is not the projector onto the largest-eigenvalue eigenspace.\nFor b=(2,-1,4)^T, compute ||(A+I)Pb||².",
+        "answer": 8.0
+      },
+      "solution_check": "P b=(1/2,1/2,0); (A+I)Pb=(2,2,0), squared norm 8."
+    },
+    {
+      "id": "math-calc-045",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Let A=[[2,1],[1,2]] and P be its orthogonal spectral projector for eigenvalue 3. Find entry (1,2) of P.",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "A=[[0.5,1],[0,0.5]], x0=(0,1)^T and x_(k+1)=Ax_k.\nAll states eventually decay, but the upper-triangular coupling contributes to the accumulated energy.\nEvaluate the infinite sum Σ_(k=0)^∞ ||x_k||².",
+        "answer": 4.296296296296297
+      },
+      "solution_check": "x_k=(k·(1/2)^(k-1),(1/2)^k); sum=4 Σ k²(1/4)^k+Σ(1/4)^k=116/27."
+    },
+    {
+      "id": "math-calc-046",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[3,0],[0,-4]], compute its largest singular value.",
+        "answer": 4
+      },
+      "after": {
+        "question": "A=[[1,0],[0,1],[1,1]]. Let B=A(A^TA)^(-1/2), where the inverse square root is the symmetric positive-definite one.\nB whitens the columns. For b=(1,2,0)^T, consider its reconstruction B B^T b.\nFind the squared residual norm ||b-BB^Tb||².",
+        "answer": 3.0
+      },
+      "solution_check": "This is projection onto col(A); normal=(1,1,-1), squared residual=(3)²/3=3."
+    },
+    {
+      "id": "math-calc-047",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A matrix has singular values 5,3,1. Compute its Frobenius norm squared.",
+        "answer": 35
+      },
+      "after": {
+        "question": "Four 2D observations are (2,0),(-2,0),(0,1),(0,-1). Center them and form covariance C=(1/4)Σ(x_i-xbar)(x_i-xbar)^T.\nKeep only the leading principal component and reconstruct all four centered observations.\nEnter the total squared reconstruction error across the four observations, not the average.",
+        "answer": 2.0
+      },
+      "solution_check": "C=diag(2,1/2); discarded total energy=4·1/2=2."
+    },
+    {
+      "id": "math-calc-048",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,2],[2,1]], compute the 2-norm condition number.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A=[[1,1],[1,-1],[0,2]]. You regularize its normal matrix to M(λ)=A^TA+λI, λ≥0.\nChoose the smallest λ for which the spectral condition number of M(λ) is at most 2.\nEnter that λ.",
+        "answer": 2.0
+      },
+      "solution_check": "A^TA=diag(2,6); (6+λ)/(2+λ)≤2 iff λ≥2."
+    },
+    {
+      "id": "math-calc-049",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[2,1],[1,2]], find the minimum of x^TAx over ||x||=1.",
+        "answer": 1
+      },
+      "after": {
+        "question": "A=diag(1,3,5), but admissible unit vectors must satisfy x1+x2=0.\nThe unconstrained smallest eigenvector is not admissible.\nFind the minimum of x^TAx subject to ||x||=1 and x1+x2=0.",
+        "answer": 2.0
+      },
+      "solution_check": "Set x=(a,-a,b): quotient=(4a²+5b²)/(2a²+b²), minimum 2."
+    },
+    {
+      "id": "math-calc-050",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=diag(9,4,1), compute the squared Frobenius error of its best rank-1 approximation.",
+        "answer": 17
+      },
+      "after": {
+        "question": "A=diag(6,3,1). First replace A by its best rank-1 approximation B in Frobenius norm.\nThen apply A-B to an independent random vector z with mean 0 and covariance diag(1,2,4).\nFind E[||(A-B)z||²].",
+        "answer": 22.0
+      },
+      "solution_check": "B=diag(6,0,0); expected squared error=9·2+1·4=22."
+    },
+    {
+      "id": "math-calc-051",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[4,2],[2,5]]=LL^T with L lower triangular and positive diagonal, compute L_22.",
+        "answer": 2
+      },
+      "after": {
+        "question": "A=[[4,2,2],[2,5,1],[2,1,3]] is factored as LL^T with positive diagonal and lower-triangular L.\nThe same factor is used to solve Ax=(1,2,3)^T by two triangular substitutions.\nEnter the third coordinate of x.",
+        "answer": 1.25
+      },
+      "solution_check": "Cholesky gives L=[[2,0,0],[1,2,0],[1,0,sqrt(2)]]; solve LL^Tx=b."
+    },
+    {
+      "id": "math-calc-052",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[1,2],[2,5]], compute det(A^TA).",
+        "answer": 1
+      },
+      "after": {
+        "question": "A=[[1,2],[2,4],[1,2]], b=(1,0,3)^T. The columns are dependent, and Ax=b has no exact solution.\nFirst minimize ||Ax-b||², then among all least-squares minimizers choose the one with minimum Euclidean norm.\nEnter the second coordinate of the selected x.",
+        "answer": 0.26666666666666666
+      },
+      "solution_check": "A=u v^T, u=(1,2,1),v=(1,2); v^Tx=(u^Tb)/(u^Tu)=2/3; x=(2/15,4/15)."
+    },
+    {
+      "id": "math-calc-053",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Let x=(1,-2)^T and A=[[3,1],[1,2]]. Compute x^TAx.",
+        "answer": 7
+      },
+      "after": {
+        "question": "A state estimate has covariance Σ=[[2,1],[1,3]]. A correction d must satisfy d1+2d2=5.\nChoose d to minimize the Mahalanobis cost d^TΣ^(-1)d rather than ||d||².\nEnter the minimizing value of d1.",
+        "answer": 1.1111111111111112
+      },
+      "solution_check": "d=Σc·5/(c^TΣc), c=(1,2), Σc=(4,7), denominator18."
+    },
+    {
+      "id": "math-calc-054",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A=[[2,t],[t,8]], positive definiteness holds for |t|<c. Enter c.",
+        "answer": 4
+      },
+      "after": {
+        "question": "The symmetric matrix A(t)=[[2,t,0],[t,2,1],[0,1,2]] models an energy quadratic form.\nFind the largest c≥0 such that A(t) is positive semidefinite for every t with |t|≤c.\nEnter c; boundary matrices are allowed to be singular.",
+        "answer": 1.7320508075688772
+      },
+      "solution_check": "Schur complement of trailing 2×2 block gives 2-(2/3)t²≥0; c=sqrt(3)."
+    },
+    {
+      "id": "math-calc-055",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A 4×3 matrix has singular values 6,2,0.5. Compute det(A^TA).",
+        "answer": 36
+      },
+      "after": {
+        "question": "A=diag(2,3,6), u=(1,2,1)^T and B(t)=A-t uu^T for t≥0.\nFind the largest t for which B(t) remains positive semidefinite. A determinant root alone must be interpreted with the inertia of the update.\nEnter this boundary t.",
+        "answer": 0.5
+      },
+      "solution_check": "PSD rank-one downdate condition t u^T A^-1 u≤1; u^TA^-1u=2."
+    },
+    {
+      "id": "math-calc-056",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[1,1],[0,1]], compute the largest eigenvalue of A^TA.",
+        "answer": 2.618033988749895
+      },
+      "after": {
+        "question": "A=[[3,0,0],[0,1,1],[0,1,1]]. Form its Moore–Penrose inverse A^+ by discarding the zero singular mode.\nFor b=(3,2,0)^T, compute x=A^+b and the residual r=b-Ax.\nEnter ||x||²+||r||².",
+        "answer": 3.5
+      },
+      "solution_check": "x=(1,1/2,1/2),r=(0,1,-1); total=3/2+2=7/2."
+    },
+    {
+      "id": "math-calc-057",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=diag(8,3,1), find the spectral-norm error of the best rank-1 approximation.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A=diag(8,3,1) is replaced by its best rank-1 approximation B in Frobenius norm.\nTo recover an unknown x, a noiseless measurement y=Ax is reconstructed as xhat=B^+y. Assume x=(1,2,-3)^T.\nFind ||x-xhat||²; the requested quantity is parameter recovery error, not matrix approximation error.",
+        "answer": 13.0
+      },
+      "solution_check": "B^+A=diag(1,0,0); error vector=(0,2,-3), squared norm13."
+    },
+    {
+      "id": "math-calc-058",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Find the minimum of 2x²+2xy+2y² subject to x+y=2.",
+        "answer": 6
+      },
+      "after": {
+        "question": "A=[[4,1,0],[1,2,0],[0,0,3]] and M=diag(2,1,1).\nFind the minimum of x^TAx over all x satisfying x^TMx=1. The ordinary eigenvalues of A are not the required spectrum.\nEnter the minimum value.",
+        "answer": 1.2928932188134525
+      },
+      "solution_check": "Whiten M; 2×2 block [[2,1/sqrt2],[1/sqrt2,2]], plus eigenvalue3."
+    },
+    {
+      "id": "math-calc-059",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For A=[[2,1],[1,2]], compute the spectral condition number of A².",
+        "answer": 9
+      },
+      "after": {
+        "question": "A(t)=[[3,t],[0,1]]. Let σ_max(t) denote its largest singular value; this value is simple at t=1.\nThe eigenvalues of A(t) do not vary with t, but its singular values do.\nFind d(σ_max(t)²)/dt at t=1.",
+        "answer": 2.193117518002609
+      },
+      "solution_check": "λmax=(10+t²+sqrt((10+t²)²-36))/2; λmax′(1)=1+11/sqrt85."
+    },
+    {
+      "id": "math-calc-060",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A covariance matrix has eigenvalues 9,4,2,1. Find the smallest number of principal components explaining at least 90% of total variance.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A centered random vector x in R^3 has covariance diag(9,4,1). A new sample is y=x+m with m=(0,0,3)^T.\nA rank-1 linear reconstruction yhat=P y must use an orthogonal projector through the origin; it is not allowed to subtract m or add an intercept.\nFind the minimum E[||y-yhat||²] over these projectors.",
+        "answer": 13.0
+      },
+      "solution_check": "Second moment E[yy^T]=diag(9,4,10); keep third axis; discarded energy9+4=13."
+    },
+    {
+      "id": "math-calc-061",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(x,y)=3x²+2xy+4y², compute ∂f/∂x at (1,2).",
+        "answer": 10
+      },
+      "after": {
+        "question": "Define z=(x1+2x2, x1-x2)^T and f(x)=3z1²+z1 z2+2z2².\nCompute the gradient with respect to x, accounting for both transformed coordinates.\nAt x=(1,-1)^T, enter the sum of the two gradient components.",
+        "answer": -12.0
+      },
+      "solution_check": "At z=(-1,2), gradient in z=(-4,7), gradient in x=(3,-15); sum=-12."
+    },
+    {
+      "id": "math-calc-062",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(x)=||Ax-b||² with A=[[1,2],[0,1]], b=(1,3)^T, compute the first coordinate of ∇f at x=(1,1)^T.",
+        "answer": 4
+      },
+      "after": {
+        "question": "For A=[[1,2],[2,-1],[1,0]], b=(1,3,2)^T and W=diag(1,2,1), minimize\nf(x)=(Ax-b)^T W(Ax-b)+x1²+3x2².\nEnter the second coordinate of the unique minimizer.",
+        "answer": -0.14736842105263157
+      },
+      "solution_check": "Solve (A^TWA+diag(1,3))x=A^TWb."
+    },
+    {
+      "id": "math-calc-063",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(x,y)=x²+3y²-4x+6y, enter the y-coordinate of the minimizer.",
+        "answer": -1
+      },
+      "after": {
+        "question": "Minimize f(x,y)=(x-3)²+2(y-1)² subject to x≥0, y≥0 and x+y≤2.\nIdentify the active constraints at the optimum rather than projecting coordinates separately.\nEnter the minimizing x.",
+        "answer": 1.6666666666666667
+      },
+      "solution_check": "Boundary x+y=2 is active; minimize (x-3)²+2(1-x)², x=5/3,y=1/3."
+    },
+    {
+      "id": "math-calc-064",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(x)=0.5 x^TAx-b^Tx, A=[[4,1],[1,3]], b=(1,2)^T, enter the first coordinate of its minimizer.",
+        "answer": 0.09090909090909091
+      },
+      "after": {
+        "question": "A=diag(2,3,4), u=(1,1,2)^T and f(t)=log det(A+t uu^T), defined near t=0.\nThe update affects all entries of the inverse through a rank-one coupling; log is natural.\nCompute f″(0).",
+        "answer": -3.361111111111111
+      },
+      "solution_check": "log det=log det A+log(1+t u^TA^-1u); u^TA^-1u=11/6."
+    },
+    {
+      "id": "math-calc-065",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(x,y)=x²+xy+y², compute the determinant of its Hessian.",
+        "answer": 3
+      },
+      "after": {
+        "question": "Let f(x,y)=log(exp(x+2y)+exp(2x-y))+0.5(x²+y²), with natural log.\nThe curvature includes both the quadratic term and the covariance of the two log-sum-exp directions.\nCompute det(∇²f(0,0)).",
+        "answer": 3.5
+      },
+      "solution_check": "H=I+(a-b)(a-b)^T/4, a-b=(-1,3); determinant1+10/4=7/2."
+    },
+    {
+      "id": "math-calc-066",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "One gradient descent step with learning rate 0.1 starts at x=3 for f(x)=2x². Enter the updated x.",
+        "answer": 1.8
+      },
+      "after": {
+        "question": "For f(x)=0.5 x^TAx-b^Tx, take A=[[4,1],[1,3]], b=(1,2)^T and x0=(0,0)^T.\nMove along the negative gradient at x0, choosing the step length that minimizes f exactly along that line.\nEnter f(x1) after this first exact-line-search step.",
+        "answer": -0.625
+      },
+      "solution_check": "g0=-b; α=(b^Tb)/(b^TAb)=5/20=1/4; f=-5/8."
+    },
+    {
+      "id": "math-calc-067",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For f(t)=log(det(tI_3)) with t>0 and natural log, compute f′(2).",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "Let A(t)=[[2+t,1],[1,3+2t]] and f(t)=trace(A(t)^(-1)).\nBoth diagonal entries change, and the off-diagonal coupling changes the inverse response.\nCompute f′(0).",
+        "answer": -0.8
+      },
+      "solution_check": "f(t)=(5+3t)/(5+7t+2t²); f′(0)=-4/5."
+    },
+    {
+      "id": "math-calc-068",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For A(t)=[[t,1],[1,2]], compute d(det A(t))/dt at t=3.",
+        "answer": 2
+      },
+      "after": {
+        "question": "A(s,t)=[[2+s,1],[1,3+t]] and f(s,t)=log det(A(s,t)), using natural log.\nThe two parameters enter different diagonal positions, but their effects on the log determinant are coupled.\nCompute ∂²f/(∂s∂t) at (s,t)=(0,0).",
+        "answer": -0.04
+      },
+      "solution_check": "D=(2+s)(3+t)-1; mixed derivative=(D·1-D_s D_t)/D²=(5-6)/25."
+    },
+    {
+      "id": "math-calc-069",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Minimize x²+2y² subject to x+y=3. Enter x.",
+        "answer": 2
+      },
+      "after": {
+        "question": "Let V(c) be the minimum of x²+2y²+3z² subject to x+y+z=c and x-y=1.\nBoth x,y,z are reoptimized whenever c changes.\nFind V′(2), the marginal optimal cost at c=2.",
+        "answer": 2.0
+      },
+      "solution_check": "Eliminate x=y+1,z=c-1-2y; y=(6c-7)/15. At c=2, z=1/3, so V′(2)=6z=2."
+    },
+    {
+      "id": "math-calc-070",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For f(x,y)=x^4+y², apply one full Newton step from (1,2). Enter the new x.",
+        "answer": 0.6666666666666666
+      },
+      "after": {
+        "question": "For f(x,y)=exp(x)+x y+y², start at (0,1).\nUse one full Newton step based on the complete Hessian, including its off-diagonal entries. Do not damp the step.\nEnter the sum of the two coordinates after the update.",
+        "answer": -1.0
+      },
+      "solution_check": "g=(2,2),H=[[1,1],[1,2]], Newton displacement=(-2,0); next=(-2,1), sum=-1."
+    },
+    {
+      "id": "math-calc-071",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For f(t)=log(det([[t,1],[1,3]])), compute f″(1), using natural log.",
+        "answer": -2.25
+      },
+      "after": {
+        "question": "For -1<t<1, A(t)=[[2+t,1],[1,2-t]]. Consider g(t)=log det A(t)+t/2.\nFind the unique maximizer in this interval by solving the stationarity equation and checking the admissible root.\nEnter the maximizing t; log is natural.",
+        "answer": 0.6457513110645907
+      },
+      "solution_check": "g′=-2t/(3-t²)+1/2=0; t²+4t-3=0, admissible t=sqrt7-2."
+    },
+    {
+      "id": "math-calc-072",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Let A(t)=diag(1+t,2+t,4+t). Compute d trace(A(t)^(-1))/dt at t=0.",
+        "answer": -1.3125
+      },
+      "after": {
+        "question": "Let x(t) minimize 0.5 x^T A(t)x-b(t)^Tx, where A(t)=[[2+t,1],[1,3]] and b(t)=(1,2+t)^T.\nThe minimizer is unique near t=0. Both the curvature and the linear term vary with the parameter.\nFind d(x1(t)+x2(t))/dt at t=0.",
+        "answer": 0.12
+      },
+      "solution_check": "x(0)=(1/5,3/5); differentiate A x=b to obtain x′=(-8/25,11/25); sum3/25."
+    },
+    {
+      "id": "math-calc-073",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Minimize 0.5 x^TAx subject to c^Tx=1, with A=diag(2,8) and c=(1,1)^T. Enter the minimum objective value.",
+        "answer": 0.8
+      },
+      "after": {
+        "question": "For λ near 1, let x(λ) minimize 0.5||Ax-b||²+0.5λ||x||² subject to x1+x2=1,\nwhere A=[[1,2],[0,1]] and b=(1,2)^T. The equality remains fixed as λ changes.\nFind dx1/dλ at λ=1.",
+        "answer": 0.125
+      },
+      "solution_check": "With x=(s,1-s), objective=0.5[(1-s)²+(s+1)²]+0.5λ[s²+(1-s)²]; s=λ/(2+2λ), derivative1/8."
+    },
+    {
+      "id": "math-calc-074",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For f(X)=trace(X^TX), use the Frobenius inner product. At X=[[1,2],[3,4]], compute the Frobenius norm squared of the gradient.",
+        "answer": 120
+      },
+      "after": {
+        "question": "For 2×2 X, define f(X)=0.5||X^TX-I||_F². Use the Frobenius inner product for the matrix gradient.\nEvaluate at X=[[1,1],[0,1]]; changes in X affect both factors of X^TX.\nEnter ||∇f(X)||_F².",
+        "answer": 28.0
+      },
+      "solution_check": "Gradient=2X(X^TX-I)=[[2,4],[2,2]], Frobenius norm²=28."
+    },
+    {
+      "id": "math-calc-075",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For f(x)=0.5 x^TAx with A=diag(2,8), gradient descent uses a constant positive step α. Convergence for every initial x holds for 0<α<c. Enter c.",
+        "answer": 0.25
+      },
+      "after": {
+        "question": "Minimize f(x)=0.5 x^TAx on the plane x1+x2=0, with A=diag(2,6,10).\nStart from any feasible point and apply projected gradient descent with the same positive step α at every iteration. Choose α to minimize the worst-case asymptotic contraction factor on the feasible plane.\nEnter that optimal contraction factor (the spectral radius on the plane), not α.",
+        "answer": 0.42857142857142855
+      },
+      "solution_check": "Restricted eigenvalues4,10; optimal α=2/14=1/7, contraction=(10-4)/(10+4)=3/7."
+    },
+    {
+      "id": "math-calc-083",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A disease has prevalence 0.01. A test has sensitivity 0.95 and specificity 0.90. Find P(disease|positive).",
+        "answer": 0.08755760368663594
+      },
+      "after": {
+        "question": "A disease has prevalence 2%. Test A has sensitivity 95% and specificity 90%; test B has sensitivity 80% and specificity 98%.\nThe test results are independent conditional on disease status. A randomly selected person tests positive on A and negative on B.\nFind the posterior probability that the person has the disease.",
+        "answer": 0.03806089743589743
+      },
+      "solution_check": "Bayes on the joint event A+,B-; conditional independence applies within each disease class."
+    },
+    {
+      "id": "math-calc-084",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Factory A makes 60% of parts with defect rate 2%; B makes 40% with defect rate 5%. A randomly chosen part is defective. Find P(it came from B).",
+        "answer": 0.625
+      },
+      "after": {
+        "question": "A supplier is chosen once: factory A with probability 0.6 or B with probability 0.4. All three inspected parts then come from that same factory.\nConditional on factory, defects are independent, with defect probabilities 0.02 for A and 0.05 for B. The first inspected part is defective and the next two are not.\nFind the posterior probability that the selected supplier was B.",
+        "answer": 0.6103168914075496
+      },
+      "solution_check": "Weight factory priors by p(1-p)², not by a single defect probability."
+    },
+    {
+      "id": "math-calc-085",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Five distinct books are arranged uniformly at random in a row. Find P(two specified books are adjacent).",
+        "answer": 0.4
+      },
+      "after": {
+        "question": "Eight distinct books A,B,C,D,E,F,G,H are arranged uniformly at random.\nYou are told that C and D are adjacent, in either order. Among arrangements satisfying that information, ask whether A and B are separated by at least one book.\nFind this conditional probability.",
+        "answer": 0.7142857142857143
+      },
+      "solution_check": "Condition on the CD block; enumerate admissible permutations or use 1-2/7=5/7."
+    },
+    {
+      "id": "math-calc-086",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A uniformly random permutation of 4 distinct objects is chosen. Find P(no object stays in its original position).",
+        "answer": 0.375
+      },
+      "after": {
+        "question": "Six labeled letters are assigned uniformly at random to six labeled envelopes, one letter per envelope.\nIt is known that letter 1 is in the wrong envelope. The assignments of the other letters are not independent after conditioning.\nFind the probability that all six letters are in wrong envelopes.",
+        "answer": 0.44166666666666665
+      },
+      "solution_check": "Derangements !6=265; conditional sample size=5·5!=600; probability53/120."
+    },
+    {
+      "id": "math-calc-087",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Choose a committee of 4 uniformly from 6 women and 5 men. Find P(exactly 2 women).",
+        "answer": 0.45454545454545453
+      },
+      "after": {
+        "question": "A committee of four is chosen uniformly from five women and five men. One particular woman W and one particular man M are designated in advance.\nYou learn that at least one of W or M is on the committee.\nFind the conditional probability that the committee has two women and two men.",
+        "answer": 0.45714285714285713
+      },
+      "solution_check": "Count the union of inclusion events; numerator100-C(4,2)²=64, denominator210-C(8,4)=140."
+    },
+    {
+      "id": "math-calc-088",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A fair coin is tossed until two consecutive heads first appear. Find P(the stopping time is exactly 4).",
+        "answer": 0.125
+      },
+      "after": {
+        "question": "A fair coin is tossed independently until two consecutive heads first appear; T includes both heads.\nYou are told that T>4, so the first four tosses contain no HH.\nFind P(T=6 | T>4); account for the possible last toss of the four-toss prefix.",
+        "answer": 0.15625
+      },
+      "solution_check": "Of 8 admissible four-toss prefixes,5 end in T; these require tosses5,6=HH. Probability5/32."
+    },
+    {
+      "id": "math-calc-089",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A bag starts with 2 red and 1 blue ball. Twice, draw a ball uniformly, return it and add one extra ball of the same color. Find P(both draws are red).",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "An urn starts with two red and one blue ball. After each draw, return the drawn ball and add one extra ball of that color.\nPerform three draws. You are told that exactly two of these three draws were red.\nFind the probability that both of the next two draws are red.",
+        "answer": 0.47619047619047616
+      },
+      "solution_check": "Counts after observing any such sequence are4 red,2 blue; predictive probability(4/6)(5/7)=10/21."
+    },
+    {
+      "id": "math-calc-090",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Choose uniformly one of three coins with head probabilities 0.2,0.5,0.8, then toss it twice independently conditional on that coin. Given two heads, find P(the coin has head probability 0.8).",
+        "answer": 0.6881720430107526
+      },
+      "after": {
+        "question": "A coin is selected uniformly from three coins with head probabilities 0.2,0.5,0.8 and is then reused.\nIts first three tosses are H,H,T, conditionally independent given the coin.\nFind the predictive probability that its next two tosses have different outcomes; average over the posterior coin identity.",
+        "answer": 0.3989473684210526
+      },
+      "solution_check": "Posterior weights proportional to p²(1-p); predictive probability is posterior mean of2p(1-p)."
+    },
+    {
+      "id": "math-calc-091",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X~Binomial(10,0.3). Find P(X=2).",
+        "answer": 0.23347444049999988
+      },
+      "after": {
+        "question": "X is the number of failed components among 12 independent components, each failing with probability 0.2.\nThe system report only reveals that at least two components failed.\nFind P(X=3 | X≥2), using the conditional distribution rather than the unconditional mass.",
+        "answer": 0.32577024413150396
+      },
+      "solution_check": "Binomial mass divided by 1-P0-P1."
+    },
+    {
+      "id": "math-calc-092",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X~Poisson(3). Find P(X≥2).",
+        "answer": 0.8008517265285442
+      },
+      "after": {
+        "question": "Independent counts X~Poisson(2) and Y~Poisson(3) are observed only through their total.\nThe report states that X+Y=4. You need the chance that each source contributed at least one event.\nFind P(X≥1 and Y≥1 | X+Y=4).",
+        "answer": 0.8448
+      },
+      "solution_check": "Given total4, X~Binomial(4,2/5); remove endpoints0,4."
+    },
+    {
+      "id": "math-calc-093",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X is the number of independent Bernoulli(0.2) trials up to and including the first success. Find P(X>4).",
+        "answer": 0.4096000000000001
+      },
+      "after": {
+        "question": "A trial succeeds with probability 0.25, independently across trials. T counts trials up to and including the first success.\nYou are told that T is an even integer, with no upper limit imposed.\nFind E[T | T is even].",
+        "answer": 4.571428571428571
+      },
+      "solution_check": "Conditional T/2 is geometric with ratio(3/4)²; mean T=2/(1-9/16)=32/7."
+    },
+    {
+      "id": "math-calc-094",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X~Uniform(2,8). Find Var(X).",
+        "answer": 3
+      },
+      "after": {
+        "question": "X is uniform on [0,4]. A sensor clips readings at 3, returning Y=min(X,3).\nThe distribution of Y has a point mass at its upper limit, so treating it as uniform on [0,3] is incorrect.\nFind Var(Y).",
+        "answer": 0.984375
+      },
+      "solution_check": "E[Y]=9/8+3/4=15/8; E[Y²]=9/4+9/4=9/2; variance63/64."
+    },
+    {
+      "id": "math-calc-095",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X is exponential with rate 0.5. Find P(X>6|X>2).",
+        "answer": 0.1353352832366127
+      },
+      "after": {
+        "question": "A component lifetime X is exponential with rate 0.5 per hour. A warranty pays the remaining lifetime beyond hour 2, capped at three extra hours: Y=min(max(X-2,0),3).\nThere is no payout if the component fails by hour 2.\nFind E[Y], including zero-payout cases.",
+        "answer": 0.5715888850950871
+      },
+      "solution_check": "Tail integration: E Y=∫0^3 P(X>2+y)dy=2e^-1(1-e^-1.5)."
+    },
+    {
+      "id": "math-calc-096",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X has density f(x)=c x² on 0≤x≤2, zero elsewhere. Find c.",
+        "answer": 0.375
+      },
+      "after": {
+        "question": "A continuous X has density f(x)=c x(1-x) on 0<x<1 and zero elsewhere.\nChoose c to normalize the density. A record is retained only when X>1/2.\nFind E[X | X>1/2] under the normalized, truncated law.",
+        "answer": 0.6875
+      },
+      "solution_check": "c=6; conditional first moment integral1/2..1 6x²(1-x)dx divided by1/2=11/16."
+    },
+    {
+      "id": "math-calc-097",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~Gamma(shape=3, rate=2). Find E[X²].",
+        "answer": 3
+      },
+      "after": {
+        "question": "A Poisson process of rate 4 per hour labels each arrival red with probability 0.25 and blue otherwise, independently of other arrivals.\nDuring one hour you observe exactly two red arrivals and at least one blue arrival.\nFind the conditional expected total number of arrivals in that hour.",
+        "answer": 5.1571870894737675
+      },
+      "solution_check": "Independent thinning gives R~Pois1,B~Pois3; E[N|R=2,B≥1]=2+3/(1-e^-3)."
+    },
+    {
+      "id": "math-calc-098",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~Beta(2,3). Find P(X<0.5).",
+        "answer": 0.6875
+      },
+      "after": {
+        "question": "A latent probability P has Beta(2,3) density. Conditional on P=p, four Bernoulli trials are independent with success probability p.\nYou observe exactly three successes, without observing P.\nFind the posterior probability P(P>1/2 | three successes).",
+        "answer": 0.63671875
+      },
+      "solution_check": "Posterior Beta(5,4); upper tail at1/2=P(Binomial(8,1/2)≤4)=163/256."
+    },
+    {
+      "id": "math-calc-099",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X has density f(x)=2x on [0,1]. Find the median.",
+        "answer": 0.7071067811865475
+      },
+      "after": {
+        "question": "An independent biased coin has P(H)=2/3. Toss until the pattern HTH first appears in three consecutive tosses.\nOverlaps are allowed: an unsuccessful partial match can leave a suffix that starts a new match.\nFind the expected number of tosses, including the final H.",
+        "answer": 8.25
+      },
+      "solution_check": "Pattern automaton with states empty,H,HT and absorbing HTH; solve expected hitting-time equations."
+    },
+    {
+      "id": "math-calc-100",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are independent exponential random variables with rates 2 and 3. Find P(X<Y).",
+        "answer": 0.4
+      },
+      "after": {
+        "question": "Independent exponential clocks X,Y,Z have rates 1,2,3 respectively.\nYou are told that clock X rings first. Let G be the additional waiting time from the first ring until the second ring.\nFind E[G² | X is first]; this is not the second moment of the absolute second-ring time.",
+        "answer": 0.08
+      },
+      "solution_check": "After X rings, Y and Z retain independent exponential residuals; G~Exp(5), E G²=2/25."
+    },
+    {
+      "id": "math-calc-101",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X_1,...,X_4 are independent Uniform(0,1). Find E[max_i X_i].",
+        "answer": 0.8
+      },
+      "after": {
+        "question": "Let X1,...,X4 be independent Uniform(0,1), with minimum m and maximum M.\nYou are told that all four observations span less than half the unit interval, so M-m<1/2.\nFind E[M-m | M-m<1/2].",
+        "answer": 0.36
+      },
+      "solution_check": "Range density12r²(1-r); integral to1/2 is5/16, first moment integral is9/80; conditional mean9/25."
+    },
+    {
+      "id": "math-calc-102",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~Poisson(2), Y~Poisson(3), independently. Find P(X=2|X+Y=5).",
+        "answer": 0.3456
+      },
+      "after": {
+        "question": "X and Y are independent Poisson variables with rates 2 and 3. You observe X+Y=5 and also learn that X is even.\nThe total alone would give a binomial allocation, but the parity information changes its normalization.\nFind E[X | X+Y=5, X even].",
+        "answer": 1.9961612284069097
+      },
+      "solution_check": "Use Binomial(5,2/5) masses at0,2,4, then normalize and take the mean."
+    },
+    {
+      "id": "math-calc-103",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~N(0,1). Find E[X^6].",
+        "answer": 15
+      },
+      "after": {
+        "question": "Z~N(0,1), with variance 1. Define Y=(Z²-1)².\nY is a nonlinear function with nonzero mean, so its second moment is not its variance.\nCompute Var(Y).",
+        "answer": 56.0
+      },
+      "solution_check": "E Y=2; E Y²=E[Z8-4Z6+6Z4-4Z2+1]=105-60+18-4+1=60; variance56."
+    },
+    {
+      "id": "math-calc-104",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~Gamma(shape=2, rate=3). Find E[exp(-2X)].",
+        "answer": 0.36
+      },
+      "after": {
+        "question": "A rate Λ has Gamma(shape=2, rate=3) distribution. Given Λ=λ, a waiting time T is exponential with rate λ.\nYou learn that no event has occurred by time 2. The latent rate for the same process is retained rather than redrawn.\nFind P(T>5 | T>2) after integrating out Λ.",
+        "answer": 0.390625
+      },
+      "solution_check": "Survival mixture S(t)=(3/(3+t))²; S5/S2=(5/8)²=25/64."
+    },
+    {
+      "id": "math-calc-105",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are independent Uniform(0,1). Find P(XY≤0.25), using natural log as needed.",
+        "answer": 0.5965735902799727
+      },
+      "after": {
+        "question": "X,Y are independent Uniform(0,1). You only retain pairs for which X+Y>1.\nWithin this retained region, ask whether the product XY is at most 1/4.\nFind P(XY≤1/4 | X+Y>1); the curved boundary and triangular conditioning region must both be respected.",
+        "answer": 0.1931471805599453
+      },
+      "solution_check": "Area above x+y=1 but below xy=1/4 is (ln2)/2-1/4; divide by1/2 gives ln2-1/2."
+    },
+    {
+      "id": "math-calc-106",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "E[X]=2 and Var(X)=3. Find E[(X+1)²].",
+        "answer": 12
+      },
+      "after": {
+        "question": "A random batch size N has mean 4 and variance 3. Given N, independent item errors E_i have mean 2 and variance 5, independently of N.\nLet S=Σ_(i=1)^N E_i, with S=0 if N=0. A fixed calibration subtracts 2N, giving R=S-2N.\nFind Cov(S,R).",
+        "answer": 20.0
+      },
+      "solution_check": "R has conditional mean0, Cov(S,R|N)=5N; total covariance=5E N=20."
+    },
+    {
+      "id": "math-calc-107",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Var(X)=4, Var(Y)=9, Cov(X,Y)=2. Find Var(2X-Y).",
+        "answer": 17
+      },
+      "after": {
+        "question": "X,Y have variances 4,9 and covariance 2. Define U=2X-Y and V=X+Y.\nA new estimator R=U-aV is chosen to have zero covariance with V.\nFind Var(R) at that choice of a; the means of X,Y do not affect the answer.",
+        "answer": 16.941176470588236
+      },
+      "solution_check": "Var U=17,Var V=17,Cov(U,V)=8+4-2-9=1; residual variance17-1/17=288/17."
+    },
+    {
+      "id": "math-calc-108",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X,Y are independent with means 2,3 and variances 1,4. Find E[XY].",
+        "answer": 6
+      },
+      "after": {
+        "question": "X,Y are independent, with E[X]=2, Var(X)=1, E[Y]=3 and Var(Y)=4.\nThe product is centered only in X: Z=(X-2)Y. It shares the variable Y with W=X+Y.\nFind E[ZW]; independence of Z and W must not be assumed.",
+        "answer": 3.0
+      },
+      "solution_check": "Expand E[(X-2)XY]+E[(X-2)Y²]=Var(X)E[Y]=3."
+    },
+    {
+      "id": "math-calc-109",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X,Y have standard deviations 2,3 and correlation -0.5. Find Cov(X,Y).",
+        "answer": -3
+      },
+      "after": {
+        "question": "Three measurement errors have covariance Σ=[[4,1,0],[1,3,1],[0,1,2]].\nThey are combined as E=w1E1+w2E2+w3E3 with weights summing to 1; negative weights are allowed.\nFind the smallest possible Var(E).",
+        "answer": 1.2857142857142858
+      },
+      "solution_check": "Minimum variance unbiased combination:1/(1^TΣ^-1 1)."
+    },
+    {
+      "id": "math-calc-110",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X~Uniform(0,1), and Y|X=x is Bernoulli(x). Find E[Y].",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "A latent P is Uniform(0,1). Conditional on P, Y1,Y2,Y3 are independent Bernoulli(P).\nThey are not independent after the latent P is integrated out. Let S=Y1+Y2+Y3.\nFind Var(S).",
+        "answer": 1.25
+      },
+      "solution_check": "Total variance=3E[P(1-P)]+9Var(P)=1/2+3/4=5/4."
+    },
+    {
+      "id": "math-calc-111",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "X~Uniform(0,1), and Y|X=x is Poisson(2x). Find Var(Y).",
+        "answer": 1.3333333333333333
+      },
+      "after": {
+        "question": "X is Uniform(0,1), and conditional on X=x, Y is Poisson(2x).\nChoose constants a,b to minimize E[(Y-a-bX)²] over all affine predictors of Y.\nFind the minimum mean-squared prediction error, including the irreducible conditional noise.",
+        "answer": 1.0
+      },
+      "solution_check": "Conditional mean is exactly2X, so optimum a=0,b=2; MSE=E Var(Y|X)=E2X=1."
+    },
+    {
+      "id": "math-calc-112",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y have joint density 2 on 0<x<y<1, zero elsewhere. Find E[X].",
+        "answer": 0.3333333333333333
+      },
+      "after": {
+        "question": "X,Y have joint density f(x,y)=c y on 0<x<y<1, zero elsewhere.\nNormalize the joint law. Let R=X/Y and S=Y²; transforming variables changes the density as well as the support.\nFind Cov(R,S).",
+        "answer": 0.0
+      },
+      "solution_check": "c=3. Under x=ry, Jacobian y, joint density3y² on0<r,y<1; R independent of Y and hence S."
+    },
+    {
+      "id": "math-calc-113",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y have joint density 2 on 0<x<y<1, zero elsewhere. Find Cov(X,Y).",
+        "answer": 0.027777777777777776
+      },
+      "after": {
+        "question": "X,Y have joint density 2 on the triangle 0<x<y<1. Define R=Y-X and S=X+2Y.\nBoth the shared coordinates and the nonrectangular support contribute to dependence between R and S.\nFind Corr(R,S), computing the required moments under the joint density.",
+        "answer": 0.1889822365046136
+      },
+      "solution_check": "Var X=Var Y=1/18,Cov(X,Y)=1/36. Var R=1/18,Var S=7/18,Cov(R,S)=1/36; correlation=1/(2sqrt7)."
+    },
+    {
+      "id": "math-calc-114",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are jointly normal with means 1,2, variances 4,9 and covariance 3. Find E[Y|X=3].",
+        "answer": 3.5
+      },
+      "after": {
+        "question": "(X,Y,Z) is jointly normal with mean (1,2,-1) and covariance [[4,1,2],[1,3,1],[2,1,5]].\nYou observe the exact linear combination X+Y=5 rather than either coordinate separately.\nFind E[Z² | X+Y=5], accounting for both conditional mean and conditional variance.",
+        "answer": 4.111111111111111
+      },
+      "solution_check": "Condition on W=X+Y: mean Z=-1+3·2/9=-1/3, variance5-9/9=4; second moment37/9."
+    },
+    {
+      "id": "math-calc-115",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are jointly normal with variances 4,9 and covariance 3. Find Var(Y|X).",
+        "answer": 6.75
+      },
+      "after": {
+        "question": "A zero-mean jointly normal vector (X,Y,Z) has covariance [[4,1,2],[1,3,1],[2,1,5]].\nBoth Y and Z are observed exactly. Correlations between the two observed coordinates affect how much uncertainty remains.\nFind Var(X | Y,Z).",
+        "answer": 3.0714285714285716
+      },
+      "solution_check": "Conditional variance is Schur complement4-(1,2)[[3,1],[1,5]]^-1(1,2)^T."
+    },
+    {
+      "id": "math-calc-116",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X~N(0,4). Find Var(X²).",
+        "answer": 32
+      },
+      "after": {
+        "question": "X~N(1, variance=4). Define Y=X²-2X and Z=X-1.\nYou can subtract an affine function a+bZ from Y to minimize the mean-squared residual.\nFind the minimum E[(Y-a-bZ)²] over a,b.",
+        "answer": 32.0
+      },
+      "solution_check": "Y=Z²-1 with Z~N(0,4); optimal a=3,b=0 by odd moments; residual variance=2·4²=32."
+    },
+    {
+      "id": "math-calc-117",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are independent with means 2,3 and variances 1,4. Find Var(XY).",
+        "answer": 29
+      },
+      "after": {
+        "question": "X,Y are independent with means 2,3 and variances 1,4. Define U=XY and V=X+Y.\nChoose a to minimize Var(U-aV); centering is implicit in the variance, so no intercept is needed.\nEnter this minimum variance.",
+        "answer": 4.8
+      },
+      "solution_check": "Var U=29,Var V=5,Cov(U,V)=3·1+2·4=11; residual29-121/5=24/5."
+    },
+    {
+      "id": "math-calc-118",
+      "difficulty": "advanced",
+      "before": {
+        "question": "N~Poisson(3). Given N, let S be the sum of N independent exponential(rate=2) variables, independent of N; S=0 if N=0. Find Var(S).",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "A Poisson number N~Poisson(3) of independent claims arrives. Each claim amount is exponential with rate 2 and is independent of N.\nLet S be total claim amount, taking S=0 when N=0. A contract pays (S-N/2)².\nFind the expected payout conditional on at least one claim arriving.",
+        "answer": 0.789296772368442
+      },
+      "solution_check": "Given N, centered sum S-N/2 has conditional mean0 and variance N/4; divide E N/4 byP(N≥1)."
+    },
+    {
+      "id": "math-calc-119",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are independent N(0,1). Find E[X²Y²(X+Y)²].",
+        "answer": 6
+      },
+      "after": {
+        "question": "X,Y are independent N(0,1). Set U=X+Y and V=X-Y.\nFor this normal law, U and V are independent, but each has variance 2 rather than 1.\nCompute Var(U²V²).",
+        "answer": 128.0
+      },
+      "solution_check": "E U²V²=4; E U4 V4=12·12=144; variance144-16=128."
+    },
+    {
+      "id": "math-calc-120",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X,Y are independent Uniform(0,1). Find Corr(min(X,Y),max(X,Y)).",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "X,Y are independent Uniform(0,1), with m=min(X,Y) and M=max(X,Y).\nSelect the best affine predictor a+bM of m in mean-squared error, then form residual R=m-a-bM.\nFind E[R²]; conditioning on M changes both the support and the conditional variance of m.",
+        "answer": 0.041666666666666664
+      },
+      "solution_check": "m|M~Uniform(0,M); mean M/2 is affine, MSE=E M²/12=(1/2)/12=1/24."
+    },
+    {
+      "id": "math-calc-121",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A normal population has unknown mean and known variance 16. For n=25 independent observations, find the standard error of the sample mean.",
+        "answer": 0.8
+      },
+      "after": {
+        "question": "Two independent normal groups share unknown mean μ. Group A has n=8, known variance 4 and sample mean 3; group B has n=12, known variance 9 and sample mean 5.\nCombine all observations using the maximum-likelihood estimator of μ, respecting the different noise variances.\nEnter its mean-squared error; this estimator is unbiased under the model.",
+        "answer": 0.3
+      },
+      "solution_check": "Information8/4+12/9=10/3; inverse variance3/10."
+    },
+    {
+      "id": "math-calc-122",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "The sample is 2,4,6,8. Compute the unbiased sample variance (denominator n-1).",
+        "answer": 6.666666666666667
+      },
+      "after": {
+        "question": "A sample of size 5 has mean 4 and unbiased variance 2 (denominator n-1). A second, disjoint sample of size 3 has mean 8 and unbiased variance 4.\nCombine the eight observations into one sample; the difference between the group means contributes to its total variation.\nFind the combined unbiased sample variance.",
+        "answer": 6.571428571428571
+      },
+      "solution_check": "Within SS=4·2+2·4=16, overall mean5.5, between SS=5·1.5²+3·2.5²=30; divide46 by7."
+    },
+    {
+      "id": "math-calc-123",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For 20 independent Bernoulli(p) observations with 7 successes, find the maximum-likelihood estimate of p.",
+        "answer": 0.35
+      },
+      "after": {
+        "question": "A device reports only whether a Poisson(λ) count is zero; the actual positive counts are hidden.\nAmong 20 independent reporting intervals, 5 are reported as zero and 15 as positive. Assume λ>0 is shared across intervals.\nFind the maximum-likelihood estimate of λ.",
+        "answer": 1.3862943611198906
+      },
+      "solution_check": "Zero indicator probability e^-λ has MLE5/20; λhat=-log(1/4)."
+    },
+    {
+      "id": "math-calc-124",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Five independent exponential(rate=λ) observations sum to 10. Find the maximum-likelihood estimate of λ.",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "Five independent lifetimes are exponential with a common unknown rate λ. Each is observed until failure or right-censoring.\nThe observed durations are 1,2,3,4,5; failures occur at durations 1,2,4, while observations at 3 and 5 are right-censored. Censoring is noninformative.\nFind the maximum-likelihood estimate of λ using both failures and censored exposure times.",
+        "answer": 0.2
+      },
+      "solution_check": "Likelihood λ³ exp(-15λ); λhat=3/15."
+    },
+    {
+      "id": "math-calc-125",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Use a Beta(2,3) prior for Bernoulli p. Observe 8 successes and 2 failures. Find the posterior mean.",
+        "answer": 0.6666666666666666
+      },
+      "after": {
+        "question": "A Bernoulli success probability p has Beta(2,3) prior. Ten trials produce eight successes and two failures.\nFuture trials share this same latent p and are conditionally independent given p.\nFind the posterior predictive probability that the next two trials have different outcomes.",
+        "answer": 0.4166666666666667
+      },
+      "solution_check": "Posterior Beta(10,5);2E[p(1-p)]=2·10·5/(15·16)=5/12."
+    },
+    {
+      "id": "math-calc-126",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For n=100 independent Bernoulli(p) observations with p=0.25, find the Fisher information for p in the entire sample.",
+        "answer": 533.3333333333334
+      },
+      "after": {
+        "question": "Independent X_i~N(μ, variance=9), i=1,...,12, are used to estimate θ=exp(μ), with μ unknown.\nApply the Cramér–Rao bound for an estimator unbiased for θ, using the transformation derivative rather than the bound for μ itself.\nEvaluate the variance lower bound at μ=log(2).",
+        "answer": 3.0
+      },
+      "solution_check": "Information for μ=12/9; transformed bound (e^μ)²/I=4·3/4=3."
+    },
+    {
+      "id": "math-calc-127",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X_i~Uniform(0,θ), independently, n=5. The sample maximum is 8. Find the unbiased estimate of θ obtained by scaling the maximum.",
+        "answer": 9.6
+      },
+      "after": {
+        "question": "X1,...,X5 are independent Uniform(0,θ), θ>0. Estimate θ by cM, where M=max_i Xi and c is a fixed constant.\nChoose c to minimize the relative mean-squared error E[(cM-θ)²]/θ²; do not require the estimator to be unbiased.\nEnter the smallest relative mean-squared error achievable by such a scaling.",
+        "answer": 0.027777777777777776
+      },
+      "solution_check": "E M/θ=5/6, E M²/θ²=5/7; c*=7/6; min risk1-(5/6)²/(5/7)=1/36."
+    },
+    {
+      "id": "math-calc-128",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X_i~N(μ,9), independently, n=12. Find the Cramér–Rao variance lower bound for an unbiased estimate of μ.",
+        "answer": 0.75
+      },
+      "after": {
+        "question": "X1,...,X6 are independent N(μ, variance=9), with both signs of μ allowed. Let Xbar be their sample mean.\nYou need an unbiased estimator of μ² of the form T=Xbar²-c, with c fixed by unbiasedness.\nFind Var(T) at μ=2; selecting c alone does not finish the calculation.",
+        "answer": 28.5
+      },
+      "solution_check": "Var Xbar=3/2, c=3/2; Var Xbar²=2(3/2)²+4·2²·(3/2)=57/2."
+    },
+    {
+      "id": "math-calc-129",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For X_i~N(μ,σ²), independently, n=10, define S² with denominator n-1. Find E[Σ_i(X_i-Xbar)²/σ²].",
+        "answer": 9
+      },
+      "after": {
+        "question": "X1,...,X10 are independent N(μ,σ²), with μ,σ² both unknown. Let S² be the unbiased sample variance with denominator 9.\nConsider T=c S² as an estimator of σ², choosing c to minimize E[(T-σ²)²]/σ^4 over fixed c.\nEnter the optimal c; biased estimators are allowed.",
+        "answer": 0.8181818181818182
+      },
+      "solution_check": "Relative risk=c²·2/9+(c-1)², minimized at c=9/11."
+    },
+    {
+      "id": "math-calc-130",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A Poisson rate λ has Gamma(shape=2, rate=3) prior. Four independent Poisson(λ) observations sum to 10. Find the posterior mean of λ.",
+        "answer": 1.7142857142857142
+      },
+      "after": {
+        "question": "A Poisson intensity Λ has Gamma(shape=2, rate=3) prior. During independent observation windows of durations 1,2,3, the counts are 1,0,4.\nConditional on Λ, each count has mean Λ times its window duration. Future duration-2 counts use the same latent Λ.\nFind the posterior predictive variance of the count in one new duration-2 window.",
+        "answer": 1.9012345679012346
+      },
+      "solution_check": "Posterior Gamma(7,9); predictive variance2·7/9+4·7/81=154/81."
+    },
+    {
+      "id": "math-calc-131",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Observe x=4 from N(μ, variance=9), with prior μ~N(1, variance=4). Find the posterior mean.",
+        "answer": 1.9230769230769231
+      },
+      "after": {
+        "question": "A shared mean μ has N(1, variance=4) prior. Conditional on μ, observations X1,X2 are independent N(μ, variance=9).\nYou observe X1=4 and X2=2. A future observation X3 is conditionally independent with the same variance 9.\nFind E[(X3-μ_post)² | X1,X2], where μ_post is the posterior mean, so uncertainty in μ must be retained.",
+        "answer": 11.117647058823529
+      },
+      "solution_check": "Posterior variance=(1/4+2/9)^-1=36/17; predictive centered second moment9+36/17."
+    },
+    {
+      "id": "math-calc-132",
+      "difficulty": "advanced",
+      "before": {
+        "question": "Observe x=4 from N(μ, variance=9), with prior μ~N(1, variance=4). Find the posterior variance.",
+        "answer": 2.769230769230769
+      },
+      "after": {
+        "question": "A latent probability p is known to be either 0.25 or 0.75, with prior probabilities 0.6 and 0.4.\nFour conditionally independent Bernoulli(p) trials give exactly three successes. Two future trials share the same p.\nFind the posterior covariance between the indicators of success in those future trials.",
+        "answer": 0.030612244897959183
+      },
+      "solution_check": "Posterior odds high/low=(.4/.6)·9=6; covariance of predictive indicators=Var(p|data)=(6/7)(1/7)(1/2)²=3/98."
+    },
+    {
+      "id": "math-calc-133",
+      "difficulty": "advanced",
+      "before": {
+        "question": "X_1,...,X_5~Exponential(rate=λ), independently, with sum 10. Find the unbiased estimate of λ of the form c/ΣX_i.",
+        "answer": 0.4
+      },
+      "after": {
+        "question": "Five independent exponential(rate=λ) lifetimes have sum S; their common rate λ is unknown. Consider estimators T=c/S.\nChoose c to minimize E[(T-λ)²]/λ², allowing bias. Use the sampling distribution of S, not just its observed value.\nEnter this optimal c.",
+        "answer": 3.0
+      },
+      "solution_check": "S~Gamma(5,λ); E1/S=λ/4, E1/S²=λ²/12; minimizer c=(1/4)/(1/12)=3."
+    },
+    {
+      "id": "math-calc-134",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For n independent N(0,θ) observations, θ>0 denotes variance. With n=8 and Σx_i²=20, find the maximum-likelihood estimate of θ.",
+        "answer": 2.5
+      },
+      "after": {
+        "question": "Eight independent observations come from N(0, variance=θ), θ>0, and their sum of squares is 20.\nTo test H0: θ=1 against unrestricted θ>0, form the likelihood ratio Λ=sup_H0 L / sup_θ>0 L.\nCompute -2 log Λ, using natural logarithms and the variance MLE under the alternative.",
+        "answer": 4.669674145006759
+      },
+      "solution_check": "θhat=20/8=2.5; -2logΛ=S-n-n log(S/n)=12-8log2.5."
+    },
+    {
+      "id": "math-calc-135",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A Bernoulli p has Beta(3,4) posterior. Find the posterior predictive probability that the next two trials are both successes (conditionally independent given p).",
+        "answer": 0.21428571428571427
+      },
+      "after": {
+        "question": "A Bernoulli probability p has posterior Beta(3,4). In a future batch of four trials, p is drawn once from that posterior and shared by all four trials.\nConditional on p, the trials are independent. Let K be the number of successes.\nFind P(K≥2 | current data); replacing p by its posterior mean gives a different answer.",
+        "answer": 0.5476190476190477
+      },
+      "solution_check": "Beta-binomial predictive: P0=(4)_4/(7)_4=1/6; P1=4·3·(4)_3/(7)_4=2/7; tail=23/42."
+    },
+    {
+      "id": "math-calc-136",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "For n=100 independent observations from a population with known standard deviation 15, compute the half-width of a two-sided normal 95% confidence interval for the mean. Use z=1.96.",
+        "answer": 2.94
+      },
+      "after": {
+        "question": "You plan a two-sided normal 95% confidence interval for μ1-μ2 from independent groups with known standard deviations 3 and 4.\nThe design requires n2=2n1, both integers, and interval half-width at most 1. Use z=1.96 with no finite-population correction.\nFind the smallest total sample size n1+n2 satisfying the requirement.",
+        "answer": 198.0
+      },
+      "solution_check": "Half-width²=1.96²·17/n1≤1; n1=66,n2=132,total198."
+    },
+    {
+      "id": "math-calc-137",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Under H0: μ=10, a normal population has known σ=4, n=16, and sample mean 12. Compute the z statistic.",
+        "answer": 2
+      },
+      "after": {
+        "question": "Two independent normal samples have n1=10,n2=14, means 8 and 6, and unbiased variances 4 and 9.\nAssume a shared unknown population variance and use the pooled-variance two-sample t statistic for H0: μ1-μ2=1.\nEnter the statistic, with the numerator oriented as (Xbar1-Xbar2)-1.",
+        "answer": 0.9158493087986774
+      },
+      "solution_check": "Pooled variance153/22; numerator1; divide by sqrt(sp²(1/10+1/14))."
+    },
+    {
+      "id": "math-calc-138",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A 2×2 contingency table has observed counts [[30,20],[10,40]]. Compute Pearson’s chi-square statistic for independence, with no continuity correction.",
+        "answer": 16.666666666666668
+      },
+      "after": {
+        "question": "A 2×3 contingency table has observed counts [[12,18,30],[18,12,10]].\nFirst fit independence with expected counts from the row and column margins; no continuity correction is used.\nCompute Pearson’s chi-square statistic using all six cells.",
+        "answer": 8.75
+      },
+      "solution_check": "Rows60,40; columns30,30,40; expectations18,18,24,12,12,16; statistic=2+1.5+3+2.25=8.75."
+    },
+    {
+      "id": "math-calc-139",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "Simple linear regression has centered sums Sxx=20 and Sxy=30. Find the fitted slope.",
+        "answer": 1.5
+      },
+      "after": {
+        "question": "For a regression with intercept and two predictors, the centered predictor cross-product matrix is [[10,6],[6,8]], and centered predictor-response cross-products are (14,12)^T.\nThe sample means are xbar=(1,2), ybar=3. Fit both slopes jointly and recover the intercept.\nEnter the fitted response at x=(2,0).",
+        "answer": 2.272727272727273
+      },
+      "solution_check": "Centered slopes=(10/11,9/11), prediction3+10/11-18/11=25/11."
+    },
+    {
+      "id": "math-calc-140",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A regression with intercept and 2 predictors has n=30 and residual sum of squares 81. Find the unbiased residual variance estimate.",
+        "answer": 3
+      },
+      "after": {
+        "question": "A linear model has intercept and two predictors, n=18, RSS=45, and inverse centered predictor cross-product matrix [[0.2,-0.1],[-0.1,0.3]].\nA coefficient contrast is L=β1-2β2. Estimate its standard error using the residual degrees of freedom and the covariance between slope estimates.\nEnter this standard error.",
+        "answer": 2.32379000772445
+      },
+      "solution_check": "s²=45/15=3; contrast variance=3·(.2+4·.3+ .4)=5.4."
+    },
+    {
+      "id": "math-calc-141",
+      "difficulty": "intermediate",
+      "before": {
+        "question": "A two-state Markov chain has transition matrix [[0.8,0.2],[0.3,0.7]], rows=current state, columns=next state. Find the stationary probability of state 1 (the first state).",
+        "answer": 0.6
+      },
+      "after": {
+        "question": "A Markov chain on states A,B,C has transition rows [[0.5,0.5,0],[0.25,0.5,0.25],[0,0.5,0.5]].\nThe chain has run long enough to be stationary. An observer reports only that the current state is not B.\nFind the conditional probability that the next state is A.",
+        "answer": 0.25
+      },
+      "solution_check": "Stationary distribution(1/4,1/2,1/4); conditional current A,C equally likely; next A probability(1/2)(1/2)=1/4."
+    },
+    {
+      "id": "math-calc-142",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For a Poisson process of rate 2 per hour, find the probability of no arrivals in 1.5 hours.",
+        "answer": 0.049787068367863944
+      },
+      "after": {
+        "question": "A homogeneous Poisson process has rate 2 per hour. You are told that exactly three arrivals occurred in the time interval (0,2).\nLet T1<T2<T3 be their ordered arrival times, measured from 0. The report does not reveal their locations within the interval.\nFind E[(T3-T1)² | N(2)=3], in squared hours.",
+        "answer": 1.2
+      },
+      "solution_check": "Conditional times are3 Uniform(0,2) order statistics; unit-range density6r(1-r), E range²=3/10; scale by4 gives6/5."
+    },
+    {
+      "id": "math-calc-143",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A two-state Markov chain has transition matrix [[0.8,0.2],[0.3,0.7]]. Starting in state 1, find P(state 1 after two steps).",
+        "answer": 0.7
+      },
+      "after": {
+        "question": "A Markov chain on A,B,C has transition rows [[0.5,0.5,0],[0.25,0.5,0.25],[0,0.5,0.5]].\nStart in A, stop on the first visit to C, and count the transition entering C. Self-loops count as steps.\nFind the variance of this stopping time; its expected value alone is not the requested answer.",
+        "answer": 40.0
+      },
+      "solution_check": "(I-Q)m=1 gives m=[Fraction(8, 1), Fraction(6, 1)]; (I-Q)s=1+2Qm gives s=[Fraction(104, 1), Fraction(74, 1)]; variance at A=40."
+    },
+    {
+      "id": "math-calc-144",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For independent observations with mean μ=2 and variance 9, use the delta method to approximate Var(log(Xbar)) at sample size n=100. Use natural log and the first-order approximation.",
+        "answer": 0.0225
+      },
+      "after": {
+        "question": "Independent pairs (Xi,Yi) share means (2,4), variances (1,9), and covariance 1. Their fourth moments are finite.\nFor n=100, estimate θ=E[X]/E[Y] using R=Xbar/Ybar. Use the first-order multivariate delta approximation, retaining the covariance term.\nFind the approximate Var(R).",
+        "answer": 0.00140625
+      },
+      "solution_check": "Gradient(1/4,-1/8); variance per pair1/16+9/64-1/16=9/64; divide100."
+    },
+    {
+      "id": "math-calc-145",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For independent Bernoulli(0.4) observations, use the CLT with NO continuity correction to approximate P(Xbar≤0.5) for n=96. Use Φ(2)=0.977250.",
+        "answer": 0.97725
+      },
+      "after": {
+        "question": "Independent X1,...,Xn are exponential with rate 2. Let Xbar be the sample mean and Sn²=(1/n)Σ_i(Xi-Xbar)² use denominator n.\nConsider Rn=Sn²/Xbar², which estimates the squared coefficient of variation. Both numerator and denominator are random and correlated.\nFind the variance of the limiting normal law of √n(Rn-1); use the joint CLT and delta method.",
+        "answer": 4.0
+      },
+      "solution_check": "For Exp2, central moments μ2=1/4,μ3=1/4,μ4=9/16; gradient at(mean,variance)=(−4,4), covariance[[1/4,1/4],[1/4,1/2]]; variance4."
+    },
+    {
+      "id": "math-calc-146",
+      "difficulty": "advanced",
+      "before": {
+        "question": "In simple linear regression with intercept, n=12, Sxx=20 and residual sum of squares 50. Find the estimated standard error of the slope.",
+        "answer": 0.5
+      },
+      "after": {
+        "question": "An ordinary least-squares model with an intercept has n=12, RSS=30 and leverage h_i=0.4 for a particular observation.\nIts full-model residual is e_i=2. Delete this observation and refit the model; there are p=3 fitted coefficients including the intercept.\nCompute the externally studentized residual e_i / sqrt(s_(-i)²(1-h_i)), using the deleted-fit variance estimate.",
+        "answer": 1.511857892036909
+      },
+      "solution_check": "Deleted RSS=RSS-e_i²/(1-h_i)=70/3; df=8, deleted s²=35/12; statistic4/sqrt7."
+    },
+    {
+      "id": "math-calc-147",
+      "difficulty": "advanced",
+      "before": {
+        "question": "An intercept-only normal model has RSS=100; adding 2 predictors gives RSS=60 at n=23. Compute the nested-model F statistic.",
+        "answer": 6.666666666666667
+      },
+      "after": {
+        "question": "A full normal linear model with n=24 observations and p=5 fitted coefficients has RSS=57. A restricted model imposes two independent linear restrictions and has RSS=81.\nA partial R² measures the fraction of the restricted model’s residual sum of squares explained by relaxing those restrictions.\nFind the ratio of the nested-model F statistic to this partial R².",
+        "answer": 13.5
+      },
+      "solution_check": "F=((81-57)/2)/(57/19)=4; partial R²=24/81=8/27; ratio=27/2."
+    },
+    {
+      "id": "math-calc-148",
+      "difficulty": "advanced",
+      "before": {
+        "question": "A fair random walk on {0,1,...,10} starts at 3 and is absorbed at 0 or 10. Find the expected number of steps until absorption.",
+        "answer": 21
+      },
+      "after": {
+        "question": "A gambler starts with capital 2 and stops on reaching 0 or 6. Each step increases capital by 1 with probability 2/3 and decreases it by 1 with probability 1/3, independently.\nYou are told that the gambler eventually reached 6, so the stopping-time distribution must be conditioned on that event.\nFind the expected number of steps to absorption given success.",
+        "answer": 8.571428571428571
+      },
+      "solution_check": "Solve ruin success probabilities h. For g_i=E_i[T·1_success], (I-Q)g=h; conditional mean=g2/h2."
+    },
+    {
+      "id": "math-calc-149",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For the stationary AR(1) process X_t=0.6 X_(t-1)+ε_t, innovations are independent with mean 0 and variance 4. Find Cov(X_t,X_(t-2)).",
+        "answer": 2.25
+      },
+      "after": {
+        "question": "A zero-mean stationary AR(1) process satisfies Xt=0.6 X_(t-1)+εt, with independent innovations of variance 4.\nEstimate its mean by M_n=(X1+...+Xn)/n; correlated observations are not equivalent to n independent samples.\nFind lim_(n→∞) n Var(M_n), including all autocovariance lags.",
+        "answer": 25.0
+      },
+      "solution_check": "γ0=4/(1-.6²)=25/4; long-run varianceγ0(1+.6)/(1-.6)=25."
+    },
+    {
+      "id": "math-calc-150",
+      "difficulty": "advanced",
+      "before": {
+        "question": "For independent X_i~N(0,1), define T_n=√n[(1/n)Σ_i X_i²-1]. Find the variance of its limiting normal distribution as n→∞.",
+        "answer": 2
+      },
+      "after": {
+        "question": "Independent Xi~N(μ, variance=σ²), with both parameters unknown, have sample mean Xbar and MLE variance Vn=(1/n)Σ_i(Xi-Xbar)².\nDefine Rn=Xbar²/Vn. Evaluate at μ=1, σ²=2, so the population ratio is 1/2.\nFind the variance of the limiting normal law of √n(Rn-1/2), retaining uncertainty in both estimators.",
+        "answer": 2.5
+      },
+      "solution_check": "Asymptotic covariance of(mean,variance)=diag(2,8); gradient(1,-1/4); variance2+8/16=5/2."
+    }
+  ],
+  "validation_scope": "Every revised item has a calculation rationale recorded here. Automated independent checks exercise selected matrix, combinatorial, integration, statistical and stochastic-process keys; numeric/UI/export tests cover all records. No external examiner or formal proof is claimed."
+}

@@ -1,9 +1,11 @@
 import { checkCommand } from './command-checker.mjs?v=20261206-3';
 import { highlightCode } from './syntax-highlight.mjs?v=20261205-2';
+import { checkNumericAnswer } from './numeric-checker.mjs?v=20261206-1';
+import { renderMathPrompt } from './math-prompt.mjs?v=20261206-1';
 
 const $ = id => document.getElementById(id);
 const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
-const ENABLED_TOPIC_IDS = new Set(['docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git']);
+const ENABLED_TOPIC_IDS = new Set(['docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git', 'freertos', 'math']);
 let activeTopic = null;
 
 function createTheoryQuestion(question) {
@@ -16,7 +18,11 @@ function createTheoryQuestion(question) {
     input.id = question.id;
     input.className = 'theory-answer';
     input.rows = question.kind === 'code_writing' ? 16 : 4;
-    input.placeholder = question.kind === 'code_writing' ? (question.language === 'sql' ? 'Write your SQL query here…' : 'Write complete files here, with a filename before each file…') : 'Write your answer here…';
+    input.placeholder = question.kind === 'code_writing'
+        ? (question.language === 'sql' ? 'Write your SQL query here…'
+            : question.language === 'c' ? 'Write your C code and explain your reasoning…'
+                : 'Write complete files here, with a filename before each file…')
+        : 'Write your answer here…';
     input.autocomplete = 'off';
     item.append(prompt);
     if (question.kind === 'code_reading' || (question.kind === 'code_writing' && question.code)) {
@@ -76,16 +82,17 @@ function createMultipleChoiceQuestion(question) {
     return item;
 }
 
-function createCommandQuestion(question) {
+function createCommandQuestion(question, numeric = false) {
     const item = document.createElement('li');
-    item.className = 'command-question';
+    item.className = numeric ? 'math-question' : 'command-question';
     const prompt = document.createElement('label');
     const multiline = question.grading === 'git_sequence';
     const input = document.createElement(multiline ? 'textarea' : 'input');
     const form = document.createElement('form');
     const button = document.createElement('button');
     const feedback = document.createElement('p');
-    prompt.textContent = question.question;
+    if (numeric) renderMathPrompt(prompt, question.question);
+    else prompt.textContent = question.question;
     prompt.htmlFor = question.id;
     input.id = question.id;
     if (multiline) input.rows = 8;
@@ -105,7 +112,7 @@ function createCommandQuestion(question) {
     form.append(input, button);
     form.addEventListener('submit', event => {
         event.preventDefault();
-        const correct = checkCommand(input.value, question);
+        const correct = numeric ? checkNumericAnswer(input.value, question) : checkCommand(input.value, question);
         feedback.textContent = correct ? 'Correct.' : 'Incorrect. Try again.';
         feedback.dataset.result = correct ? 'correct' : 'incorrect';
         input.setAttribute('aria-invalid', String(!correct));
@@ -117,11 +124,19 @@ function createCommandQuestion(question) {
     });
     item.append(prompt);
     item.append(form, feedback);
+    if (numeric) {
+        const help = document.createElement('p');
+        help.id = `${question.id}-help`;
+        help.className = 'muted';
+        help.textContent = `${question.difficulty[0].toUpperCase()}${question.difficulty.slice(1)} · Enter one number or fraction (e.g. 0.25 or 1/4). Use a decimal point. Round to at least 6 decimal places; absolute tolerance: 0.000001. No units or percent signs.`;
+        input.setAttribute('aria-describedby', `${help.id} ${feedback.id}`);
+        item.append(help);
+    }
     return item;
 }
 
 async function fetchJSON(url) {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Unable to load data (${response.status}).`);
     return response.json();
 }
@@ -140,6 +155,7 @@ async function showTopic(topic, button) {
         $('questions-title').textContent = topic.name;
         $('question-count').textContent = `${doc.questions.length} ${doc.questions.length === 1 ? 'question' : 'questions'}`;
         const items = doc.questions.map(question => {
+            if (question.kind === 'numeric') return createCommandQuestion(question, true);
             if (question.kind === 'command') return createCommandQuestion(question);
             if (question.kind === 'multiple_choice') return createMultipleChoiceQuestion(question);
             return createTheoryQuestion(question);
@@ -166,7 +182,7 @@ async function showTopic(topic, button) {
         const groups = new Map();
         const labels = { open_ended: 'Theory', multiple_choice: 'Multiple choice', command: 'Commands', code_reading: 'Code reading', code_writing: 'Write complete files' };
         doc.questions.forEach((question, index) => {
-            const groupedBySection = topic.id === 'embedded-linux' || topic.id === 'git';
+            const groupedBySection = ['embedded-linux', 'git', 'freertos', 'math'].includes(topic.id);
             const groupKey = groupedBySection ? question.section : question.kind;
             if (!groups.has(groupKey)) {
                 const group = document.createElement('div');

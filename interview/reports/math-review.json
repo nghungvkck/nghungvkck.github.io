@@ -1,0 +1,105 @@
+{
+  "topic": "math",
+  "review_date": "2026-12-06",
+  "question_count": 150,
+  "source": "Newly authored calculation prompts; no external question bank imported.",
+  "canonical_path": "interview/data/questions/math.json",
+  "storage": "JSON holds all numeric prompts and grading keys; SQLite holds topic/source metadata and ten archival sections only.",
+  "subject_counts": {
+    "linear_algebra": 75,
+    "probability_statistics": 75
+  },
+  "difficulty_counts": {
+    "basic": 15,
+    "intermediate": 75,
+    "advanced": 60
+  },
+  "sections": [
+    {
+      "section": "Vectors, Matrices & Linear Systems",
+      "count": 15
+    },
+    {
+      "section": "Subspaces, Orthogonality & Least Squares",
+      "count": 15
+    },
+    {
+      "section": "Eigenvalues, Powers & Spectral Methods",
+      "count": 15
+    },
+    {
+      "section": "SVD, Positive Definiteness & Quadratic Forms",
+      "count": 15
+    },
+    {
+      "section": "Matrix Calculus & Constrained Optimization",
+      "count": 15
+    },
+    {
+      "section": "Counting, Conditional Probability & Bayes",
+      "count": 15
+    },
+    {
+      "section": "Discrete & Continuous Distributions",
+      "count": 15
+    },
+    {
+      "section": "Joint Laws, Expectations & Covariance",
+      "count": 15
+    },
+    {
+      "section": "Estimation, Likelihood & Bayesian Inference",
+      "count": 15
+    },
+    {
+      "section": "Inference, Regression & Stochastic Processes",
+      "count": 15
+    }
+  ],
+  "grading": {
+    "answer_shape": "one finite real scalar",
+    "accepted_formats": [
+      "integer",
+      "decimal",
+      "scientific notation",
+      "single numeric fraction"
+    ],
+    "absolute_tolerance": 1e-06,
+    "rounding": "At least 6 decimal places for nonexact results",
+    "user_code_evaluation": false
+  },
+  "content_review": {
+    "scope": "All 135 intermediate/advanced prompts were substantively replaced after feedback that the initial bank relied too heavily on one-formula calculations. The 15 basic prompts were retained. Revised prompts and numerical keys have individual calculation rationales in reports/math-difficulty-review.json; original source snapshots remain immutable.",
+    "conventions": [
+      "Matrix indices start at 1.",
+      "N(μ,σ²) uses variance as its second parameter.",
+      "Gamma parameters specify shape and rate.",
+      "Geometric support is specified in the prompt.",
+      "Confidence interval and CLT approximations specify critical values and continuity-correction rules.",
+      "Each matrix or optimization prompt requests a scalar coordinate, invariant, norm or objective."
+    ]
+  },
+  "automated_validation": [
+    "150 unique IDs and normalized prompts, ten groups of 15, 75/75 subject split and 15/75/60 difficulty split.",
+    "All 150 exact keys and six-place rounded keys accepted; displaced keys rejected.",
+    "Numeric format validation, fraction parsing, tolerance behavior and rejection of invalid or nonfinite input.",
+    "All 150 question inputs rendered with Check, feedback, navigation, reset and temporary-state behavior in the DOM test harness.",
+    "Independent selected keys checked by rational Gaussian elimination, determinants, Gram systems, weighted fits, constrained ridge systems, direct recurrence, finite differences, exhaustive conditional enumeration, numerical quadrature, exact triangle-law moments, likelihood calculations and absorption-probability propagation.",
+    "Full existing Python and Node suites pass, including SQLite integrity and stable read-only export preservation of numeric exercises."
+  ],
+  "limitations": [
+    "Independent computational checks sample the mathematical keys; no formal proof or external subject-matter review of every answer is claimed.",
+    "UI interaction checks use the existing DOM test harness rather than a real browser.",
+    "The client-side grading key is public in JSON; this is self-practice, not an exam security mechanism.",
+    "Only scalar numerical input is accepted; symbolic expressions are not evaluated."
+  ],
+  "difficulty_revision": {
+    "report": "interview/reports/math-difficulty-review.json",
+    "changed_count": 135,
+    "basic_retained": 15,
+    "criteria": {
+      "intermediate": "Combine several operations, infer a conditional model or solve an optimization/estimation problem before evaluating the requested scalar.",
+      "advanced": "Reason through constraints, dependence, latent variables, nontrivial dynamics, transformed asymptotic laws, or competing estimation objectives; account for effects that a direct formula substitution misses."
+    }
+  }
+}

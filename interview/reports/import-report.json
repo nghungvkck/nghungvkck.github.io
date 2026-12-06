@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "collection_year": 2026,
-  "topics": 8,
-  "sources": 8,
-  "pages": 128,
-  "questions": 577,
+  "topics": 10,
+  "sources": 10,
+  "pages": 144,
+  "questions": 667,
   "duplicate_content_groups": 0,
   "answer_status": {
-    "missing": 477,
+    "missing": 567,
     "verified": 100
   },
   "by_topic": [
@@ -75,6 +75,22 @@
     {
       "id": "git",
       "name": "Git",
+      "collection_year": 2026,
+      "question_count": 0,
+      "answer_status": {}
+    },
+    {
+      "id": "freertos",
+      "name": "MCU & FreeRTOS",
+      "collection_year": 2026,
+      "question_count": 90,
+      "answer_status": {
+        "missing": 90
+      }
+    },
+    {
+      "id": "math",
+      "name": "Linear Algebra & Probability / Statistics",
       "collection_year": 2026,
       "question_count": 0,
       "answer_status": {}
