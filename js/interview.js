@@ -1,9 +1,9 @@
-import { checkCommand } from './command-checker.mjs?v=20261205-1';
+import { checkCommand } from './command-checker.mjs?v=20261206-3';
 import { highlightCode } from './syntax-highlight.mjs?v=20261205-2';
 
 const $ = id => document.getElementById(id);
 const DATA_URL = new URL('../interview/data/questions/', import.meta.url);
-const ENABLED_TOPIC_IDS = new Set(['docker', 'cv', 'aws', 'llm', 'data-science']);
+const ENABLED_TOPIC_IDS = new Set(['docker', 'cv', 'aws', 'llm', 'data-science', 'databases', 'embedded-linux', 'git']);
 let activeTopic = null;
 
 function createTheoryQuestion(question) {
@@ -15,11 +15,11 @@ function createTheoryQuestion(question) {
     prompt.htmlFor = question.id;
     input.id = question.id;
     input.className = 'theory-answer';
-    input.rows = 4;
-    input.placeholder = 'Write your answer here…';
+    input.rows = question.kind === 'code_writing' ? 16 : 4;
+    input.placeholder = question.kind === 'code_writing' ? (question.language === 'sql' ? 'Write your SQL query here…' : 'Write complete files here, with a filename before each file…') : 'Write your answer here…';
     input.autocomplete = 'off';
     item.append(prompt);
-    if (question.kind === 'code_reading') {
+    if (question.kind === 'code_reading' || (question.kind === 'code_writing' && question.code)) {
         const snippet = document.createElement('pre');
         const code = document.createElement('code');
         snippet.className = 'question-code';
@@ -80,15 +80,17 @@ function createCommandQuestion(question) {
     const item = document.createElement('li');
     item.className = 'command-question';
     const prompt = document.createElement('label');
-    const input = document.createElement('input');
+    const multiline = question.grading === 'git_sequence';
+    const input = document.createElement(multiline ? 'textarea' : 'input');
     const form = document.createElement('form');
     const button = document.createElement('button');
     const feedback = document.createElement('p');
     prompt.textContent = question.question;
     prompt.htmlFor = question.id;
     input.id = question.id;
-    input.type = 'text';
-    input.placeholder = 'docker …';
+    if (multiline) input.rows = 8;
+    else input.type = 'text';
+    input.placeholder = question.placeholder || 'docker …';
     input.required = true;
     input.autocomplete = 'off';
     input.spellcheck = false;
@@ -99,7 +101,7 @@ function createCommandQuestion(question) {
     feedback.id = `${question.id}-feedback`;
     feedback.className = 'command-feedback';
     feedback.setAttribute('role', 'status');
-    form.className = 'command-form';
+    form.className = multiline ? 'command-form command-sequence-form' : 'command-form';
     form.append(input, button);
     form.addEventListener('submit', event => {
         event.preventDefault();
@@ -113,7 +115,8 @@ function createCommandQuestion(question) {
         delete feedback.dataset.result;
         input.removeAttribute('aria-invalid');
     });
-    item.append(prompt, form, feedback);
+    item.append(prompt);
+    item.append(form, feedback);
     return item;
 }
 
@@ -161,22 +164,24 @@ async function showTopic(topic, button) {
         }
         $('question-navigation').replaceChildren();
         const groups = new Map();
-        const labels = { open_ended: 'Theory', multiple_choice: 'Multiple choice', command: 'Commands', code_reading: 'Code reading' };
+        const labels = { open_ended: 'Theory', multiple_choice: 'Multiple choice', command: 'Commands', code_reading: 'Code reading', code_writing: 'Write complete files' };
         doc.questions.forEach((question, index) => {
-            if (!groups.has(question.kind)) {
+            const groupedBySection = topic.id === 'embedded-linux' || topic.id === 'git';
+            const groupKey = groupedBySection ? question.section : question.kind;
+            if (!groups.has(groupKey)) {
                 const group = document.createElement('div');
                 const heading = document.createElement('p');
                 const grid = document.createElement('div');
                 group.className = 'question-navigation-group';
                 heading.className = 'question-group-title';
-                heading.id = `navigation-${question.kind}`;
-                heading.textContent = labels[question.kind] || 'Questions';
+                heading.id = `navigation-${groupKey.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+                heading.textContent = groupedBySection ? question.section : question.kind === 'code_writing' && doc.topic.id === 'databases' ? 'SQL query practice' : labels[question.kind] || 'Questions';
                 grid.className = 'question-number-grid';
                 grid.setAttribute('role', 'group');
                 grid.setAttribute('aria-labelledby', heading.id);
                 group.append(heading, grid);
                 $('question-navigation').append(group);
-                groups.set(question.kind, grid);
+                groups.set(groupKey, grid);
             }
             const jump = document.createElement('button');
             jump.type = 'button';
@@ -186,7 +191,7 @@ async function showTopic(topic, button) {
             jump.setAttribute('aria-label', `Question ${index + 1}: ${question.question}`);
             jump.setAttribute('aria-controls', 'question-list');
             jump.addEventListener('click', () => selectQuestion(index));
-            groups.get(question.kind).append(jump);
+            groups.get(groupKey).append(jump);
             navigationButtons.push(jump);
         });
         $('previous-question').onclick = () => selectQuestion(currentIndex - 1);

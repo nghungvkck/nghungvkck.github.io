@@ -11,7 +11,7 @@ Blog cũng có góc ôn tập phỏng vấn để củng cố kiến thức và 
 - **Hỗ trợ đọc bài:** Mục lục tự động, thanh tiến trình đọc và nút quay về đầu trang.
 - **Hiển thị mã nguồn:** Tô màu cú pháp giúp các ví dụ lập trình dễ theo dõi.
 - **Bình luận qua GitHub:** Trao đổi và đóng góp ý kiến ngay dưới bài viết.
-- **Ôn tập phỏng vấn:** 687 câu hỏi và bài thực hành thuộc 5 chủ đề, hỗ trợ tự viết câu trả lời, đọc hiểu mã và luyện lệnh Docker.
+- **Ôn tập phỏng vấn:** 1017 câu hỏi và bài thực hành thuộc 8 chủ đề, hỗ trợ tự viết câu trả lời, đọc hiểu mã và luyện lệnh Docker.
 
 ## Ôn tập phỏng vấn
 
@@ -19,12 +19,15 @@ Mở [interview.html](interview.html) qua HTTP server hoặc GitHub Pages, sau �
 
 | Chủ đề | Nội dung | Tổng số câu |
 | --- | --- | ---: |
-| Docker | 35 câu lý thuyết, 20 bài thực hành lệnh, 40 bài đọc mã Dockerfile/Compose/shell | 95 |
+| Docker | 35 câu lý thuyết, 20 bài thực hành lệnh, 40 bài đọc mã và 10 bài viết trọn Dockerfile/Compose/cấu hình | 105 |
 | Computer Vision | 60 câu tự luận về kiến trúc mô hình và thuật toán, 30 bài đọc mã OpenCV/PyTorch | 90 |
 | AWS | 100 câu trắc nghiệm, 20 bài đọc và phân tích code Python/Boto3 | 120 |
 | LLM & NLP | 151 câu tự luận, 50 bài đọc/sửa/hoàn thiện code thư viện | 201 |
 | Data Science | 181 câu tự luận về thống kê, phân tích dữ liệu, Machine Learning, Deep Learning và NLP | 181 |
-| **Tổng cộng** | | **687** |
+| Databases | 50 câu tự luận, 20 bài viết truy vấn SQL với các bảng liên kết và dữ liệu mẫu | 70 |
+| Embedded Linux | 200 bài lệnh có nút Check, chia 10 nhóm từ cơ bản đến nâng cao | 200 |
+| Git | 50 nhiệm vụ nhập nhiều dòng lệnh, từ commit và merge đến remote, stash, rebase và khôi phục | 50 |
+| **Tổng cộng** | | **1017** |
 
 Các bài code LLM sử dụng LangChain, LangGraph, Transformers, Datasets, PEFT, Sentence Transformers, tiktoken và spaCy. Câu hỏi Computer Vision tập trung vào xử lý ảnh, CNN, kiến trúc backbone, attention, phát hiện vật thể, phân đoạn ảnh và thuật toán huấn luyện.
 
@@ -34,8 +37,8 @@ Bài lệnh Docker có nút **Check** và phản hồi đúng/sai. Câu trắc n
 
 ## Dữ liệu câu hỏi
 
-- [interview/database/interview.sqlite3](interview/database/interview.sqlite3): dữ liệu gốc của 527 câu hỏi trong 5 chủ đề.
-- [interview/data/questions/](interview/data/questions/): JSON phục vụ website, gồm câu hỏi xuất từ SQLite và 160 bài thực hành biên soạn thêm. Các bài thực hành này được lưu trực tiếp trong JSON, không nằm trong SQLite.
+- [interview/database/interview.sqlite3](interview/database/interview.sqlite3): dữ liệu gốc của 577 câu hỏi và metadata cho 8 chủ đề.
+- [interview/data/questions/](interview/data/questions/): JSON phục vụ website, gồm câu hỏi xuất từ SQLite và 440 bài thực hành biên soạn thêm. Các bài thực hành này được lưu trực tiếp trong JSON, không nằm trong SQLite.
 - [interview/sources/](interview/sources/): tài liệu nguồn lưu trữ; các script không đọc thư mục này.
 - [interview/reports/](interview/reports/): thống kê, báo cáo rà soát và ghi nhận các chỉnh sửa câu hỏi.
 
@@ -63,3 +66,11 @@ rtk proxy node --test interview/tests/test_commands.mjs interview/tests/test_qui
 ```
 
 Các lệnh trên dùng `rtk` theo quy ước của dự án. Nếu máy chưa cài `rtk`, chạy trực tiếp phần lệnh bắt đầu từ `python3` hoặc `node`.
+
+Chủ đề Databases có 50 câu lý thuyết và 20 bài tự viết truy vấn SQLite 3. Mỗi bài SQL hiển thị cấu trúc bốn bảng liên kết cùng dữ liệu mẫu; ô nhập nhiều dòng dùng để tự luyện, không thực thi hay chấm điểm truy vấn. Có thể tải dữ liệu tại [shop.sql](interview/data/sql/shop.sql).
+
+Embedded Linux gồm 200 bài thực hành lệnh, mỗi nhóm 20 câu: Linux Fundamentals, File System & Directory Structure, Process & Thread Management, File Permissions & Ownership, Service & System Management, Shell & Bash Scripting, Network, Hardware & Embedded Linux, Package Management & Docker, Troubleshooting & Debugging. Tất cả có nút **Check** và phản hồi đúng/sai. Bộ so đáp án chấp nhận các dạng đã khai báo, bỏ qua khoảng trắng giữa từ; dấu nháy, nội dung trong dấu nháy và thứ tự cờ phải khớp một dạng đáp án. Lệnh chỉ được so sánh dưới dạng văn bản, không thực thi. Đề ghi rõ khi cần quyền root, systemd, BusyBox hoặc công cụ tùy chọn.
+
+Các bài lệnh Embedded Linux được biên soạn trực tiếp trong [embedded-linux.json](interview/data/questions/embedded-linux.json). SQLite chỉ lưu metadata chủ đề và nguồn lưu trữ cho bộ này; toàn bộ 200 bài cùng đáp án được exporter giữ lại từ JSON.
+
+Git gồm 50 nhiệm vụ trong [git.json](interview/data/questions/git.json), chia 5 nhóm, mỗi nhóm 10 bài. Mỗi đề nêu trạng thái ban đầu, mục tiêu và thứ tự thao tác. Nhập một lệnh Git mỗi dòng, Enter để xuống dòng và bấm **Check** để kiểm tra toàn bộ chuỗi. Bộ so chấp nhận các biến thể khai báo theo từng bước, bỏ qua dòng trống, khoảng trắng giữa từ và cách đặt dấu nháy cho cùng giá trị literal; giữ nguyên nội dung tham số và thứ tự bước/cờ. Đây là so văn bản, không mô phỏng trạng thái repository và không thực thi lệnh. Nội dung nhập chỉ giữ tạm khi chuyển câu. SQLite chỉ lưu metadata cho chủ đề Git; exporter giữ nguyên các bài trong JSON.

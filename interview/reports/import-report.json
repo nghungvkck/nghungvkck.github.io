@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "collection_year": 2026,
-  "topics": 5,
-  "sources": 5,
-  "pages": 105,
-  "questions": 527,
+  "topics": 8,
+  "sources": 8,
+  "pages": 128,
+  "questions": 577,
   "duplicate_content_groups": 0,
   "answer_status": {
-    "missing": 427,
+    "missing": 477,
     "verified": 100
   },
   "by_topic": [
@@ -55,6 +55,29 @@
       "answer_status": {
         "missing": 181
       }
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "collection_year": 2026,
+      "question_count": 50,
+      "answer_status": {
+        "missing": 50
+      }
+    },
+    {
+      "id": "embedded-linux",
+      "name": "Embedded Linux",
+      "collection_year": 2026,
+      "question_count": 0,
+      "answer_status": {}
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "collection_year": 2026,
+      "question_count": 0,
+      "answer_status": {}
     }
   ]
 }

@@ -7,7 +7,7 @@
       "name": "Docker",
       "collection_year": 2026,
       "file": "docker.json",
-      "question_count": 95
+      "question_count": 105
     },
     {
       "id": "cv",
@@ -36,6 +36,27 @@
       "collection_year": 2026,
       "file": "data-science.json",
       "question_count": 181
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "collection_year": 2026,
+      "file": "databases.json",
+      "question_count": 70
+    },
+    {
+      "id": "embedded-linux",
+      "name": "Embedded Linux",
+      "collection_year": 2026,
+      "file": "embedded-linux.json",
+      "question_count": 200
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "collection_year": 2026,
+      "file": "git.json",
+      "question_count": 50
     }
   ]
 }

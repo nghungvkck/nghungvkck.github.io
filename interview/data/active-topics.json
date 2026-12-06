@@ -4,6 +4,9 @@
     "cv",
     "aws",
     "llm",
-    "data-science"
+    "data-science",
+    "databases",
+    "embedded-linux",
+    "git"
   ]
 }

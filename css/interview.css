@@ -9,7 +9,7 @@
 .interview-page h3 { font-size: 1.1rem; }
 .muted { color: var(--muted); font-size: .9rem; line-height: 1.7; }
 #topic-list { margin-top: 24px; }
-.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 300px)); gap: 12px; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .topic-choice { position: relative; padding: 22px 52px 22px 22px; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
 .topic-choice::after { content: '↗'; position: absolute; right: 22px; top: 22px; color: var(--accent); font-size: 1.25rem; }
 .topic-choice:hover, .topic-choice[aria-pressed="true"] { border-color: var(--accent); }
@@ -82,6 +82,11 @@
 .command-form input { flex: 1; min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); color: var(--text); font: 1rem/1.5 monospace; }
 .command-form button { padding: 12px 20px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .command-form button:hover { background: color-mix(in srgb, var(--accent) 85%, var(--text)); }
+.command-sequence-form { flex-direction: column; align-items: stretch; }
+.command-sequence-form textarea { width: 100%; min-height: 12rem; box-sizing: border-box; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); color: var(--text); font: 1rem/1.5 monospace; }
+.command-sequence-form textarea:focus { border-color: var(--accent); }
+.command-sequence-form textarea::placeholder { color: var(--muted); opacity: 1; }
+.command-sequence-form button { align-self: flex-start; }
 .dark-mode .command-form button { color: var(--bg); }
 .command-feedback { margin: 8px 0 0; font-size: .9rem; }
 .command-feedback:empty { display: none; }

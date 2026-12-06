@@ -1148,6 +1148,76 @@
       "difficulty": "advanced",
       "language": "yaml",
       "code": "services:\n  worker:\n    image: my-worker:1.0\n    init: true\n    stop_signal: SIGTERM\n    stop_grace_period: 30s\n    command: [\"/app/worker\", \"--concurrency\", \"4\"]"
+    },
+    {
+      "id": "docker-write-001",
+      "kind": "code_writing",
+      "question": "Write a complete Dockerfile for a Node.js HTTP API. The project contains package.json, package-lock.json and server.js; npm ci --omit=dev installs all runtime dependencies and node server.js starts the API on 0.0.0.0:3000. Use node:22-bookworm-slim, set /app as the working directory, copy dependency manifests before application files for build caching, set NODE_ENV=production, run as the existing node user and use an exec-form default command. Also write a .dockerignore excluding node_modules, .git, .env and log files. State the build and run commands that publish the API on host port 8080.",
+      "section": "Write complete files",
+      "difficulty": "basic"
+    },
+    {
+      "id": "docker-write-002",
+      "kind": "code_writing",
+      "question": "Write a complete Dockerfile and .dockerignore for a Python Flask API. The project has requirements.txt and app.py exporting a Flask object named app; requirements.txt includes gunicorn and all runtime dependencies, which install from wheels without system build tools. Use python:3.12-slim, install dependencies before copying source, create a non-root user and start gunicorn with two workers listening on 0.0.0.0:8000 using app:app. Disable Python bytecode files and enable unbuffered output. Exclude .venv, __pycache__, .git and .env from the build context. Include build and run commands publishing host port 8000.",
+      "section": "Write complete files",
+      "difficulty": "basic"
+    },
+    {
+      "id": "docker-write-003",
+      "kind": "code_writing",
+      "question": "Write a complete multi-stage Dockerfile for a Go HTTP service. The repository contains go.mod, go.sum and cmd/server; the service listens on 0.0.0.0:8080 and needs neither writable files nor external TLS certificate files. Use golang:1.24-alpine as the build stage, cache dependency downloads by copying module manifests first, and compile ./cmd/server with CGO_ENABLED=0. Use scratch for the final stage, copy only the binary, run with numeric UID/GID 10001:10001 and use an exec-form entrypoint. Explain why a shell command cannot be used as the runtime entrypoint in this final image.",
+      "section": "Write complete files",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "docker-write-004",
+      "kind": "code_writing",
+      "question": "Write a complete multi-stage Dockerfile for a Vite single-page frontend and a matching nginx.conf. npm ci installs dependencies and npm run build writes static files to dist/. Build with node:22-bookworm-slim and serve with nginx:stable-alpine. Copy only dist/ and your Nginx configuration into the final stage. Configure Nginx to listen on port 80 and serve index.html for client-side routes such as /dashboard, while serving existing static files normally. Include the command to publish host port 8080. Assume the standard Nginx image user model; non-root execution is not required in this exercise.",
+      "section": "Write complete files",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "docker-write-005",
+      "kind": "code_writing",
+      "question": "Write a complete compose.yaml for a local API and PostgreSQL stack. Build api from the current directory; it listens on container port 8000 and accepts DATABASE_URL. Publish only the API on host port 8000. Use postgres:17-alpine with database appdb, user app and a development password supplied through required APP_DB_PASSWORD environment-variable interpolation. Persist PostgreSQL data in a named volume at /var/lib/postgresql/data; do not publish its port. Add a pg_isready healthcheck and make api depend on the database becoming healthy. Use the service hostname db in DATABASE_URL; assume the supplied password is URL-safe. Show the shell command that supplies the variable and starts the stack. Explain why the API still needs retry/reconnection logic after startup.",
+      "section": "Write complete files",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "docker-write-006",
+      "kind": "code_writing",
+      "question": "Write a complete compose.yaml for an API and Redis cache. The API image is example-api:local, listens on port 3000 and reads REDIS_URL; assume this image has already been built locally. Use redis:7-alpine with append-only persistence enabled, a named volume mounted at /data and a redis-cli ping healthcheck. Publish the API on 127.0.0.1:8080 only; do not publish Redis. Configure the API to wait for a healthy Redis service, and give both services an unless-stopped restart policy. No Redis authentication is required for this isolated local exercise. Include commands to start the stack, inspect logs and stop it while retaining data.",
+      "section": "Write complete files",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "docker-write-007",
+      "kind": "code_writing",
+      "question": "Write a complete compose.yaml for local Node.js development. Use node:22-bookworm-slim with working directory /app, bind-mount the current source directory to /app and mount a separate named volume at /app/node_modules so host dependencies are not used. The project contains package-lock.json and npm run dev starts a file-watching server on 0.0.0.0:3000. Install dependencies with npm ci before starting that server, publish host port 3000 and set NODE_ENV=development. Use an explicit shell when chaining commands, and ensure the final development server replaces that shell. Explain how to refresh dependencies after package-lock.json changes and why the source bind mount is useful here.",
+      "section": "Write complete files",
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "docker-write-008",
+      "kind": "code_writing",
+      "question": "Write a complete Dockerfile for a Python build that needs a private pip index token. Use python:3.12-slim; requirements.txt contains pinned dependencies that install from wheels, and app.py runs with python app.py. During dependency installation only, consume a BuildKit secret with ID pip_config as /etc/pip.conf using a RUN secret mount; its host file already contains the authenticated pip configuration. Do not use ARG, ENV or COPY for credentials, do not print the secret and disable pip download caching. Copy application files separately, create a non-root runtime user and use an exec-form command. Also write a .dockerignore excluding pip.conf, .env, .git and .venv, and show a docker build command supplying ./pip.conf through --secret. Explain which credential exposure the secret mount avoids and why build commands must still be trusted.",
+      "section": "Write complete files",
+      "difficulty": "advanced"
+    },
+    {
+      "id": "docker-write-009",
+      "kind": "code_writing",
+      "question": "Write a complete compose.yaml for a local API using a file-based database password secret. Use example-api:local, assumed already built; the API listens on port 8000 and explicitly supports DB_HOST, DB_NAME, DB_USER and DB_PASSWORD_FILE. Use postgres:17-alpine with POSTGRES_DB=appdb, POSTGRES_USER=app and POSTGRES_PASSWORD_FILE. Define a Compose secret db_password sourced from ./secrets/db_password.txt and grant it to both services; configure each to read /run/secrets/db_password. Persist database files in a named volume at /var/lib/postgresql/data and publish only the API on 127.0.0.1:8000. Add a database healthcheck and healthy dependency. Do not include a literal password. Explain how to keep the host secret file out of version control and why local Compose file secrets are not an encrypted secret-management service.",
+      "section": "Write complete files",
+      "difficulty": "advanced"
+    },
+    {
+      "id": "docker-write-010",
+      "kind": "code_writing",
+      "question": "Write a complete compose.yaml for a hardened local HTTP service. Use example-api:local, assumed already built and compatible with UID/GID 10001:10001. The service listens on 0.0.0.0:8080, writes temporary files only to /tmp and logs to stdout/stderr; it requires no Linux capabilities. Publish 127.0.0.1:8080, set the root filesystem read-only, provide /tmp as a writable tmpfs with a 64 MiB limit, drop all capabilities and enable no-new-privileges. Enable init, set a 30-second stop grace period, cap memory at 256 MiB and CPUs at 0.5 using service-level settings, and configure an unless-stopped restart policy. Explain which application assumptions make these restrictions workable and how you would inspect startup failures.",
+      "section": "Write complete files",
+      "difficulty": "advanced"
     }
   ],
   "references": [

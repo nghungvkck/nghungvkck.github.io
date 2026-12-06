@@ -1,0 +1,21 @@
+{
+  "input_count": 50,
+  "pasted_text_questions": 15,
+  "screenshot_questions": 50,
+  "imported_theory": 50,
+  "authored_sql_exercises": 20,
+  "sections": [
+    "Database Fundamentals",
+    "SQL and Query Optimization",
+    "Data Modeling and Design",
+    "Transactions and Concurrency Control",
+    "Database Security",
+    "Backup and Recovery",
+    "Scaling and Performance",
+    "NoSQL Databases"
+  ],
+  "source_notes": "Questions 1\u201315 read from paste; 16\u201350 transcribed from supplied screenshots. Original paste includes unverified explanations; these remain archive-only. No answers imported.",
+  "sql_dialect": "SQLite 3",
+  "fixture": "interview/data/sql/shop.sql",
+  "grading": false
+}

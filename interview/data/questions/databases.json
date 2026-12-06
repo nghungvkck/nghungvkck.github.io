@@ -1,0 +1,648 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "databases",
+    "name": "Databases",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "databases-user-text",
+    "topic_id": "databases",
+    "path": "interview/sources/databases-screenshot-transcription.txt",
+    "sha256": "8ea515de8b79ee3dbfb5e64b2023cc11b1f96bfb4619de10eed43a86acaa155c",
+    "page_count": 8,
+    "extraction_method": "user_text_sections"
+  },
+  "questions": [
+    {
+      "id": "databases-0001",
+      "kind": "open_ended",
+      "question": "What is a database management system (DBMS), and can you name some examples?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0002",
+      "kind": "open_ended",
+      "question": "Explain the ACID properties in the context of databases.",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0003",
+      "kind": "open_ended",
+      "question": "What are the differences between SQL and NoSQL databases?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0004",
+      "kind": "open_ended",
+      "question": "Describe a relational database schema.",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0005",
+      "kind": "open_ended",
+      "question": "What is a primary key, and why is it important?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0006",
+      "kind": "open_ended",
+      "question": "Can you explain what a foreign key is and its role in the database?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0007",
+      "kind": "open_ended",
+      "question": "What is database normalization, and why do we use it?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0008",
+      "kind": "open_ended",
+      "question": "What is denormalization and when would you consider it?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0009",
+      "kind": "open_ended",
+      "question": "Compare and contrast the DROP, DELETE, and TRUNCATE commands.",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0010",
+      "kind": "open_ended",
+      "question": "What is the difference between a full join and an inner join?",
+      "section": "Database Fundamentals",
+      "difficulty": "intermediate",
+      "page_start": 1,
+      "page_end": 1
+    },
+    {
+      "id": "databases-0011",
+      "kind": "open_ended",
+      "question": "How would you write an SQL query to fetch duplicate records from a table?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0012",
+      "kind": "open_ended",
+      "question": "What is a prepared statement, and why would you use one?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0013",
+      "kind": "open_ended",
+      "question": "What is the N+1 query problem and how can you solve it?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0014",
+      "kind": "open_ended",
+      "question": "Explain the function of GROUP BY and HAVING clauses in SQL.",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0015",
+      "kind": "open_ended",
+      "question": "What are indexes and how do they work in databases?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0016",
+      "kind": "open_ended",
+      "question": "What impact do JOIN operations have on database performance?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0017",
+      "kind": "open_ended",
+      "question": "Define what a subquery is and provide a use case for it.",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0018",
+      "kind": "open_ended",
+      "question": "What is a correlated subquery?",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0019",
+      "kind": "open_ended",
+      "question": "Describe how you would optimize a slow SQL query.",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0020",
+      "kind": "open_ended",
+      "question": "Explain the EXPLAIN statement and how you use it in query optimization.",
+      "section": "SQL and Query Optimization",
+      "difficulty": "intermediate",
+      "page_start": 2,
+      "page_end": 2
+    },
+    {
+      "id": "databases-0021",
+      "kind": "open_ended",
+      "question": "What is an Entity-Relationship (ER) model, and why is it useful?",
+      "section": "Data Modeling and Design",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "databases-0022",
+      "kind": "open_ended",
+      "question": "Describe the process of converting an ER model into a relational database schema.",
+      "section": "Data Modeling and Design",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "databases-0023",
+      "kind": "open_ended",
+      "question": "How do you design a scalable database schema for a high-traffic application?",
+      "section": "Data Modeling and Design",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "databases-0024",
+      "kind": "open_ended",
+      "question": "What is database sharding, and what are its benefits and drawbacks?",
+      "section": "Data Modeling and Design",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "databases-0025",
+      "kind": "open_ended",
+      "question": "Explain the term \"data integrity\" and how it's enforced in databases.",
+      "section": "Data Modeling and Design",
+      "difficulty": "intermediate",
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "id": "databases-0026",
+      "kind": "open_ended",
+      "question": "Can you explain the concept of transaction isolation levels?",
+      "section": "Transactions and Concurrency Control",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "databases-0027",
+      "kind": "open_ended",
+      "question": "What is a deadlock in databases, and how can it be resolved?",
+      "section": "Transactions and Concurrency Control",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "databases-0028",
+      "kind": "open_ended",
+      "question": "Describe optimistic vs. pessimistic locking.",
+      "section": "Transactions and Concurrency Control",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "databases-0029",
+      "kind": "open_ended",
+      "question": "How does a database ensure consistency during concurrent transactions?",
+      "section": "Transactions and Concurrency Control",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "databases-0030",
+      "kind": "open_ended",
+      "question": "What is a savepoint in a database transaction?",
+      "section": "Transactions and Concurrency Control",
+      "difficulty": "intermediate",
+      "page_start": 4,
+      "page_end": 4
+    },
+    {
+      "id": "databases-0031",
+      "kind": "open_ended",
+      "question": "What is SQL injection, and how do you prevent it?",
+      "section": "Database Security",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "databases-0032",
+      "kind": "open_ended",
+      "question": "Explain the role of access control in database security.",
+      "section": "Database Security",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "databases-0033",
+      "kind": "open_ended",
+      "question": "What are the best practices for storing passwords in a database?",
+      "section": "Database Security",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "databases-0034",
+      "kind": "open_ended",
+      "question": "How do you secure data transmission to and from a database?",
+      "section": "Database Security",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "databases-0035",
+      "kind": "open_ended",
+      "question": "Describe the use of encryption within databases for data at rest.",
+      "section": "Database Security",
+      "difficulty": "intermediate",
+      "page_start": 5,
+      "page_end": 5
+    },
+    {
+      "id": "databases-0036",
+      "kind": "open_ended",
+      "question": "What is a database snapshot, and when would you use one?",
+      "section": "Backup and Recovery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "databases-0037",
+      "kind": "open_ended",
+      "question": "Explain the difference between logical and physical backups.",
+      "section": "Backup and Recovery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "databases-0038",
+      "kind": "open_ended",
+      "question": "How would you restore a database from a backup file?",
+      "section": "Backup and Recovery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "databases-0039",
+      "kind": "open_ended",
+      "question": "What are the common strategies for database disaster recovery?",
+      "section": "Backup and Recovery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "databases-0040",
+      "kind": "open_ended",
+      "question": "How does point-in-time recovery work in databases?",
+      "section": "Backup and Recovery",
+      "difficulty": "intermediate",
+      "page_start": 6,
+      "page_end": 6
+    },
+    {
+      "id": "databases-0041",
+      "kind": "open_ended",
+      "question": "How would you handle a scenario where your database's read load significantly increases?",
+      "section": "Scaling and Performance",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "databases-0042",
+      "kind": "open_ended",
+      "question": "What strategies exist for scaling writes in a high-volume database system?",
+      "section": "Scaling and Performance",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "databases-0043",
+      "kind": "open_ended",
+      "question": "Describe how connection pooling benefits database performance.",
+      "section": "Scaling and Performance",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "databases-0044",
+      "kind": "open_ended",
+      "question": "How do you monitor and identify database performance bottlenecks?",
+      "section": "Scaling and Performance",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "databases-0045",
+      "kind": "open_ended",
+      "question": "What is horizontal and vertical scaling in databases?",
+      "section": "Scaling and Performance",
+      "difficulty": "intermediate",
+      "page_start": 7,
+      "page_end": 7
+    },
+    {
+      "id": "databases-0046",
+      "kind": "open_ended",
+      "question": "Explain what a document store is and give an example of where it's appropriate to use.",
+      "section": "NoSQL Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "databases-0047",
+      "kind": "open_ended",
+      "question": "What is a graph database, and what are its typical use cases?",
+      "section": "NoSQL Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "databases-0048",
+      "kind": "open_ended",
+      "question": "Describe the key-value store model and its typical applications.",
+      "section": "NoSQL Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "databases-0049",
+      "kind": "open_ended",
+      "question": "How do you choose between consistency and availability in a NoSQL database, referencing the CAP theorem?",
+      "section": "NoSQL Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "databases-0050",
+      "kind": "open_ended",
+      "question": "What is eventual consistency, and in what scenarios is it used?",
+      "section": "NoSQL Databases",
+      "difficulty": "intermediate",
+      "page_start": 8,
+      "page_end": 8
+    },
+    {
+      "id": "databases-sql-001",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "basic",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. List every order with its order_id, ordered_at, status and customer_name. Include all statuses. Sort by order_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-002",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "basic",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. List the line items of order 101: product_name, quantity, unit_price and line_total. Use the historical unit_price. Sort by product_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-003",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "basic",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. List all customers and their number of orders, including customers with zero orders. Output customer_id, name and order_count; count all statuses and sort by customer_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-004",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "basic",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find customers who have never placed any order. Output customer_id and name, ordered by customer_id. Use NOT EXISTS. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-005",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Calculate the total of each paid order. Output order_id and order_total, ordered by order_id. Sum quantity * unit_price rather than the current product price. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-006",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Calculate paid revenue per customer, including customers with zero paid revenue. Output customer_id, name and revenue, sorted by revenue descending then customer_id ascending. Preserve customers with only unpaid orders. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-007",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Return customers whose paid revenue is strictly greater than 100. Output customer_id, name and revenue. Use GROUP BY and HAVING; order by revenue descending then customer_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-008",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find products never purchased in a paid order, even if they occur in pending or cancelled orders. Output product_id and name sorted by product_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-009",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find the three products with the largest number of units sold in paid orders. Output product_id, name and units_sold; order by units_sold descending then product_id ascending and return at most three rows. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-010",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Calculate monthly paid revenue for January through March 2026. Output month as YYYY-MM and revenue, ordered by month. Only months containing paid orders need to appear. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-011",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find each customer's latest order across all statuses. Return customer_id, order_id and ordered_at; break date ties using the greatest order_id. Omit customers with no orders and order by customer_id. Use ROW_NUMBER(). Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-012",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "intermediate",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find duplicate customer email values. Output email and customer_count for counts greater than one, ordered by email. Treat email strings as exact, case-sensitive values. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-013",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Return paid orders whose order_total is greater than the average total of all paid orders. Compute each order total before averaging. Output order_id and order_total sorted by order_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-014",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Rank products by units sold within each category using paid orders only. Exclude products with zero paid sales; use DENSE_RANK so equal quantities share a rank. Output category, product_id, units_sold and sales_rank, ordered by category, sales_rank and product_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-015",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Return daily paid revenue and its running total over the days that contain paid orders. Output ordered_at, daily_revenue and cumulative_revenue, sorted by date. Aggregate daily revenue before applying a window function with an explicit ROWS frame. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-016",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find customers who have bought at least one Electronics product AND at least one Stationery product in paid orders, possibly across different orders. Output customer_id and name sorted by customer_id. Do not count pending or cancelled orders. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-017",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. For each category with paid sales, calculate its paid revenue and percentage of total paid revenue. Output category, revenue and revenue_percent rounded to two decimals. Avoid integer division and order by category. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-018",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find pairs of different products bought together in the same paid order. Output product_id_a, product_id_b and shared_order_count with product_id_a < product_id_b. Count orders, not quantities, and sort by shared_order_count descending then both product IDs. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-019",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Calculate days between each customer's consecutive paid orders. Output customer_id, order_id, ordered_at and days_since_previous. Use LAG ordered by ordered_at then order_id; keep the first paid order with NULL for the interval. Use SQLite julianday for whole-day differences. Sort by customer_id, ordered_at and order_id. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    },
+    {
+      "id": "databases-sql-020",
+      "kind": "code_writing",
+      "section": "SQL query practice",
+      "difficulty": "advanced",
+      "language": "sql",
+      "question": "Write a SQLite 3 SELECT query using the related tables and sample data below. Find customers who bought EVERY product in the Stationery category in paid orders. Output customer_id and name sorted by customer_id. Use relational division (for example nested NOT EXISTS); a customer must qualify even if purchases span several paid orders. State how your query behaves if the category has no products. Each exercise is independent; write your query in the answer box. Queries are not executed or graded by the website.",
+      "code": "-- SQLite 3 SQL practice. Every exercise starts from this same dataset.\n-- customers 1:N orders; orders 1:N order_items; products 1:N order_items.\n-- Revenue = SUM(quantity * unit_price) for status = 'paid' only.\n-- unit_price is the historical sale price; products.price is the current price.\nPRAGMA foreign_keys = ON;\nCREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  email TEXT NOT NULL, city TEXT NOT NULL\n);\nCREATE TABLE products (\n  product_id INTEGER PRIMARY KEY, name TEXT NOT NULL,\n  category TEXT NOT NULL, price NUMERIC NOT NULL CHECK(price >= 0)\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  ordered_at TEXT NOT NULL, -- ISO date YYYY-MM-DD\n  status TEXT NOT NULL CHECK(status IN ('paid', 'pending', 'cancelled'))\n);\nCREATE TABLE order_items (\n  order_id INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id INTEGER NOT NULL REFERENCES products(product_id),\n  quantity INTEGER NOT NULL CHECK(quantity > 0),\n  unit_price NUMERIC NOT NULL CHECK(unit_price >= 0),\n  PRIMARY KEY(order_id, product_id)\n);\nINSERT INTO customers VALUES\n (1,'An','an@example.test','Hanoi'),\n (2,'Binh','binh@example.test','Danang'),\n (3,'Chi','chi@example.test','Hanoi'),\n (4,'Dung','dung@example.test','Hue'),\n (5,'Em','an@example.test','Danang'),\n (6,'Giang','giang@example.test','Hue');\nINSERT INTO products VALUES\n (1,'Keyboard','Electronics',50), (2,'Mouse','Electronics',25),\n (3,'Notebook','Stationery',5), (4,'Pen','Stationery',2),\n (5,'Monitor','Electronics',200), (6,'Desk','Furniture',150);\nINSERT INTO orders VALUES\n (101,1,'2026-01-05','paid'), (102,2,'2026-01-10','paid'),\n (103,1,'2026-02-01','paid'), (104,3,'2026-02-03','cancelled'),\n (105,2,'2026-02-15','pending'), (106,4,'2026-02-20','paid'),\n (107,3,'2026-03-01','paid'), (108,1,'2026-03-10','paid'),\n (109,5,'2026-03-15','pending'), (110,4,'2026-03-20','paid');\nINSERT INTO order_items VALUES\n (101,1,1,45),(101,2,2,25),(102,3,10,5),(102,4,5,2),\n (103,5,1,180),(103,2,1,25),(104,1,2,50),(105,5,1,200),\n (106,3,4,5),(107,1,1,50),(107,3,2,5),(108,2,2,20),\n (109,4,10,2),(110,3,8,5);\n"
+    }
+  ]
+}

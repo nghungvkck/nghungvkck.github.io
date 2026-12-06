@@ -1,4 +1,4 @@
-// Compare a single Docker CLI invocation. Never execute user input.
+// Compare command text only. Never execute user input.
 function tokenize(input) {
     const tokens = [];
     let token = '', quote = null, started = false;
@@ -66,7 +66,47 @@ function signature(input, exercise) {
     return JSON.stringify({ options: options.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))), args: tokens.slice(i) });
 }
 
+// Preserve shell syntax, quoting and escapes; ignore only whitespace between words.
+// This compares listed forms rather than interpreting shell semantics.
+function shellForm(input) {
+    if (/[\r\n]/.test(input)) return null;
+    const words = [];
+    let word = '', quote = null;
+    for (let i = 0; i < input.length; i++) {
+        const char = input[i];
+        if (char === "\\" && quote !== "'") {
+            if (i + 1 === input.length) return null;
+            word += char + input[++i];
+        } else if (quote) {
+            word += char;
+            if (char === quote) quote = null;
+        } else if (char === "'" || char === '"') {
+            quote = char;
+            word += char;
+        } else if (/[ \t]/.test(char)) {
+            if (word) words.push(word);
+            word = '';
+        } else word += char;
+    }
+    if (quote) return null;
+    if (word) words.push(word);
+    return words.length ? JSON.stringify(words) : null;
+}
+
 export function checkCommand(input, exercise) {
+    if (exercise.grading === 'git_sequence') {
+        const lines = input.replace(/\r\n/g, '\n').split('\n').map(line => line.trim()).filter(Boolean);
+        if (!Array.isArray(exercise.steps) || lines.length !== exercise.steps.length) return false;
+        return lines.every((line, index) => {
+            const actual = tokenize(line);
+            return actual?.[0] === 'git' && exercise.steps[index].some(answer =>
+                JSON.stringify(actual) === JSON.stringify(tokenize(answer)));
+        });
+    }
+    if (exercise.grading === 'shell_exact') {
+        const actual = shellForm(input);
+        return actual !== null && exercise.answers.some(answer => actual === shellForm(answer));
+    }
     const actual = signature(input.trim(), exercise);
     return actual !== null && exercise.answers.some(answer => actual === signature(answer, exercise));
 }

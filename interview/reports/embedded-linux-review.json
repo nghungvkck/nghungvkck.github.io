@@ -1,0 +1,371 @@
+{
+  "topic": "embedded-linux",
+  "total": 200,
+  "kind": "command",
+  "sections": {
+    "Linux Fundamentals": 20,
+    "File System & Directory Structure": 20,
+    "Process & Thread Management": 20,
+    "File Permissions & Ownership": 20,
+    "Service & System Management": 20,
+    "Shell & Bash Scripting": 20,
+    "Network": 20,
+    "Hardware & Embedded Linux": 20,
+    "Package Management & Docker": 20,
+    "Troubleshooting & Debugging": 20
+  },
+  "canonical_exercises": "interview/data/questions/embedded-linux.json",
+  "sqlite_questions": 0,
+  "grading": "shell_exact",
+  "review_date": "2026-12-06",
+  "validation": "Reference commands syntax-checked without execution; browser grading regression tests cover every answer. No devices, services, package managers or Docker daemon invoked.",
+  "limitations": "Exact accepted forms only, not semantic shell equivalence. Commands depend on the explicitly named environment, installed tools and access rights. Difficulty is relative within each section.",
+  "references": [
+    {
+      "title": "GNU Coreutils manual",
+      "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+    },
+    {
+      "title": "GNU Bash manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "title": "BusyBox applets",
+      "url": "https://www.busybox.net/downloads/BusyBox.html"
+    },
+    {
+      "title": "systemctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+    },
+    {
+      "title": "journalctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    },
+    {
+      "title": "Kernel GPIO userspace API",
+      "url": "https://www.kernel.org/doc/html/latest/userspace-api/gpio/chardev.html"
+    },
+    {
+      "title": "libgpiod command-line tools",
+      "url": "https://libgpiod.readthedocs.io/en/stable/gpio_tools.html"
+    },
+    {
+      "title": "iproute2 ip",
+      "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+    },
+    {
+      "title": "Docker CLI",
+      "url": "https://docs.docker.com/reference/cli/docker/"
+    }
+  ],
+  "editorial_review": {
+    "date": "2026-12-06",
+    "reviewed_count": 200,
+    "changed_count": 59,
+    "scope": "Reviewed every prompt and accepted answer for clear intent, prerequisites, output semantics and grading compatibility. Removed repeated grading guidance from question UI. Existing IDs, sections and answer forms retained.",
+    "changes": [
+      {
+        "id": "embedded-linux-cmd-001",
+        "previous_question": "Print the absolute path of the current directory.",
+        "question": "Print the absolute path of the current working directory using pwd with its default logical-path behavior."
+      },
+      {
+        "id": "embedded-linux-cmd-011",
+        "previous_question": "Display the current process environment using printenv.",
+        "question": "Display all exported environment variables available to child processes using printenv or env without arguments."
+      },
+      {
+        "id": "embedded-linux-cmd-013",
+        "previous_question": "Locate the executable or shell builtin selected for ls using command -v.",
+        "question": "In Bash, show how the name ls resolves using command -v. The result may identify an executable, alias or function."
+      },
+      {
+        "id": "embedded-linux-cmd-018",
+        "previous_question": "Count distinct lines in /tmp/events.txt, sorting lexically first. Use sort piped into uniq -c; do not sort the counts afterward.",
+        "question": "Count occurrences of each distinct line in /tmp/events.txt. Use sort followed by a pipe into uniq -c; leave results in the order produced by sort."
+      },
+      {
+        "id": "embedded-linux-cmd-025",
+        "previous_question": "Create an empty /tmp/lab.txt or update its timestamps with touch.",
+        "question": "Using touch, create /tmp/lab.txt as an empty file if absent, or update its access and modification timestamps if it already exists. Assume the path is a regular file when present."
+      },
+      {
+        "id": "embedded-linux-cmd-028",
+        "previous_question": "Rename /tmp/old.log to /tmp/new.log using mv.",
+        "question": "Rename the existing regular file /tmp/old.log to /tmp/new.log using mv. Assume /tmp/new.log does not exist and you can write to /tmp."
+      },
+      {
+        "id": "embedded-linux-cmd-030",
+        "previous_question": "Create a symbolic link /tmp/app.conf pointing to /etc/app.conf using ln.",
+        "question": "Create a symbolic link named /tmp/app.conf whose target is /etc/app.conf using ln. Assume /tmp/app.conf does not already exist."
+      },
+      {
+        "id": "embedded-linux-cmd-044",
+        "previous_question": "Find PIDs whose complete process name is exactly sensor-daemon using pgrep.",
+        "question": "Find PIDs whose process name (comm, not the full command line) is exactly sensor-daemon using procps pgrep -x."
+      },
+      {
+        "id": "embedded-linux-cmd-050",
+        "previous_question": "Bring job 1 to the foreground using its explicit job specification.",
+        "question": "In an interactive Bash shell with job control enabled, bring existing job 1 to the foreground using its explicit job specification."
+      },
+      {
+        "id": "embedded-linux-cmd-051",
+        "previous_question": "Resume stopped job 1 in the background using its explicit job specification.",
+        "question": "In an interactive Bash shell with job control enabled, resume stopped job 1 in the background using its explicit job specification."
+      },
+      {
+        "id": "embedded-linux-cmd-053",
+        "previous_question": "Start ./worker with a niceness adjustment of 10 using nice -n.",
+        "question": "Start executable ./worker using nice -n with a niceness adjustment of +10 relative to the inherited niceness. Do not request an absolute niceness value."
+      },
+      {
+        "id": "embedded-linux-cmd-057",
+        "previous_question": "List open file descriptors of process 1234 in long format using /proc and ls.",
+        "question": "List the open-file-descriptor entries for existing PID 1234 in long format using ls and /proc/1234/fd. Assume permission to inspect that process."
+      },
+      {
+        "id": "embedded-linux-cmd-061",
+        "previous_question": "Set /tmp/run.sh permissions to owner read/write/execute and group/other read/execute using numeric chmod.",
+        "question": "Set the permission bits of existing regular file /tmp/run.sh to owner rwx, group r-x and others r-x using a three-digit numeric chmod mode. Assume you own the file."
+      },
+      {
+        "id": "embedded-linux-cmd-062",
+        "previous_question": "Set /tmp/secret.key permissions to owner read/write only using numeric chmod.",
+        "question": "Set the permission bits of existing regular file /tmp/secret.key to owner rw- and no permissions for group or others using a three-digit numeric chmod mode. Assume you own the file."
+      },
+      {
+        "id": "embedded-linux-cmd-072",
+        "previous_question": "Set the setgid bit on /srv/team without changing other permission bits, using symbolic chmod.",
+        "question": "Set the setgid bit on existing directory /srv/team without changing other permission bits, using symbolic chmod. Assume sufficient permission."
+      },
+      {
+        "id": "embedded-linux-cmd-077",
+        "previous_question": "Grant user alice read/write ACL access to /srv/data/report.txt using setfacl -m.",
+        "question": "As the file owner with ACL tools installed, grant user alice read/write access to regular file /srv/data/report.txt using setfacl -m. Allow the default ACL mask recalculation; preserve other ACL entries."
+      },
+      {
+        "id": "embedded-linux-cmd-078",
+        "previous_question": "Set a default ACL granting group developers rwx on /srv/team using setfacl -m.",
+        "question": "As the directory owner with ACL tools installed, add a default ACL entry granting group developers rwx on /srv/team using setfacl -m. This entry applies to newly created children subject to their creation mode; do not modify existing children."
+      },
+      {
+        "id": "embedded-linux-cmd-085",
+        "previous_question": "As root on a systemd target, enable sensor.service for future boots without starting it now.",
+        "question": "As root on a systemd target, enable sensor.service using its existing [Install] directives without starting it now. Assume the unit is unmasked and has valid boot-target installation directives."
+      },
+      {
+        "id": "embedded-linux-cmd-086",
+        "previous_question": "As root on a systemd target, disable sensor.service for future boots without stopping its current instance.",
+        "question": "As root on a systemd target, remove the enablement symlinks for sensor.service without stopping its current instance. Use systemctl disable; other units may still activate the service."
+      },
+      {
+        "id": "embedded-linux-cmd-090",
+        "previous_question": "As root on a systemd target, mask sensor.service to block future starts; do not request an immediate stop.",
+        "question": "As root on a systemd target, mask the vendor unit sensor.service to block future starts; do not request an immediate stop. Assume no unit file or override occupies /etc/systemd/system/sensor.service."
+      },
+      {
+        "id": "embedded-linux-cmd-095",
+        "previous_question": "Display journal entries for sensor.service from the current boot without a pager, using short options -u and -b.",
+        "question": "On a systemd target with permission to read the system journal, display sensor.service entries from the current boot without a pager. Use journalctl with -u and -b."
+      },
+      {
+        "id": "embedded-linux-cmd-096",
+        "previous_question": "Follow new journal entries for sensor.service using journalctl -u and -f.",
+        "question": "On a systemd target with permission to read the system journal, display the recent journal entries for sensor.service and continue following new entries using journalctl -u and -f."
+      },
+      {
+        "id": "embedded-linux-cmd-097",
+        "previous_question": "Display current-boot kernel journal entries without a pager, using journalctl -k and -b.",
+        "question": "On a systemd target with permission to read the system journal, display current-boot kernel journal entries without a pager using journalctl -k and -b."
+      },
+      {
+        "id": "embedded-linux-cmd-099",
+        "previous_question": "As root on a systemd target, enable automatic network time synchronization using timedatectl.",
+        "question": "As root on a systemd target with a supported network time synchronization service installed, enable automatic time synchronization using timedatectl set-ntp with the value true."
+      },
+      {
+        "id": "embedded-linux-cmd-103",
+        "previous_question": "In Bash, print HOME followed by a newline using printf with the single-quoted format '%s\\n' and a double-quoted variable expansion.",
+        "question": "In Bash, print the value of the HOME environment variable followed by a newline using printf with the single-quoted format '%s\\n' and a double-quoted variable expansion."
+      },
+      {
+        "id": "embedded-linux-cmd-104",
+        "previous_question": "In Bash, print the previous command's exit status using printf with the single-quoted format '%s\\n'. Do not run another command first.",
+        "question": "In Bash, print the previous command's exit status using printf with the single-quoted format '%s\\n' and a double-quoted expansion of ?. Do not run another command first."
+      },
+      {
+        "id": "embedded-linux-cmd-111",
+        "previous_question": "In Bash, enable immediate exit on unhandled failing commands using set -e.",
+        "question": "In a non-interactive Bash script, enable errexit using the short form of set. A failing standalone simple command should cause exit; Bash exceptions for conditions, &&/|| lists and other documented contexts still apply."
+      },
+      {
+        "id": "embedded-linux-cmd-112",
+        "previous_question": "In Bash, treat expansion of unset variables as an error using set -u.",
+        "question": "In Bash, enable nounset using the short form of set so expansion of an unset ordinary variable is an error. Exempt forms such as ${name:-default} remain valid."
+      },
+      {
+        "id": "embedded-linux-cmd-113",
+        "previous_question": "In Bash, enable pipeline failure propagation using set -o with the pipefail option.",
+        "question": "In Bash, enable pipefail using set -o so a pipeline returns the status of its rightmost failing command, or zero if all commands succeed."
+      },
+      {
+        "id": "embedded-linux-cmd-119",
+        "previous_question": "In Bash, install a trap that runs cleanup when the shell exits using the EXIT pseudo-signal. Use a single-quoted handler.",
+        "question": "In Bash, register the existing cleanup function to run when the shell exits normally or through exit, using trap and the EXIT pseudo-signal. Use a single-quoted handler; this does not handle SIGKILL."
+      },
+      {
+        "id": "embedded-linux-cmd-128",
+        "previous_question": "Send exactly four ICMP echo requests to the lab gateway 192.0.2.1 using ping -c.",
+        "question": "Send four ICMP echo requests to lab gateway 192.0.2.1 using ping -c, then stop. Assume the gateway responds, ping has permission to open its socket, and there is no external interruption."
+      },
+      {
+        "id": "embedded-linux-cmd-131",
+        "previous_question": "Query only A-record answer values for example.com using dig with +short.",
+        "question": "Query A records for example.com using dig with +short. Show compact answers without the normal header and section formatting; a CNAME chain may also appear."
+      },
+      {
+        "id": "embedded-linux-cmd-135",
+        "previous_question": "Fetch only HTTP response headers from https://example.com using curl -I.",
+        "question": "Request HTTP response headers from https://example.com using curl -I (or --head), which sends a HEAD request. Do not follow redirects or fetch a response body."
+      },
+      {
+        "id": "embedded-linux-cmd-136",
+        "previous_question": "Download https://example.com/fw.bin to /tmp/fw.bin using curl with -f, -L and -o. Follow redirects and fail on HTTP error responses.",
+        "question": "In a lab where https://example.com/fw.bin represents a reachable firmware endpoint, download it to writable /tmp/fw.bin using curl with -f, -L and -o. Follow redirects and fail on HTTP error responses."
+      },
+      {
+        "id": "embedded-linux-cmd-139",
+        "previous_question": "As root with tcpdump installed, capture exactly 10 packets on eth0 without hostname or port-name resolution. Use -i, -nn and -c in that order.",
+        "question": "As root with tcpdump installed, capture packets on eth0 and exit after 10 packets have been captured. Disable hostname and port-name resolution. Use -i, -nn and -c in that order; assume sufficient traffic arrives."
+      },
+      {
+        "id": "embedded-linux-cmd-143",
+        "previous_question": "Display registered MTD partitions from procfs using cat.",
+        "question": "On a target with MTD support and /proc/mtd available, display registered MTD device information using cat."
+      },
+      {
+        "id": "embedded-linux-cmd-144",
+        "previous_question": "Display the device-tree model string using cat; assume /proc/device-tree/model exists.",
+        "question": "Display the device-tree model property using cat on /proc/device-tree/model. Assume it exists and is readable; its value is NUL-terminated and may have no trailing newline."
+      },
+      {
+        "id": "embedded-linux-cmd-154",
+        "previous_question": "Read CPU 0's current scaling frequency from sysfs using cat; assume the cpufreq attribute exists.",
+        "question": "Read CPU 0's scaling_cur_freq attribute in kHz using cat. Assume cpufreq exposes the readable attribute; it need not be an instantaneous hardware frequency measurement."
+      },
+      {
+        "id": "embedded-linux-cmd-158",
+        "previous_question": "Print existing U-Boot environment variables using fw_printenv. Assume its configuration correctly identifies the lab environment storage; do not write it.",
+        "question": "With permission to read the configured U-Boot environment storage, print existing environment variables using fw_printenv. Assume its configuration identifies the correct lab storage; do not write it."
+      },
+      {
+        "id": "embedded-linux-cmd-160",
+        "previous_question": "Cross-compile sensor.c to executable sensor with aarch64-linux-gnu-gcc, enabling -Wall and -O2 and naming the output with -o. Assume the toolchain is installed.",
+        "question": "Cross-compile sensor.c to executable sensor with aarch64-linux-gnu-gcc. Place -Wall followed by -O2 before the source file; use -o sensor either immediately before or after sensor.c. Assume the toolchain and required target libraries are installed."
+      },
+      {
+        "id": "embedded-linux-cmd-178",
+        "previous_question": "With access to the Docker daemon, inspect existing container sensor using docker inspect without formatting options.",
+        "question": "With access to the Docker daemon, inspect existing container sensor using docker inspect or docker container inspect without formatting options. Assume no other Docker object shares that name."
+      },
+      {
+        "id": "embedded-linux-cmd-179",
+        "previous_question": "With Docker Compose v2 installed and daemon access, start services from the current compose.yaml in detached mode.",
+        "question": "With Docker Compose v2 installed and daemon access, create and start services from compose.yaml in the current directory in detached mode. Assume no COMPOSE_FILE override and all required images, configuration and resources are available."
+      },
+      {
+        "id": "embedded-linux-cmd-180",
+        "previous_question": "With Docker Compose v2 installed and daemon access, stop and remove the current project's containers and default networks while keeping named volumes. Do not use -v.",
+        "question": "With Docker Compose v2 installed and daemon access, use the current compose.yaml project to stop and remove its service containers and Compose-managed networks while keeping named volumes. External networks remain. Do not use -v."
+      },
+      {
+        "id": "embedded-linux-cmd-182",
+        "previous_question": "Show the last 100 lines of /var/log/messages using tail -n.",
+        "question": "On a target where /var/log/messages exists and is readable, show its last 100 lines using tail -n."
+      },
+      {
+        "id": "embedded-linux-cmd-185",
+        "previous_question": "Identify the format of ./sensor using file with MIME type output only.",
+        "question": "Identify the MIME type of ./sensor using file --mime-type. Keep the default filename prefix and omit the encoding field."
+      },
+      {
+        "id": "embedded-linux-cmd-188",
+        "previous_question": "Trace system calls of ./sensor using strace without extra options.",
+        "question": "Run the executable ./sensor under strace to trace its system calls, without extra options. Assume strace is installed and tracing is permitted."
+      },
+      {
+        "id": "embedded-linux-cmd-191",
+        "previous_question": "Trace only file-related system calls of ./sensor using strace -e trace=file.",
+        "question": "Run executable ./sensor under strace and trace only file-related system calls using -e trace=file. Assume strace is installed and tracing is permitted."
+      },
+      {
+        "id": "embedded-linux-cmd-193",
+        "previous_question": "At an already-open GDB prompt, print backtraces for every thread with full local-variable details. Enter the GDB command only, not a shell invocation.",
+        "question": "At an already-open GDB prompt with the program stopped, print backtraces for every thread with local-variable details using thread apply all bt full. Assume debug information is available; enter the GDB command only."
+      },
+      {
+        "id": "embedded-linux-cmd-195",
+        "previous_question": "Report CPU statistics every second for five reports using vmstat with explicit delay and count.",
+        "question": "Using procps vmstat, produce five reports with a one-second delay between reports. Keep the initial report, whose rate and CPU averages cover time since boot; subsequent reports cover each interval. Supply delay and count explicitly."
+      },
+      {
+        "id": "embedded-linux-cmd-196",
+        "previous_question": "With sysstat installed, display extended disk statistics every second for three reports using iostat -x.",
+        "question": "With sysstat installed, use iostat -x to display CPU and extended device statistics with a one-second interval and three reports total. Keep the first report covering time since boot; later reports cover each interval."
+      },
+      {
+        "id": "embedded-linux-cmd-200",
+        "previous_question": "Verify firmware.bin against the entries in firmware.sha256 using sha256sum -c. Assume the manifest uses paths relative to the current directory.",
+        "question": "Verify firmware.bin using sha256sum -c firmware.sha256. Assume the readable manifest contains one SHA-256 entry for firmware.bin, with its path relative to the current directory."
+      },
+      {
+        "id": "embedded-linux-cmd-045",
+        "previous_question": "Send SIGTERM explicitly to process 1234 using kill and the signal name TERM.",
+        "question": "Send SIGTERM explicitly to process 1234 using kill and the signal name TERM. Assume PID 1234 exists and belongs to your user."
+      },
+      {
+        "id": "embedded-linux-cmd-046",
+        "previous_question": "Send SIGKILL explicitly to process 1234 using kill and the signal name KILL.",
+        "question": "Send SIGKILL explicitly to process 1234 using kill and the signal name KILL. Assume PID 1234 exists and belongs to your user."
+      },
+      {
+        "id": "embedded-linux-cmd-047",
+        "previous_question": "Suspend process 1234 using kill with the signal name STOP.",
+        "question": "Suspend process 1234 using kill with the signal name STOP. Assume PID 1234 exists and belongs to your user."
+      },
+      {
+        "id": "embedded-linux-cmd-048",
+        "previous_question": "Resume process 1234 using kill with the signal name CONT.",
+        "question": "Resume process 1234 using kill with the signal name CONT. Assume PID 1234 exists and belongs to your user."
+      },
+      {
+        "id": "embedded-linux-cmd-063",
+        "previous_question": "Add owner execute permission to /tmp/run.sh without changing its other bits, using symbolic chmod.",
+        "question": "Add owner execute permission to /tmp/run.sh without changing its other bits, using symbolic chmod. Assume the path exists and you own it."
+      },
+      {
+        "id": "embedded-linux-cmd-064",
+        "previous_question": "Remove other-users write permission from /tmp/data.txt without changing other bits, using symbolic chmod.",
+        "question": "Remove other-users write permission from /tmp/data.txt without changing other bits, using symbolic chmod. Assume the path exists and you own it."
+      },
+      {
+        "id": "embedded-linux-cmd-071",
+        "previous_question": "Set the sticky bit on existing shared directory /tmp/shared without changing its other bits, using symbolic chmod.",
+        "question": "Set the sticky bit on existing shared directory /tmp/shared without changing its other bits, using symbolic chmod. Assume the path exists and you own it."
+      },
+      {
+        "id": "embedded-linux-cmd-073",
+        "previous_question": "Remove the setuid bit from /tmp/tool using symbolic chmod.",
+        "question": "Remove the setuid bit from /tmp/tool using symbolic chmod. Assume the path exists and you own it."
+      }
+    ],
+    "documentation": [
+      "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+      "https://man7.org/linux/man-pages/man1/iostat.1.html",
+      "https://man7.org/linux/man-pages/man1/file.1.html",
+      "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+  }
+}

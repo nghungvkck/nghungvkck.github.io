@@ -1,0 +1,1241 @@
+{
+  "topic": "git",
+  "sections": [
+    "Setup & Commits",
+    "Branches & Merging",
+    "Remotes & Collaboration",
+    "Recovery & Stashing",
+    "History & Advanced Workflows"
+  ],
+  "questions": [
+    {
+      "id": "git-task-001",
+      "kind": "command",
+      "question": "You are in a new project directory containing an untracked README.md. Initialize a repository with initial branch main; set repository-local user.name to Linh and user.email to linh@example.com, in that order; stage only README.md; create the first commit with message \"Initial commit\". Git supports init -b and no global identity is assumed. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git init -b main"
+        ],
+        [
+          "git config --local user.name Linh"
+        ],
+        [
+          "git config --local user.email linh@example.com"
+        ],
+        [
+          "git add README.md"
+        ],
+        [
+          "git commit -m \"Initial commit\""
+        ]
+      ],
+      "answers": [
+        "git init -b main\ngit config --local user.name Linh\ngit config --local user.email linh@example.com\ngit add README.md\ngit commit -m \"Initial commit\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-002",
+      "kind": "command",
+      "question": "In an existing repository with identity configured, src/app.py and tests/test_app.py are modified and nothing is staged. First inspect the short status, stage these two paths together in that order, inspect the staged diff, then commit with message \"Add validation\". Leave other files untouched. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git status --short",
+          "git status -s"
+        ],
+        [
+          "git add src/app.py tests/test_app.py"
+        ],
+        [
+          "git diff --staged",
+          "git diff --cached"
+        ],
+        [
+          "git commit -m \"Add validation\""
+        ]
+      ],
+      "answers": [
+        "git status --short\ngit add src/app.py tests/test_app.py\ngit diff --staged\ngit commit -m \"Add validation\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-003",
+      "kind": "command",
+      "question": "README.md and src/app.py have unstaged edits; the index initially matches HEAD. Commit only README.md with message \"Update docs\", then inspect the remaining unstaged diff. Keep src/app.py uncommitted. Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add README.md"
+        ],
+        [
+          "git commit -m \"Update docs\""
+        ],
+        [
+          "git diff"
+        ]
+      ],
+      "answers": [
+        "git add README.md\ngit commit -m \"Update docs\"\ngit diff"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-004",
+      "kind": "command",
+      "question": "The index matches HEAD. A tracked src/obsolete.py was deleted from disk and tracked src/app.py was modified; unrelated untracked files must stay untracked. Stage all tracked modifications and deletions with add -u, inspect the staged diff, then commit with message \"Remove obsolete code\". Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add -u"
+        ],
+        [
+          "git diff --staged",
+          "git diff --cached"
+        ],
+        [
+          "git commit -m \"Remove obsolete code\""
+        ]
+      ],
+      "answers": [
+        "git add -u\ngit diff --staged\ngit commit -m \"Remove obsolete code\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-005",
+      "kind": "command",
+      "question": "The only changes in this repository are tracked edits, a tracked deletion and new files intended for the next commit. Stage every change from the repository root using add -A, inspect short status, then commit with message \"Sync project files\". Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add -A"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ],
+        [
+          "git commit -m \"Sync project files\""
+        ]
+      ],
+      "answers": [
+        "git add -A\ngit status --short\ngit commit -m \"Sync project files\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-006",
+      "kind": "command",
+      "question": "Tracked file src/old.py must become src/new.py; the destination is absent and no changes are staged. Rename it using git mv, inspect the staged diff, then commit with message \"Rename module\". Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git mv src/old.py src/new.py"
+        ],
+        [
+          "git diff --staged",
+          "git diff --cached"
+        ],
+        [
+          "git commit -m \"Rename module\""
+        ]
+      ],
+      "answers": [
+        "git mv src/old.py src/new.py\ngit diff --staged\ngit commit -m \"Rename module\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-007",
+      "kind": "command",
+      "question": "Tracked debug.log matches HEAD and must be removed from both the repository and working tree. Nothing else is staged. Remove it with git rm, inspect short status, then commit with message \"Remove debug log\". Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git rm debug.log"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ],
+        [
+          "git commit -m \"Remove debug log\""
+        ]
+      ],
+      "answers": [
+        "git rm debug.log\ngit status --short\ngit commit -m \"Remove debug log\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-008",
+      "kind": "command",
+      "question": "Tracked .env matches the index. You have already edited .gitignore to ignore .env. Nothing is staged. Stop tracking .env while keeping its local contents; stage .gitignore; commit with message \"Stop tracking local env\". This task does not remove the file from earlier commits. Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git rm --cached .env"
+        ],
+        [
+          "git add .gitignore"
+        ],
+        [
+          "git commit -m \"Stop tracking local env\""
+        ]
+      ],
+      "answers": [
+        "git rm --cached .env\ngit add .gitignore\ngit commit -m \"Stop tracking local env\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-009",
+      "kind": "command",
+      "question": "The most recent commit is local and unpublished. The working tree and index are clean. Replace only its message with \"Fix validation\", then inspect exactly one commit using log --oneline -1. Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git commit --amend -m \"Fix validation\""
+        ],
+        [
+          "git log --oneline -1"
+        ]
+      ],
+      "answers": [
+        "git commit --amend -m \"Fix validation\"\ngit log --oneline -1"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-010",
+      "kind": "command",
+      "question": "You forgot modified tracked file tests/test_app.py in the latest unpublished commit. Nothing is staged and no other edits exist. Stage that path, amend the latest commit without editing its message, then inspect short status. Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Setup & Commits",
+      "difficulty": "basic",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add tests/test_app.py"
+        ],
+        [
+          "git commit --amend --no-edit"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git add tests/test_app.py\ngit commit --amend --no-edit\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-011",
+      "kind": "command",
+      "question": "You are on main with a clean working tree and configured identity. Create and switch to a new branch feature/login, confirm the current branch name using branch --show-current, then publish it to existing remote origin and set its upstream. Assume remote access is available. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git switch -c feature/login",
+          "git checkout -b feature/login"
+        ],
+        [
+          "git branch --show-current"
+        ],
+        [
+          "git push -u origin feature/login",
+          "git push --set-upstream origin feature/login"
+        ]
+      ],
+      "answers": [
+        "git switch -c feature/login\ngit branch --show-current\ngit push -u origin feature/login"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-012",
+      "kind": "command",
+      "question": "You are on feature/docs with a clean tree. main exists and has no upstream changes to fetch. Switch to main; merge feature/docs strictly by fast-forward; delete the merged local feature/docs branch with the safe deletion option. Assume main is an ancestor of feature/docs. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git switch main",
+          "git checkout main"
+        ],
+        [
+          "git merge --ff-only feature/docs"
+        ],
+        [
+          "git branch -d feature/docs"
+        ]
+      ],
+      "answers": [
+        "git switch main\ngit merge --ff-only feature/docs\ngit branch -d feature/docs"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-013",
+      "kind": "command",
+      "question": "You are on feature/api with a clean tree and configured identity. Switch to main; merge feature/api with an explicit merge commit even if fast-forward is possible, using message \"Merge API feature\"; inspect the graph with log --oneline --graph -5. Assume no conflicts. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git switch main",
+          "git checkout main"
+        ],
+        [
+          "git merge --no-ff -m \"Merge API feature\" feature/api"
+        ],
+        [
+          "git log --oneline --graph -5"
+        ]
+      ],
+      "answers": [
+        "git switch main\ngit merge --no-ff -m \"Merge API feature\" feature/api\ngit log --oneline --graph -5"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-014",
+      "kind": "command",
+      "question": "A merge is already paused with a conflict in src/app.py. You have manually resolved that file; it is the only conflicted path. Stage it; finish the merge using commit with message \"Merge resolved API\"; inspect short status. Identity is configured. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add src/app.py"
+        ],
+        [
+          "git commit -m \"Merge resolved API\""
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git add src/app.py\ngit commit -m \"Merge resolved API\"\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-015",
+      "kind": "command",
+      "question": "You started a merge from a clean working tree, and it is now paused with conflicts. Abandon this merge and return to the pre-merge state, then inspect short status. Do not reset branch history. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git merge --abort"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git merge --abort\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-016",
+      "kind": "command",
+      "question": "You are on clean main. Create and switch to a new branch feature/cache; then rename that currently checked-out branch to feature/redis; finally list local branches. Neither new name exists. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git switch -c feature/cache",
+          "git checkout -b feature/cache"
+        ],
+        [
+          "git branch -m feature/redis"
+        ],
+        [
+          "git branch"
+        ]
+      ],
+      "answers": [
+        "git switch -c feature/cache\ngit branch -m feature/redis\ngit branch"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-017",
+      "kind": "command",
+      "question": "You are on clean main with configured identity. Existing feature/search contains changes that apply without conflicts. Squash its changes into the index and working tree, then create one ordinary commit with message \"Add search\". Finally inspect the latest two commits with oneline output. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git merge --squash feature/search"
+        ],
+        [
+          "git commit -m \"Add search\""
+        ],
+        [
+          "git log --oneline -2"
+        ]
+      ],
+      "answers": [
+        "git merge --squash feature/search\ngit commit -m \"Add search\"\ngit log --oneline -2"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-018",
+      "kind": "command",
+      "question": "You are on clean feature/ui with unpublished commits. Local main has advanced. Rebase the current branch onto main, then inspect five commits with oneline output. Assume no conflicts, no empty commits and configured identity. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git rebase main"
+        ],
+        [
+          "git log --oneline -5"
+        ]
+      ],
+      "answers": [
+        "git rebase main\ngit log --oneline -5"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-019",
+      "kind": "command",
+      "question": "A rebase is paused with a conflict only in src/app.py. You have resolved the file. Stage it and continue the rebase, then inspect short status. Assume the editor is configured to accept the message and no further conflicts or empty commits occur. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add src/app.py"
+        ],
+        [
+          "git rebase --continue"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git add src/app.py\ngit rebase --continue\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-020",
+      "kind": "command",
+      "question": "A rebase started from a clean working tree and is now paused with conflicts. Abort it to restore the original branch state; then confirm the branch name with branch --show-current. Enter one Git command per line, in the requested order.",
+      "section": "Branches & Merging",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git rebase --abort"
+        ],
+        [
+          "git branch --show-current"
+        ]
+      ],
+      "answers": [
+        "git rebase --abort\ngit branch --show-current"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-021",
+      "kind": "command",
+      "question": "In an existing local repository, remote origin does not exist. Add origin with URL https://example.com/team/app.git; list remotes with fetch/push URLs; push existing branch main and set its upstream. Treat the URL as an accessible lab Git server with authentication configured. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git remote add origin https://example.com/team/app.git"
+        ],
+        [
+          "git remote -v"
+        ],
+        [
+          "git push -u origin main",
+          "git push --set-upstream origin main"
+        ]
+      ],
+      "answers": [
+        "git remote add origin https://example.com/team/app.git\ngit remote -v\ngit push -u origin main"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-022",
+      "kind": "command",
+      "question": "In an existing repository, origin still uses an old URL. Change it to https://example.com/team/new-app.git; inspect the default fetch URL using remote get-url; fetch origin. Treat the new URL as an accessible lab server and assume credentials are configured. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git remote set-url origin https://example.com/team/new-app.git"
+        ],
+        [
+          "git remote get-url origin"
+        ],
+        [
+          "git fetch origin"
+        ]
+      ],
+      "answers": [
+        "git remote set-url origin https://example.com/team/new-app.git\ngit remote get-url origin\ngit fetch origin"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-023",
+      "kind": "command",
+      "question": "You are on clean main with a configured origin remote. Fetch origin first, then update main only if it can fast-forward to origin/main, then inspect short status. Assume the update is a fast-forward. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git fetch origin"
+        ],
+        [
+          "git merge --ff-only origin/main"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git fetch origin\ngit merge --ff-only origin/main\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-024",
+      "kind": "command",
+      "question": "You have clean local main and an origin remote, but no local feature/payments branch. Fetch origin, then create and switch to local feature/payments explicitly tracking origin/feature/payments. The remote branch exists. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git fetch origin"
+        ],
+        [
+          "git switch -c feature/payments --track origin/feature/payments",
+          "git checkout -b feature/payments --track origin/feature/payments"
+        ]
+      ],
+      "answers": [
+        "git fetch origin\ngit switch -c feature/payments --track origin/feature/payments"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-025",
+      "kind": "command",
+      "question": "You are on clean feature/report with configured identity and unpublished commits. Fetch origin, rebase the current branch onto origin/main, then publish feature/report to origin and set its upstream. Assume no conflicts and that the remote branch is absent. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git fetch origin"
+        ],
+        [
+          "git rebase origin/main"
+        ],
+        [
+          "git push -u origin feature/report",
+          "git push --set-upstream origin feature/report"
+        ]
+      ],
+      "answers": [
+        "git fetch origin\ngit rebase origin/main\ngit push -u origin feature/report"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-026",
+      "kind": "command",
+      "question": "You are on clean main with configured identity. origin/main contains only commits that fast-forward local main. Update with a single pull using --ff-only and explicit remote/branch arguments, then inspect the latest three commits with oneline output. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git pull --ff-only origin main"
+        ],
+        [
+          "git log --oneline -3"
+        ]
+      ],
+      "answers": [
+        "git pull --ff-only origin main\ngit log --oneline -3"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-027",
+      "kind": "command",
+      "question": "The current local branch feature/docs exists and remote origin is configured. Set its upstream to the already-fetched origin/feature/docs without pushing; then list local branches with their upstream details using branch -vv. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git branch --set-upstream-to=origin/feature/docs feature/docs"
+        ],
+        [
+          "git branch -vv"
+        ]
+      ],
+      "answers": [
+        "git branch --set-upstream-to=origin/feature/docs feature/docs\ngit branch -vv"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-028",
+      "kind": "command",
+      "question": "The remote feature/old branch is no longer needed and you are authorized to delete it. Delete only that branch from origin; fetch origin with pruning to remove stale remote-tracking refs; list remote-tracking branches. Assume access is configured. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git push origin --delete feature/old"
+        ],
+        [
+          "git fetch --prune origin"
+        ],
+        [
+          "git branch -r"
+        ]
+      ],
+      "answers": [
+        "git push origin --delete feature/old\ngit fetch --prune origin\ngit branch -r"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-029",
+      "kind": "command",
+      "question": "Origin is your fork; upstream is not configured. Add upstream with https://example.com/team/app.git, fetch it, switch to clean local main, then fast-forward main to upstream/main. Assume main is an ancestor of upstream/main, authentication works and the URL is a lab server. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git remote add upstream https://example.com/team/app.git"
+        ],
+        [
+          "git fetch upstream"
+        ],
+        [
+          "git switch main",
+          "git checkout main"
+        ],
+        [
+          "git merge --ff-only upstream/main"
+        ]
+      ],
+      "answers": [
+        "git remote add upstream https://example.com/team/app.git\ngit fetch upstream\ngit switch main\ngit merge --ff-only upstream/main"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-030",
+      "kind": "command",
+      "question": "You are in a parent directory where app does not exist. Clone the accessible lab repository https://example.com/team/app.git into app, then use git -C app to inspect short status and list all local and remote-tracking branches, in that order. Do not enter cd commands. Enter one Git command per line, in the requested order.",
+      "section": "Remotes & Collaboration",
+      "difficulty": "intermediate",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git clone https://example.com/team/app.git app"
+        ],
+        [
+          "git -C app status --short",
+          "git -C app status -s"
+        ],
+        [
+          "git -C app branch -a"
+        ]
+      ],
+      "answers": [
+        "git clone https://example.com/team/app.git app\ngit -C app status --short\ngit -C app branch -a"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-031",
+      "kind": "command",
+      "question": "src/app.py was accidentally staged, but you want to keep its working-tree edits. HEAD exists. Unstage only that path with restore --staged, inspect its unstaged diff, then inspect short status. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git restore --staged src/app.py"
+        ],
+        [
+          "git diff -- src/app.py"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git restore --staged src/app.py\ngit diff -- src/app.py\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-032",
+      "kind": "command",
+      "question": "Tracked src/debug.py has unwanted unstaged edits and no staged edits. Restore only its working-tree contents from the index, then inspect short status. The edits may be discarded. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git restore src/debug.py"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git restore src/debug.py\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-033",
+      "kind": "command",
+      "question": "Tracked src/app.py has unwanted staged and unstaged edits. Discard both versions and restore that path from HEAD using one restore command with --source=HEAD --staged --worktree in that order; then inspect short status. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git restore --source=HEAD --staged --worktree src/app.py"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git restore --source=HEAD --staged --worktree src/app.py\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-034",
+      "kind": "command",
+      "question": "The working tree is clean. The latest commit is unpublished and has a parent. Remove that commit from the current branch while keeping its changes staged using reset --soft HEAD~1; then inspect the staged diff. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git reset --soft HEAD~1"
+        ],
+        [
+          "git diff --staged",
+          "git diff --cached"
+        ]
+      ],
+      "answers": [
+        "git reset --soft HEAD~1\ngit diff --staged"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-035",
+      "kind": "command",
+      "question": "The working tree is clean. The latest commit is unpublished and has a parent. Remove it from the branch while keeping its changes in the working tree and clearing the index to the parent state, using reset --mixed HEAD~1. Then inspect short status. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git reset --mixed HEAD~1"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git reset --mixed HEAD~1\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-036",
+      "kind": "command",
+      "question": "The current branch has published history and a clean tree. Existing non-merge commit abc1234 introduced a bug. Undo it by creating a new revert commit without opening an editor; inspect the latest two commits with oneline output. Assume configured identity and no conflicts. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git revert --no-edit abc1234"
+        ],
+        [
+          "git log --oneline -2"
+        ]
+      ],
+      "answers": [
+        "git revert --no-edit abc1234\ngit log --oneline -2"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-037",
+      "kind": "command",
+      "question": "You are on feature/ui with tracked unstaged edits and untracked files; nothing is staged. Stash both kinds with message \"WIP UI\", switch to existing main, return to feature/ui, then pop the latest stash. Assume no changes are made on main and the pop applies cleanly. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git stash push -u -m \"WIP UI\""
+        ],
+        [
+          "git switch main",
+          "git checkout main"
+        ],
+        [
+          "git switch feature/ui",
+          "git checkout feature/ui"
+        ],
+        [
+          "git stash pop"
+        ]
+      ],
+      "answers": [
+        "git stash push -u -m \"WIP UI\"\ngit switch main\ngit switch feature/ui\ngit stash pop"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-038",
+      "kind": "command",
+      "question": "The working tree is clean and stash@{0} exists. Inspect its patch using stash show -p; apply it without removing the stash; then list the remaining stashes. Assume no conflicts. Use an explicitly quoted stash@{0} reference. No index restoration is requested. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git stash show -p \"stash@{0}\""
+        ],
+        [
+          "git stash apply \"stash@{0}\""
+        ],
+        [
+          "git stash list"
+        ]
+      ],
+      "answers": [
+        "git stash show -p \"stash@{0}\"\ngit stash apply \"stash@{0}\"\ngit stash list"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-039",
+      "kind": "command",
+      "question": "An ordinary commit was lost after a local reset. You already know its object ID is abc1234. Inspect the latest five reflog entries with reflog -5; create branch rescue at abc1234 without switching; display that commit summary using show --stat. The branch rescue is absent. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git reflog -5"
+        ],
+        [
+          "git branch rescue abc1234"
+        ],
+        [
+          "git show --stat abc1234"
+        ]
+      ],
+      "answers": [
+        "git reflog -5\ngit branch rescue abc1234\ngit show --stat abc1234"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-040",
+      "kind": "command",
+      "question": "The working tree is clean and stash@{0} exists, but its changes should be developed on a separate branch. Inspect the stash patch first; create and switch to a new branch recovery using stash branch with explicit stash@{0}. Assume it applies without conflicts. Quote the explicit stash reference. Enter one Git command per line, in the requested order.",
+      "section": "Recovery & Stashing",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git stash show -p \"stash@{0}\""
+        ],
+        [
+          "git stash branch recovery \"stash@{0}\""
+        ]
+      ],
+      "answers": [
+        "git stash show -p \"stash@{0}\"\ngit stash branch recovery \"stash@{0}\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-041",
+      "kind": "command",
+      "question": "HEAD is the release commit and the working tree is clean. Create annotated tag v1.0.0 with message \"Release 1.0.0\"; inspect it using git show; push only that tag to origin. Assume identity and remote access are configured and the tag is absent locally and remotely. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git tag -a v1.0.0 -m \"Release 1.0.0\""
+        ],
+        [
+          "git show v1.0.0"
+        ],
+        [
+          "git push origin v1.0.0"
+        ]
+      ],
+      "answers": [
+        "git tag -a v1.0.0 -m \"Release 1.0.0\"\ngit show v1.0.0\ngit push origin v1.0.0"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-042",
+      "kind": "command",
+      "question": "You are on clean release with identity configured. Existing non-merge commit abc1234 must be backported while recording its source. Cherry-pick it with -x; inspect the resulting commit with log -1 --format=full. Assume no conflicts. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git cherry-pick -x abc1234"
+        ],
+        [
+          "git log -1 --format=full"
+        ]
+      ],
+      "answers": [
+        "git cherry-pick -x abc1234\ngit log -1 --format=full"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-043",
+      "kind": "command",
+      "question": "A cherry-pick is paused with a conflict only in src/app.py. The file has already been resolved manually. Stage it; continue the cherry-pick; inspect short status. Assume identity and editor are configured, and no more conflicts or empty commits occur. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git add src/app.py"
+        ],
+        [
+          "git cherry-pick --continue"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git add src/app.py\ngit cherry-pick --continue\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-044",
+      "kind": "command",
+      "question": "A cherry-pick sequence started from a clean tree and is paused with conflicts. Abort the sequence to restore the original branch state; inspect short status. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git cherry-pick --abort"
+        ],
+        [
+          "git status --short",
+          "git status -s"
+        ]
+      ],
+      "answers": [
+        "git cherry-pick --abort\ngit status --short"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-045",
+      "kind": "command",
+      "question": "You are on clean main. Create a second worktree at the absent sibling path ../hotfix with a new branch hotfix based on main; list worktrees; after verification remove that still-clean worktree. Do not delete its branch. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git worktree add -b hotfix ../hotfix main"
+        ],
+        [
+          "git worktree list"
+        ],
+        [
+          "git worktree remove ../hotfix"
+        ]
+      ],
+      "answers": [
+        "git worktree add -b hotfix ../hotfix main\ngit worktree list\ngit worktree remove ../hotfix"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-046",
+      "kind": "command",
+      "question": "The current clean repository has a configured submodule libs/core in .gitmodules but its checkout is not initialized. Initialize/update all submodules recursively, then inspect recursive submodule status. Assume required remotes are accessible. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git submodule update --init --recursive"
+        ],
+        [
+          "git submodule status --recursive"
+        ]
+      ],
+      "answers": [
+        "git submodule update --init --recursive\ngit submodule status --recursive"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-047",
+      "kind": "command",
+      "question": "The current commit contains a regression and tag v1.0.0 is known good. Start a bisect session; mark current HEAD bad; mark v1.0.0 good; let bisect run the executable ./test.sh, then reset the bisect session. Assume a clean tree, complete history and a deterministic script returning 0 for good and 1 for bad revisions. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git bisect start"
+        ],
+        [
+          "git bisect bad"
+        ],
+        [
+          "git bisect good v1.0.0"
+        ],
+        [
+          "git bisect run ./test.sh"
+        ],
+        [
+          "git bisect reset"
+        ]
+      ],
+      "answers": [
+        "git bisect start\ngit bisect bad\ngit bisect good v1.0.0\ngit bisect run ./test.sh\ngit bisect reset"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-048",
+      "kind": "command",
+      "question": "You are on clean topic with one or more unpublished ordinary commits after old-base. Transplant those commits onto existing new-base without replaying old-base itself, using rebase --onto with new-base, old-base and topic in that order. Then inspect five commits with oneline graph output. Assume old-base is an ancestor of topic, no conflicts and configured identity. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git rebase --onto new-base old-base topic"
+        ],
+        [
+          "git log --oneline --graph -5"
+        ]
+      ],
+      "answers": [
+        "git rebase --onto new-base old-base topic\ngit log --oneline --graph -5"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-049",
+      "kind": "command",
+      "question": "You are on clean main. Existing feature/patch is exactly two ordinary commits ahead of main. Export those commits to the existing empty directory /tmp/patches using format-patch -o with range main..feature/patch; then list the commits in that range oldest first using log --oneline --reverse. Do not apply them. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git format-patch -o /tmp/patches main..feature/patch"
+        ],
+        [
+          "git log --oneline --reverse main..feature/patch"
+        ]
+      ],
+      "answers": [
+        "git format-patch -o /tmp/patches main..feature/patch\ngit log --oneline --reverse main..feature/patch"
+      ],
+      "placeholder": "Enter one Git command per line…"
+    },
+    {
+      "id": "git-task-050",
+      "kind": "command",
+      "question": "The working tree and index are clean. A trusted patch file /tmp/fix.patch contains a diff that applies to this checkout. Check applicability without changing files; apply it to both index and working tree using apply --index; commit with message \"Apply reviewed fix\". Assume configured identity and no changes occur between check and apply. Enter one Git command per line, in the requested order.",
+      "section": "History & Advanced Workflows",
+      "difficulty": "advanced",
+      "grading": "git_sequence",
+      "steps": [
+        [
+          "git apply --check /tmp/fix.patch"
+        ],
+        [
+          "git apply --index /tmp/fix.patch"
+        ],
+        [
+          "git commit -m \"Apply reviewed fix\""
+        ]
+      ],
+      "answers": [
+        "git apply --check /tmp/fix.patch\ngit apply --index /tmp/fix.patch\ngit commit -m \"Apply reviewed fix\""
+      ],
+      "placeholder": "Enter one Git command per line…"
+    }
+  ],
+  "references": [
+    {
+      "title": "Git init",
+      "url": "https://git-scm.com/docs/git-init"
+    },
+    {
+      "title": "Git config",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "title": "Git add",
+      "url": "https://git-scm.com/docs/git-add"
+    },
+    {
+      "title": "Git commit",
+      "url": "https://git-scm.com/docs/git-commit"
+    },
+    {
+      "title": "Git switch",
+      "url": "https://git-scm.com/docs/git-switch"
+    },
+    {
+      "title": "Git restore",
+      "url": "https://git-scm.com/docs/git-restore"
+    },
+    {
+      "title": "Git merge",
+      "url": "https://git-scm.com/docs/git-merge"
+    },
+    {
+      "title": "Git rebase",
+      "url": "https://git-scm.com/docs/git-rebase"
+    },
+    {
+      "title": "Git remote",
+      "url": "https://git-scm.com/docs/git-remote"
+    },
+    {
+      "title": "Git fetch",
+      "url": "https://git-scm.com/docs/git-fetch"
+    },
+    {
+      "title": "Git push",
+      "url": "https://git-scm.com/docs/git-push"
+    },
+    {
+      "title": "Git stash",
+      "url": "https://git-scm.com/docs/git-stash"
+    },
+    {
+      "title": "Git revert",
+      "url": "https://git-scm.com/docs/git-revert"
+    },
+    {
+      "title": "Git reset",
+      "url": "https://git-scm.com/docs/git-reset"
+    },
+    {
+      "title": "Git worktree",
+      "url": "https://git-scm.com/docs/git-worktree"
+    },
+    {
+      "title": "Git bisect",
+      "url": "https://git-scm.com/docs/git-bisect"
+    },
+    {
+      "title": "Git apply",
+      "url": "https://git-scm.com/docs/git-apply"
+    },
+    {
+      "title": "Git format-patch",
+      "url": "https://git-scm.com/docs/git-format-patch"
+    },
+    {
+      "title": "Git cherry-pick",
+      "url": "https://git-scm.com/docs/git-cherry-pick"
+    },
+    {
+      "title": "Git submodule",
+      "url": "https://git-scm.com/docs/git-submodule"
+    }
+  ]
+}

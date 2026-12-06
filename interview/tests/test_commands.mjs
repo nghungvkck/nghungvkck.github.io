@@ -24,6 +24,60 @@ test('all 20 command exercises have unique IDs and accept their reference answer
     }
 });
 
+test('200 Linux commands accept references and reject changed commands without execution', () => {
+    const bank = JSON.parse(fs.readFileSync(new URL('../data/questions/embedded-linux.json', import.meta.url)));
+    assert.equal(bank.questions.length, 200);
+    for (const q of bank.questions) {
+        for (const answer of q.answers) {
+            assert.equal(checkCommand(answer, q), true, q.id + ': ' + answer);
+            assert.equal(checkCommand('  ' + answer + '  ', q), true);
+            assert.equal(checkCommand(answer + ' extra', q), false);
+            assert.equal(checkCommand(answer + '; echo injected', q), false);
+            assert.equal(checkCommand(answer + '\nwhoami', q), false);
+        }
+        assert.equal(checkCommand('', q), false);
+        assert.equal(checkCommand('unrelated-command', q), false);
+    }
+    assert.equal(checkCommand('cat\u00a0/etc/os-release', bank.questions[5]), false);
+    const printHome = bank.questions[102];
+    assert.equal(checkCommand("printf   '%s\\n'   \"$HOME\"", printHome), true);
+    assert.equal(checkCommand("printf '%s\\n' '$HOME'", printHome), false);
+    assert.equal(checkCommand("printf '%s  \\n' \"$HOME\"", printHome), false);
+    const redirects = bank.questions[107];
+    assert.equal(checkCommand('./sensor 2>&1 > /tmp/sensor.log', redirects), false);
+    assert.equal(checkCommand('./sensor >> /tmp/sensor.log 2>&1', redirects), false);
+});
+
+test('Git tasks require complete ordered multiline sequences and accept declared per-step variants', () => {
+    const bank = JSON.parse(fs.readFileSync(new URL('../data/questions/git.json', import.meta.url)));
+    assert.equal(bank.questions.length, 50);
+    for (const q of bank.questions) {
+        const lines = q.answers[0].split('\n');
+        assert.ok(lines.length >= 2);
+        assert.equal(checkCommand(q.answers[0], q), true, q.id);
+        assert.equal(checkCommand('\n  ' + lines.join('  \r\n\n  ') + '\n', q), true);
+        assert.equal(checkCommand(lines.slice(1).join('\n'), q), false);
+        assert.equal(checkCommand([...lines].reverse().join('\n'), q), false);
+        assert.equal(checkCommand(lines.join(' && '), q), false);
+        assert.equal(checkCommand(q.answers[0] + '\ngit status', q), false);
+        assert.equal(checkCommand(q.answers[0].replace('git ', 'echo '), q), false);
+        for (const [index, variants] of q.steps.entries()) {
+            for (const variant of variants) {
+                const changed = [...lines];
+                changed[index] = variant;
+                assert.equal(checkCommand(changed.join('\n'), q), true, variant);
+                changed[index] += ' extra';
+                assert.equal(checkCommand(changed.join('\n'), q), false);
+            }
+        }
+    }
+    const amend = bank.questions[8];
+    assert.equal(checkCommand("git commit --amend -m 'Fix validation'\ngit log --oneline -1", amend), true);
+    assert.equal(checkCommand('git commit --amend -m "Fix  validation"\ngit log --oneline -1', amend), false);
+    assert.equal(checkCommand('git commit --amend -m "$(whoami)"\ngit log --oneline -1', amend), false);
+    assert.equal(checkCommand('', amend), false);
+});
+
 test('accepts whitespace, quotes, flag aliases, ordering, equals and attached short values', () => {
     const run = questions[4];
     for (const command of [
@@ -87,35 +141,35 @@ test('topic UI provides temporary theory writing spaces and checks command answe
     try {
         await import('../../js/interview.js');
         await new Promise(resolve => setImmediate(resolve));
-        assert.equal(get('topic-list').children.length, 5);
+        assert.equal(get('topic-list').children.length, 8);
         await get('topic-list').children[0].events.click();
         assert.equal(get('questions-view').hidden, false);
         assert.equal(get('question-list').children.length, 1);
         assert.equal(get('body').dataset.mode, 'practice');
-        assert.equal(get('question-count').textContent, '95 questions');
-        assert.equal(get('topic-list').children[0].children[1].textContent, '95 questions');
+        assert.equal(get('question-count').textContent, '105 questions');
+        assert.equal(get('topic-list').children[0].children[1].textContent, '105 questions');
         const buttons = () => get('question-navigation').children.flatMap(group => group.children[1].children);
         const jump = index => {
             buttons()[index].events.click();
             assert.equal(get('question-list').children.length, 1);
-            assert.equal(get('question-position').textContent, `Question ${index + 1} / 95`);
+            assert.equal(get('question-position').textContent, `Question ${index + 1} / 105`);
             assert.equal(buttons().filter(button => button.attributes['aria-current']).length, 1);
             assert.equal(buttons()[index].attributes['aria-current'], 'step');
             return get('question-list').children[0];
         };
-        assert.equal(buttons().length, 95);
+        assert.equal(buttons().length, 105);
 
-        assert.equal(get('question-navigation').children.length, 3);
+        assert.equal(get('question-navigation').children.length, 4);
         assert.equal(get('previous-question').disabled, true);
         assert.equal(get('next-question').disabled, false);
         get('next-question').onclick();
-        assert.equal(get('question-position').textContent, 'Question 2 / 95');
+        assert.equal(get('question-position').textContent, 'Question 2 / 105');
         get('previous-question').onclick();
-        assert.equal(get('question-position').textContent, 'Question 1 / 95');
-        jump(94);
+        assert.equal(get('question-position').textContent, 'Question 1 / 105');
+        jump(104);
         assert.equal(get('next-question').disabled, true);
         get('next-question').onclick();
-        assert.equal(get('question-position').textContent, 'Question 95 / 95');
+        assert.equal(get('question-position').textContent, 'Question 105 / 105');
         for (let index = 0; index < 35; index++) {
             const item = jump(index);
             const [label, textarea] = item.children;
@@ -124,6 +178,16 @@ test('topic UI provides temporary theory writing spaces and checks command answe
             assert.equal(label.htmlFor, textarea.id);
             assert.equal(textarea.autocomplete, 'off');
             assert.equal(textarea.value, '');
+        }
+        for (let index = 95; index < 105; index++) {
+            const item = jump(index);
+            assert.equal(item.children.length, 2);
+            const [label, textarea] = item.children;
+            assert.equal(textarea.rows, 16);
+            assert.equal(label.htmlFor, textarea.id);
+            textarea.value = 'Dockerfile\nFROM example:local';
+            jump(0);
+            assert.equal(jump(index).children[1].value, 'Dockerfile\nFROM example:local');
         }
         const theoryInput = jump(0).children[1];
         theoryInput.value = 'My practice answer';
@@ -181,7 +245,7 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         assert.equal(get('questions-view').hidden, true);
         await get('topic-list').children[0].events.click();
         assert.equal(get('body').dataset.mode, 'practice');
-        assert.equal(get('question-position').textContent, 'Question 1 / 95');
+        assert.equal(get('question-position').textContent, 'Question 1 / 105');
         assert.equal(jump(35).children[1].children[0].value, '');
         const { highlightCode } = await import('../../js/syntax-highlight.mjs');
         const code = new Element('code');
@@ -359,9 +423,87 @@ test('topic UI provides temporary theory writing spaces and checks command answe
         await get('topic-list').children[4].events.click();
         assert.equal(dsJump(0).children[1].value, '');
         assert.equal(dsJump(180).children[1].value, '');
+        await get('topic-list').children[5].events.click();
+        assert.equal(get('question-count').textContent, '70 questions');
+        assert.equal(get('question-navigation').children[1].children[0].textContent, 'SQL query practice');
+        const databaseBank = JSON.parse(fs.readFileSync(new URL('../data/questions/databases.json', import.meta.url)));
+        for (let index = 0; index < 70; index++) {
+            buttons()[index].events.click();
+            const item = get('question-list').children[0];
+            const textarea = item.children.at(-1);
+            assert.equal(item.children[0].textContent, databaseBank.questions[index].question);
+            assert.equal(textarea.tagName, 'textarea');
+            assert.equal(item.children.length, index < 50 ? 2 : 3);
+            if (index >= 50) {
+                assert.equal(item.children[1].children[0].textContent, databaseBank.questions[index].code);
+                assert.equal(textarea.rows, 16);
+            }
+            textarea.value = `Answer ${index}`;
+        }
+        buttons()[50].events.click();
+        assert.equal(get('question-list').children[0].children.at(-1).value, 'Answer 50');
+        await get('topic-list').children[5].events.click();
+        buttons()[50].events.click();
+        assert.equal(get('question-list').children[0].children.at(-1).value, '');
+        await get('topic-list').children[6].events.click();
+        assert.equal(get('question-count').textContent, '200 questions');
+        assert.equal(get('question-navigation').children.length, 10);
+        const linux = JSON.parse(fs.readFileSync(new URL('../data/questions/embedded-linux.json', import.meta.url)));
+        for (let index = 0; index < 200; index++) {
+            buttons()[index].events.click();
+            const item = get('question-list').children[0];
+            assert.equal(item.className, 'command-question');
+            const [label, form, feedback] = item.children;
+            assert.equal(label.textContent, linux.questions[index].question);
+            assert.equal(item.children.length, 3);
+            assert.equal(form.className, 'command-form');
+            const input = form.children[0];
+            assert.equal(input.placeholder, 'Enter a Linux command…');
+            input.value = 'wrong';
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'incorrect');
+            input.events.input();
+            assert.equal(feedback.textContent, '');
+            input.value = linux.questions[index].answers[0];
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'correct');
+        }
+        buttons()[0].events.click();
+        assert.equal(get('question-list').children[0].children[2].dataset.result, 'correct');
+        await get('topic-list').children[6].events.click();
+        assert.equal(get('question-list').children[0].children[1].children[0].value, '');
+        assert.equal(get('question-list').children[0].children[2].textContent, '');
+        await get('topic-list').children[7].events.click();
+        assert.equal(get('questions-view').hidden, false);
+        assert.equal(get('question-count').textContent, '50 questions');
+        assert.equal(get('question-navigation').children.length, 5);
+        const git = JSON.parse(fs.readFileSync(new URL('../data/questions/git.json', import.meta.url)));
+        for (let index = 0; index < 50; index++) {
+            buttons()[index].events.click();
+            const [label, form, feedback] = get('question-list').children[0].children;
+            const input = form.children[0];
+            assert.equal(label.textContent, git.questions[index].question);
+            assert.equal(input.tagName, 'textarea');
+            assert.equal(input.rows, 8);
+            assert.equal(input.attributes['aria-describedby'], feedback.id);
+            input.value = git.questions[index].answers[0].split('\n')[0];
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'incorrect');
+            input.events.input();
+            assert.equal(feedback.textContent, '');
+            input.value = git.questions[index].answers[0];
+            form.events.submit({ preventDefault() {} });
+            assert.equal(feedback.dataset.result, 'correct');
+        }
+        buttons()[0].events.click();
+        assert.equal(get('question-list').children[0].children[1].children[0].value, git.questions[0].answers[0]);
+        assert.equal(get('question-list').children[0].children[2].dataset.result, 'correct');
+        await get('topic-list').children[7].events.click();
+        assert.equal(get('question-list').children[0].children[1].children[0].value, '');
+        assert.equal(get('question-list').children[0].children[2].textContent, '');
         // Switching back keeps the Docker renderer and its bank intact.
         await get('topic-list').children[0].events.click();
-        assert.equal(get('question-count').textContent, '95 questions');
+        assert.equal(get('question-count').textContent, '105 questions');
         assert.equal(jump(0).className, 'theory-question');
     } finally {
         globalThis.document = previousDocument;

@@ -90,13 +90,15 @@ def build():
             previous = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {}
             authored = [{key: value for key, value in q.items() if value not in (None, '', [])}
                         for q in previous.get('questions', [])
-                        if q['kind'] in ('command', 'code_reading')]
+                        if q['kind'] in ('command', 'code_reading', 'code_writing')]
             questions = public_rows + authored
             if len({q['id'] for q in questions}) != len(questions):
                 raise ValueError(f'Duplicate question IDs in {topic}')
             bank_counts[topic] = len(questions)
             document = {'schema_version': 2, 'topic': topic_info,
                         'source': sources[0], 'questions': questions}
+            if previous.get('grading_note'):
+                document['grading_note'] = previous['grading_note']
             if previous.get('references'):
                 document['references'] = previous['references']
             documents.append((target, document))

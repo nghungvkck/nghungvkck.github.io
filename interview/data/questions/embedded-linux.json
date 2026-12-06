@@ -1,0 +1,2510 @@
+{
+  "schema_version": 2,
+  "topic": {
+    "id": "embedded-linux",
+    "name": "Embedded Linux",
+    "collection_year": 2026
+  },
+  "source": {
+    "id": "embedded-linux-authored",
+    "topic_id": "embedded-linux",
+    "path": "interview/sources/embedded-linux-commands.json",
+    "sha256": "3180407b31553f5d662843184e82aaa93bfe34ce86ad3fa859ee33a4b24df033",
+    "page_count": 10,
+    "extraction_method": "authored_command_sections"
+  },
+  "questions": [
+    {
+      "id": "embedded-linux-cmd-001",
+      "kind": "command",
+      "question": "Print the absolute path of the current working directory using pwd with its default logical-path behavior.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "pwd"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-002",
+      "kind": "command",
+      "question": "Print the effective username.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "whoami"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-003",
+      "kind": "command",
+      "question": "Display the UID, GID and supplementary groups of the current user.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "id"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-004",
+      "kind": "command",
+      "question": "Display the kernel release only.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "uname -r"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-005",
+      "kind": "command",
+      "question": "Display the machine hardware architecture only.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "uname -m",
+        "arch"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-006",
+      "kind": "command",
+      "question": "Display distribution identification from /etc/os-release using cat.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /etc/os-release"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-007",
+      "kind": "command",
+      "question": "Show how long the system has been running and its load averages.",
+      "section": "Linux Fundamentals",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "uptime"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-008",
+      "kind": "command",
+      "question": "Print the current date as YYYY-MM-DD using date.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "date +%F",
+        "date +%Y-%m-%d"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-009",
+      "kind": "command",
+      "question": "Print the current Unix timestamp in seconds using date.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "date +%s"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-010",
+      "kind": "command",
+      "question": "Display the hostname using hostname.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "hostname"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-011",
+      "kind": "command",
+      "question": "Display all exported environment variables available to child processes using printenv or env without arguments.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "printenv",
+        "env"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-012",
+      "kind": "command",
+      "question": "Print only the PATH variable using printenv.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "printenv PATH"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-013",
+      "kind": "command",
+      "question": "In Bash, show how the name ls resolves using command -v. The result may identify an executable, alias or function.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "command -v ls"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-014",
+      "kind": "command",
+      "question": "Open the manual page for the ls command.",
+      "section": "Linux Fundamentals",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "man ls"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-015",
+      "kind": "command",
+      "question": "Display the GNU cp built-in help without opening a manual pager.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "cp --help"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-016",
+      "kind": "command",
+      "question": "Show the available processor count for the current process using nproc.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "nproc"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-017",
+      "kind": "command",
+      "question": "From /proc/loadavg, print only the first whitespace-separated field using awk and the single-quoted program '{print $1}'.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "awk '{print $1}' /proc/loadavg"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-018",
+      "kind": "command",
+      "question": "Count occurrences of each distinct line in /tmp/events.txt. Use sort followed by a pipe into uniq -c; leave results in the order produced by sort.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "sort /tmp/events.txt | uniq -c"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-019",
+      "kind": "command",
+      "question": "Print the third colon-separated field from every line of /etc/passwd using cut -d with a single-quoted colon and -f.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "cut -d ':' -f 3 /etc/passwd"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-020",
+      "kind": "command",
+      "question": "Display only lines 10 through 20 inclusive of /tmp/events.txt using sed -n and the single-quoted address expression 10,20p.",
+      "section": "Linux Fundamentals",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "sed -n '10,20p' /tmp/events.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-021",
+      "kind": "command",
+      "question": "List all entries in the current directory, including dot files, in long format. Use ls with -l and -a.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ls -la",
+        "ls -al",
+        "ls -l -a",
+        "ls -a -l"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-022",
+      "kind": "command",
+      "question": "Create /tmp/lab/logs and any missing parent directories using mkdir.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "mkdir -p /tmp/lab/logs"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-023",
+      "kind": "command",
+      "question": "Change the current shell directory to /etc.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cd /etc"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-024",
+      "kind": "command",
+      "question": "Return to the previous working directory using cd.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cd -"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-025",
+      "kind": "command",
+      "question": "Using touch, create /tmp/lab.txt as an empty file if absent, or update its access and modification timestamps if it already exists. Assume the path is a regular file when present.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "touch /tmp/lab.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-026",
+      "kind": "command",
+      "question": "Copy /etc/hosts to /tmp/hosts.backup using cp without extra options.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cp /etc/hosts /tmp/hosts.backup"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-027",
+      "kind": "command",
+      "question": "Copy the existing directory /opt/app recursively to the absent destination /tmp/app, preserving metadata with cp archive mode.",
+      "section": "File System & Directory Structure",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cp -a /opt/app /tmp/app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-028",
+      "kind": "command",
+      "question": "Rename the existing regular file /tmp/old.log to /tmp/new.log using mv. Assume /tmp/new.log does not exist and you can write to /tmp.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "mv /tmp/old.log /tmp/new.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-029",
+      "kind": "command",
+      "question": "Remove the empty directory /tmp/empty using rmdir.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "rmdir /tmp/empty"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-030",
+      "kind": "command",
+      "question": "Create a symbolic link named /tmp/app.conf whose target is /etc/app.conf using ln. Assume /tmp/app.conf does not already exist.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ln -s /etc/app.conf /tmp/app.conf"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-031",
+      "kind": "command",
+      "question": "Resolve /tmp/app.conf to a canonical absolute path with GNU readlink; assume the target exists.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "readlink -f /tmp/app.conf"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-032",
+      "kind": "command",
+      "question": "Find regular files named app.log anywhere below /var/log using find; quote the name with single quotes.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "find /var/log -type f -name 'app.log'"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-033",
+      "kind": "command",
+      "question": "Show only the total disk usage of /opt/app in human-readable units using du.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "du -sh /opt/app",
+        "du -hs /opt/app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-034",
+      "kind": "command",
+      "question": "Display the first 20 lines of /var/log/app.log using head -n.",
+      "section": "File System & Directory Structure",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "head -n 20 /var/log/app.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-035",
+      "kind": "command",
+      "question": "Display the last 50 lines of /var/log/app.log using tail -n.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "tail -n 50 /var/log/app.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-036",
+      "kind": "command",
+      "question": "Follow /var/log/app.log by filename and retry if it is rotated or temporarily absent, using GNU tail.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "tail -F /var/log/app.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-037",
+      "kind": "command",
+      "question": "Create a gzip-compressed archive /tmp/app.tar.gz containing app relative to /opt, using tar with -C.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "tar -czf /tmp/app.tar.gz -C /opt app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-038",
+      "kind": "command",
+      "question": "Extract /tmp/app.tar.gz into the existing directory /tmp/restore using tar with -C.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "tar -xzf /tmp/app.tar.gz -C /tmp/restore"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-039",
+      "kind": "command",
+      "question": "Find regular files below /var/log larger than 10 MiB using GNU find -size +10M. Do not delete files.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "find /var/log -type f -size +10M"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-040",
+      "kind": "command",
+      "question": "Find regular files under /opt/app and compute SHA-256 hashes using GNU find -exec with batched {} +. Quote neither {} nor + and do not use a pipeline, so paths with spaces remain safe.",
+      "section": "File System & Directory Structure",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "find /opt/app -type f -exec sha256sum {} +"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-041",
+      "kind": "command",
+      "question": "List every process using procps ps with the -e and -f options.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ps -ef",
+        "ps -fe",
+        "ps -e -f"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-042",
+      "kind": "command",
+      "question": "Display PID, parent PID and command name for process 1234 with ps; specify those columns in that order.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ps -p 1234 -o pid,ppid,comm"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-043",
+      "kind": "command",
+      "question": "Open the interactive process monitor top without extra options.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "top"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-044",
+      "kind": "command",
+      "question": "Find PIDs whose process name (comm, not the full command line) is exactly sensor-daemon using procps pgrep -x.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "pgrep -x sensor-daemon"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-045",
+      "kind": "command",
+      "question": "Send SIGTERM explicitly to process 1234 using kill and the signal name TERM. Assume PID 1234 exists and belongs to your user.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "kill -TERM 1234",
+        "kill -s TERM 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-046",
+      "kind": "command",
+      "question": "Send SIGKILL explicitly to process 1234 using kill and the signal name KILL. Assume PID 1234 exists and belongs to your user.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "kill -KILL 1234",
+        "kill -s KILL 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-047",
+      "kind": "command",
+      "question": "Suspend process 1234 using kill with the signal name STOP. Assume PID 1234 exists and belongs to your user.",
+      "section": "Process & Thread Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "kill -STOP 1234",
+        "kill -s STOP 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-048",
+      "kind": "command",
+      "question": "Resume process 1234 using kill with the signal name CONT. Assume PID 1234 exists and belongs to your user.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "kill -CONT 1234",
+        "kill -s CONT 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-049",
+      "kind": "command",
+      "question": "List jobs managed by the current interactive shell with their PIDs.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "jobs -l"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-050",
+      "kind": "command",
+      "question": "In an interactive Bash shell with job control enabled, bring existing job 1 to the foreground using its explicit job specification.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "fg %1"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-051",
+      "kind": "command",
+      "question": "In an interactive Bash shell with job control enabled, resume stopped job 1 in the background using its explicit job specification.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "bg %1"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-052",
+      "kind": "command",
+      "question": "Start sleep for 60 seconds as a background job.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "sleep 60 &"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-053",
+      "kind": "command",
+      "question": "Start executable ./worker using nice -n with a niceness adjustment of +10 relative to the inherited niceness. Do not request an absolute niceness value.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "nice -n 10 ./worker"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-054",
+      "kind": "command",
+      "question": "Set the niceness of existing PID 1234 to 5 using renice -n and -p. Assume sufficient permission.",
+      "section": "Process & Thread Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "renice -n 5 -p 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-055",
+      "kind": "command",
+      "question": "List the threads of process 1234 using procps ps -T.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "ps -T -p 1234",
+        "ps -p 1234 -T"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-056",
+      "kind": "command",
+      "question": "Open top in thread mode, restricted to PID 1234.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "top -H -p 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-057",
+      "kind": "command",
+      "question": "List the open-file-descriptor entries for existing PID 1234 in long format using ls and /proc/1234/fd. Assume permission to inspect that process.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "ls -l /proc/1234/fd"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-058",
+      "kind": "command",
+      "question": "Display process 1234's status fields from procfs with cat.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /proc/1234/status"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-059",
+      "kind": "command",
+      "question": "Wait in the current shell for its child PID 1234 to exit using wait.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "wait 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-060",
+      "kind": "command",
+      "question": "Start ./worker pinned to CPU 0 using taskset -c; assume CPU 0 is allowed for this process.",
+      "section": "Process & Thread Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "taskset -c 0 ./worker"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-061",
+      "kind": "command",
+      "question": "Set the permission bits of existing regular file /tmp/run.sh to owner rwx, group r-x and others r-x using a three-digit numeric chmod mode. Assume you own the file.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod 755 /tmp/run.sh"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-062",
+      "kind": "command",
+      "question": "Set the permission bits of existing regular file /tmp/secret.key to owner rw- and no permissions for group or others using a three-digit numeric chmod mode. Assume you own the file.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod 600 /tmp/secret.key"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-063",
+      "kind": "command",
+      "question": "Add owner execute permission to /tmp/run.sh without changing its other bits, using symbolic chmod. Assume the path exists and you own it.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod u+x /tmp/run.sh"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-064",
+      "kind": "command",
+      "question": "Remove other-users write permission from /tmp/data.txt without changing other bits, using symbolic chmod. Assume the path exists and you own it.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod o-w /tmp/data.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-065",
+      "kind": "command",
+      "question": "As root, change owner and group of /opt/app to app:app without recursion, using chown.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chown app:app /opt/app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-066",
+      "kind": "command",
+      "question": "As root, recursively change owner and group of /opt/app to app:app using chown -R.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chown -R app:app /opt/app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-067",
+      "kind": "command",
+      "question": "Change the group of /tmp/report.txt to developers using chgrp; assume you own the file and belong to that group.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "chgrp developers /tmp/report.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-068",
+      "kind": "command",
+      "question": "Set the current shell's creation mask to octal 027 using umask.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "umask 027"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-069",
+      "kind": "command",
+      "question": "Display the current shell's creation mask as symbolic permissions.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "umask -S"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-070",
+      "kind": "command",
+      "question": "Display the owner name, group name and octal permission bits of /tmp/data.txt using GNU stat with single-quoted format '%U %G %a'.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "stat -c '%U %G %a' /tmp/data.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-071",
+      "kind": "command",
+      "question": "Set the sticky bit on existing shared directory /tmp/shared without changing its other bits, using symbolic chmod. Assume the path exists and you own it.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod +t /tmp/shared",
+        "chmod o+t /tmp/shared"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-072",
+      "kind": "command",
+      "question": "Set the setgid bit on existing directory /srv/team without changing other permission bits, using symbolic chmod. Assume sufficient permission.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod g+s /srv/team"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-073",
+      "kind": "command",
+      "question": "Remove the setuid bit from /tmp/tool using symbolic chmod. Assume the path exists and you own it.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "chmod u-s /tmp/tool"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-074",
+      "kind": "command",
+      "question": "Find regular files below /opt/app that are writable by other users, using find -perm -0002.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "find /opt/app -type f -perm -0002"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-075",
+      "kind": "command",
+      "question": "Find regular files below /usr/local/bin with the setuid bit set, using find -perm -4000.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "find /usr/local/bin -type f -perm -4000"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-076",
+      "kind": "command",
+      "question": "Display the access-control list of /srv/data using getfacl; assume ACL tools are installed.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "getfacl /srv/data"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-077",
+      "kind": "command",
+      "question": "As the file owner with ACL tools installed, grant user alice read/write access to regular file /srv/data/report.txt using setfacl -m. Allow the default ACL mask recalculation; preserve other ACL entries.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "setfacl -m u:alice:rw /srv/data/report.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-078",
+      "kind": "command",
+      "question": "As the directory owner with ACL tools installed, add a default ACL entry granting group developers rwx on /srv/team using setfacl -m. This entry applies to newly created children subject to their creation mode; do not modify existing children.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "setfacl -m d:g:developers:rwx /srv/team"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-079",
+      "kind": "command",
+      "question": "Display file capabilities of /usr/local/bin/sensor using getcap.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "getcap /usr/local/bin/sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-080",
+      "kind": "command",
+      "question": "As root, grant only cap_net_bind_service effective and permitted capabilities to /usr/local/bin/server using setcap.",
+      "section": "File Permissions & Ownership",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "setcap cap_net_bind_service=ep /usr/local/bin/server"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-081",
+      "kind": "command",
+      "question": "On a systemd-based target, display runtime status of sensor.service without a pager.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl status sensor.service --no-pager",
+        "systemctl --no-pager status sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-082",
+      "kind": "command",
+      "question": "As root on a systemd target, start sensor.service now.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl start sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-083",
+      "kind": "command",
+      "question": "As root on a systemd target, stop sensor.service now.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl stop sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-084",
+      "kind": "command",
+      "question": "As root on a systemd target, restart sensor.service.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl restart sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-085",
+      "kind": "command",
+      "question": "As root on a systemd target, enable sensor.service using its existing [Install] directives without starting it now. Assume the unit is unmasked and has valid boot-target installation directives.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl enable sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-086",
+      "kind": "command",
+      "question": "As root on a systemd target, remove the enablement symlinks for sensor.service without stopping its current instance. Use systemctl disable; other units may still activate the service.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl disable sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-087",
+      "kind": "command",
+      "question": "As root on a systemd target, enable sensor.service and start it immediately in one systemctl invocation.",
+      "section": "Service & System Management",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl enable --now sensor.service",
+        "systemctl --now enable sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-088",
+      "kind": "command",
+      "question": "As root on a systemd target, reload unit definitions after editing a unit file.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl daemon-reload"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-089",
+      "kind": "command",
+      "question": "On a systemd target, list failed units without a pager.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl --failed --no-pager",
+        "systemctl list-units --failed --no-pager"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-090",
+      "kind": "command",
+      "question": "As root on a systemd target, mask the vendor unit sensor.service to block future starts; do not request an immediate stop. Assume no unit file or override occupies /etc/systemd/system/sensor.service.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl mask sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-091",
+      "kind": "command",
+      "question": "As root on a systemd target, unmask sensor.service.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl unmask sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-092",
+      "kind": "command",
+      "question": "Display sensor.service's unit configuration and drop-ins using systemctl cat without a pager.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl cat sensor.service --no-pager",
+        "systemctl --no-pager cat sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-093",
+      "kind": "command",
+      "question": "Display the systemd default target name.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl get-default"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-094",
+      "kind": "command",
+      "question": "As root on a systemd target, set multi-user.target as the default for future boots.",
+      "section": "Service & System Management",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "systemctl set-default multi-user.target"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-095",
+      "kind": "command",
+      "question": "On a systemd target with permission to read the system journal, display sensor.service entries from the current boot without a pager. Use journalctl with -u and -b.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "journalctl -u sensor.service -b --no-pager",
+        "journalctl -b -u sensor.service --no-pager"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-096",
+      "kind": "command",
+      "question": "On a systemd target with permission to read the system journal, display the recent journal entries for sensor.service and continue following new entries using journalctl -u and -f.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "journalctl -u sensor.service -f",
+        "journalctl -f -u sensor.service"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-097",
+      "kind": "command",
+      "question": "On a systemd target with permission to read the system journal, display current-boot kernel journal entries without a pager using journalctl -k and -b.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "journalctl -k -b --no-pager",
+        "journalctl -b -k --no-pager"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-098",
+      "kind": "command",
+      "question": "As root on a systemd target, set the system timezone to UTC using timedatectl.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "timedatectl set-timezone UTC"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-099",
+      "kind": "command",
+      "question": "As root on a systemd target with a supported network time synchronization service installed, enable automatic time synchronization using timedatectl set-ntp with the value true.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "timedatectl set-ntp true"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-100",
+      "kind": "command",
+      "question": "On a BusyBox target with init scripts instead of systemd, run the supplied /etc/init.d/S50sensor script with its start action as root.",
+      "section": "Service & System Management",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "/etc/init.d/S50sensor start"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-101",
+      "kind": "command",
+      "question": "In Bash, export BOARD with the literal value arm64 for subsequent child processes.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "export BOARD=arm64",
+        "export BOARD='arm64'",
+        "export BOARD=\"arm64\""
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-102",
+      "kind": "command",
+      "question": "In Bash, remove the BOARD shell variable using unset.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "unset BOARD"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-103",
+      "kind": "command",
+      "question": "In Bash, print the value of the HOME environment variable followed by a newline using printf with the single-quoted format '%s\\n' and a double-quoted variable expansion.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "printf '%s\\n' \"$HOME\""
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-104",
+      "kind": "command",
+      "question": "In Bash, print the previous command's exit status using printf with the single-quoted format '%s\\n' and a double-quoted expansion of ?. Do not run another command first.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "printf '%s\\n' \"$?\""
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-105",
+      "kind": "command",
+      "question": "Run ./sensor and redirect only stdout to /tmp/sensor.out, truncating or creating that file. Use the > operator.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "./sensor > /tmp/sensor.out"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-106",
+      "kind": "command",
+      "question": "Run ./sensor and append only stdout to /tmp/sensor.out using >>.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "./sensor >> /tmp/sensor.out"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-107",
+      "kind": "command",
+      "question": "Run ./sensor and redirect only stderr to /tmp/sensor.err using 2>.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "./sensor 2> /tmp/sensor.err"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-108",
+      "kind": "command",
+      "question": "In Bash, run ./sensor with stdout truncated into /tmp/sensor.log and stderr redirected to the same stream. Use > followed by 2>&1.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "./sensor > /tmp/sensor.log 2>&1"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-109",
+      "kind": "command",
+      "question": "Pass /tmp/input.txt as stdin to ./parser using input redirection.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "./parser < /tmp/input.txt"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-110",
+      "kind": "command",
+      "question": "Pipe stdout of ./sensor into tee so it is both displayed and written to /tmp/sensor.log. Do not append.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "./sensor | tee /tmp/sensor.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-111",
+      "kind": "command",
+      "question": "In a non-interactive Bash script, enable errexit using the short form of set. A failing standalone simple command should cause exit; Bash exceptions for conditions, &&/|| lists and other documented contexts still apply.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "set -e"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-112",
+      "kind": "command",
+      "question": "In Bash, enable nounset using the short form of set so expansion of an unset ordinary variable is an error. Exempt forms such as ${name:-default} remain valid.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "set -u"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-113",
+      "kind": "command",
+      "question": "In Bash, enable pipefail using set -o so a pipeline returns the status of its rightmost failing command, or zero if all commands succeed.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "set -o pipefail"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-114",
+      "kind": "command",
+      "question": "In Bash, enable execution tracing using set -x.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "set -x"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-115",
+      "kind": "command",
+      "question": "In Bash, assign the output of pwd to variable current using command substitution; quote the substitution with double quotes.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "current=\"$(pwd)\""
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-116",
+      "kind": "command",
+      "question": "In Bash, test whether /etc/app.conf is a regular file using [ and -f. Do not wrap it in an if statement.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "[ -f /etc/app.conf ]"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-117",
+      "kind": "command",
+      "question": "In Bash, test whether COUNT is numerically greater than zero using [ and -gt, with COUNT double-quoted. Assume COUNT contains an integer.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "[ \"$COUNT\" -gt 0 ]"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-118",
+      "kind": "command",
+      "question": "Write a one-line Bash for loop over the literal words red green blue, printing each on its own line using printf '%s\\n' \"$color\". Use the loop variable color and semicolons after the list and printf command.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "for color in red green blue; do printf '%s\\n' \"$color\"; done"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-119",
+      "kind": "command",
+      "question": "In Bash, register the existing cleanup function to run when the shell exits normally or through exit, using trap and the EXIT pseudo-signal. Use a single-quoted handler; this does not handle SIGKILL.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "trap 'cleanup' EXIT"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-120",
+      "kind": "command",
+      "question": "In Bash, execute ./configure and run make only if ./configure succeeds, using &&.",
+      "section": "Shell & Bash Scripting",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "./configure && make"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-121",
+      "kind": "command",
+      "question": "Display network interfaces and addresses using ip with the short subcommand addr.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip addr",
+        "ip addr show"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-122",
+      "kind": "command",
+      "question": "Display link-layer interfaces using ip link.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip link",
+        "ip link show"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-123",
+      "kind": "command",
+      "question": "Display the main IPv4 routing table using ip route.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip route",
+        "ip route show"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-124",
+      "kind": "command",
+      "question": "As root, bring interface eth0 up using ip link set.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip link set eth0 up",
+        "ip link set dev eth0 up"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-125",
+      "kind": "command",
+      "question": "As root in an isolated lab, add 192.0.2.10/24 to eth0 using ip addr add.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip addr add 192.0.2.10/24 dev eth0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-126",
+      "kind": "command",
+      "question": "As root in an isolated lab, remove 192.0.2.10/24 from eth0 using ip addr del.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip addr del 192.0.2.10/24 dev eth0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-127",
+      "kind": "command",
+      "question": "As root in an isolated lab with a reachable gateway and no default route, add a default route via 192.0.2.1 on eth0.",
+      "section": "Network",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "ip route add default via 192.0.2.1 dev eth0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-128",
+      "kind": "command",
+      "question": "Send four ICMP echo requests to lab gateway 192.0.2.1 using ping -c, then stop. Assume the gateway responds, ping has permission to open its socket, and there is no external interruption.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ping -c 4 192.0.2.1"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-129",
+      "kind": "command",
+      "question": "Display listening TCP sockets numerically using ss with -l, -t and -n.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ss -ltn",
+        "ss -tln",
+        "ss -l -t -n"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-130",
+      "kind": "command",
+      "question": "As root, display listening TCP and UDP sockets numerically with associated process information using ss and grouped -tulnp.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ss -tulnp",
+        "ss -tunlp"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-131",
+      "kind": "command",
+      "question": "Query A records for example.com using dig with +short. Show compact answers without the normal header and section formatting; a CNAME chain may also appear.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "dig +short example.com A",
+        "dig example.com A +short"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-132",
+      "kind": "command",
+      "question": "Display configured resolver information from /etc/resolv.conf using cat.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /etc/resolv.conf"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-133",
+      "kind": "command",
+      "question": "Display the route the kernel would use to reach 198.51.100.20 using ip route get.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ip route get 198.51.100.20"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-134",
+      "kind": "command",
+      "question": "Display neighbor-cache entries for eth0 using ip neigh show.",
+      "section": "Network",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "ip neigh show dev eth0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-135",
+      "kind": "command",
+      "question": "Request HTTP response headers from https://example.com using curl -I (or --head), which sends a HEAD request. Do not follow redirects or fetch a response body.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "curl -I https://example.com",
+        "curl --head https://example.com"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-136",
+      "kind": "command",
+      "question": "In a lab where https://example.com/fw.bin represents a reachable firmware endpoint, download it to writable /tmp/fw.bin using curl with -f, -L and -o. Follow redirects and fail on HTTP error responses.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "curl -fL -o /tmp/fw.bin https://example.com/fw.bin",
+        "curl -f -L -o /tmp/fw.bin https://example.com/fw.bin"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-137",
+      "kind": "command",
+      "question": "Connect as root to the authorized lab target at 192.0.2.10 using ssh.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "ssh root@192.0.2.10"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-138",
+      "kind": "command",
+      "question": "Copy local firmware.bin to /tmp/firmware.bin on authorized target 192.0.2.10 as user root using scp.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "scp firmware.bin root@192.0.2.10:/tmp/firmware.bin"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-139",
+      "kind": "command",
+      "question": "As root with tcpdump installed, capture packets on eth0 and exit after 10 packets have been captured. Disable hostname and port-name resolution. Use -i, -nn and -c in that order; assume sufficient traffic arrives.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "tcpdump -i eth0 -nn -c 10"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-140",
+      "kind": "command",
+      "question": "Test a TCP connection to port 22 on the authorized lab target 192.0.2.10 using OpenBSD nc with -z and -v.",
+      "section": "Network",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "nc -zv 192.0.2.10 22",
+        "nc -vz 192.0.2.10 22"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-141",
+      "kind": "command",
+      "question": "Display CPU information exported through procfs using cat.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /proc/cpuinfo"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-142",
+      "kind": "command",
+      "question": "Display the kernel boot command line using cat.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /proc/cmdline"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-143",
+      "kind": "command",
+      "question": "On a target with MTD support and /proc/mtd available, display registered MTD device information using cat.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /proc/mtd"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-144",
+      "kind": "command",
+      "question": "Display the device-tree model property using cat on /proc/device-tree/model. Assume it exists and is readable; its value is NUL-terminated and may have no trailing newline.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /proc/device-tree/model"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-145",
+      "kind": "command",
+      "question": "Display all currently loaded kernel modules using lsmod.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "lsmod"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-146",
+      "kind": "command",
+      "question": "As root on a lab target, load the i2c-dev module and its dependencies with modprobe.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "modprobe i2c-dev",
+        "modprobe i2c_dev"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-147",
+      "kind": "command",
+      "question": "As root on a lab target, unload the unused i2c-dev module using modprobe -r.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "modprobe -r i2c-dev",
+        "modprobe -r i2c_dev"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-148",
+      "kind": "command",
+      "question": "Display metadata for the kernel module i2c-dev using modinfo.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "modinfo i2c-dev",
+        "modinfo i2c_dev"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-149",
+      "kind": "command",
+      "question": "Display the module dependency information for i2c-dev without loading modules, using modprobe --show-depends.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "modprobe --show-depends i2c-dev",
+        "modprobe --show-depends i2c_dev"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-150",
+      "kind": "command",
+      "question": "Display block devices with columns NAME,SIZE,TYPE,MOUNTPOINT in that order, using lsblk -o.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "lsblk -o NAME,SIZE,TYPE,MOUNTPOINT"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-151",
+      "kind": "command",
+      "question": "List I2C adapters using i2cdetect -l; do not scan a bus or communicate with peripheral addresses.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "i2cdetect -l"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-152",
+      "kind": "command",
+      "question": "List GPIO chips using libgpiod gpiodetect without arguments; assume its command-line tools are installed.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "gpiodetect"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-153",
+      "kind": "command",
+      "question": "Inspect line metadata for gpiochip0 using libgpiod 2.x gpioinfo with -c; do not request or change output values.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "gpioinfo -c gpiochip0",
+        "gpioinfo --chip gpiochip0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-154",
+      "kind": "command",
+      "question": "Read CPU 0's scaling_cur_freq attribute in kHz using cat. Assume cpufreq exposes the readable attribute; it need not be an instantaneous hardware frequency measurement.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-155",
+      "kind": "command",
+      "question": "Read thermal zone 0's temperature attribute using cat; assume it exists. Do not convert the returned units.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "cat /sys/class/thermal/thermal_zone0/temp"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-156",
+      "kind": "command",
+      "question": "As a user with device access, display all UART settings for /dev/ttyS0 using GNU stty -F and -a. Do not change settings.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "stty -F /dev/ttyS0 -a",
+        "stty -a -F /dev/ttyS0"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-157",
+      "kind": "command",
+      "question": "As root, observe kernel uevents using udevadm monitor --kernel on a target that uses udev.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "udevadm monitor --kernel"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-158",
+      "kind": "command",
+      "question": "With permission to read the configured U-Boot environment storage, print existing environment variables using fw_printenv. Assume its configuration identifies the correct lab storage; do not write it.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "fw_printenv"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-159",
+      "kind": "command",
+      "question": "On a build host with dtc installed, decompile board.dtb into DTS text at /tmp/board.dts. Use -I dtb, -O dts and -o in that order; do not deploy it.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "dtc -I dtb -O dts -o /tmp/board.dts board.dtb"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-160",
+      "kind": "command",
+      "question": "Cross-compile sensor.c to executable sensor with aarch64-linux-gnu-gcc. Place -Wall followed by -O2 before the source file; use -o sensor either immediately before or after sensor.c. Assume the toolchain and required target libraries are installed.",
+      "section": "Hardware & Embedded Linux",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "aarch64-linux-gnu-gcc -Wall -O2 -o sensor sensor.c",
+        "aarch64-linux-gnu-gcc -Wall -O2 sensor.c -o sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-161",
+      "kind": "command",
+      "question": "As root on Debian/Ubuntu, refresh package index metadata without upgrading packages, using apt-get.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "apt-get update"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-162",
+      "kind": "command",
+      "question": "As root on Debian/Ubuntu, install strace using apt-get install without automatic yes flags.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "apt-get install strace"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-163",
+      "kind": "command",
+      "question": "As root on Debian/Ubuntu, remove strace and its package configuration files using apt-get purge.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "apt-get purge strace"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-164",
+      "kind": "command",
+      "question": "On Debian/Ubuntu, list files installed by the strace package using dpkg -L.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "dpkg -L strace"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-165",
+      "kind": "command",
+      "question": "On Debian/Ubuntu, identify the installed package owning /usr/bin/strace using dpkg -S.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "dpkg -S /usr/bin/strace"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-166",
+      "kind": "command",
+      "question": "As root on Debian/Ubuntu, install local ./sensor.deb using apt-get install so dependencies can be resolved.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "apt-get install ./sensor.deb"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-167",
+      "kind": "command",
+      "question": "As root on Alpine, update package indexes using apk.",
+      "section": "Package Management & Docker",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "apk update"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-168",
+      "kind": "command",
+      "question": "As root on Alpine, install strace using apk add without extra flags.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "apk add strace"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-169",
+      "kind": "command",
+      "question": "As root on an embedded target using opkg, refresh package indexes.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "opkg update"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-170",
+      "kind": "command",
+      "question": "On an embedded target using opkg, list installed packages.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "opkg list-installed"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-171",
+      "kind": "command",
+      "question": "As root on an embedded target using opkg, install package sensor-utils from configured feeds.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "opkg install sensor-utils"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-172",
+      "kind": "command",
+      "question": "On a BusyBox target, list compiled-in applet names using the BusyBox binary's --list option.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "busybox --list"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-173",
+      "kind": "command",
+      "question": "With access to the Docker daemon, list only running containers using docker ps.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "docker ps",
+        "docker container ls"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-174",
+      "kind": "command",
+      "question": "With access to the Docker daemon, list all containers, including stopped ones, using docker ps -a.",
+      "section": "Package Management & Docker",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "docker ps -a",
+        "docker ps --all",
+        "docker container ls -a"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-175",
+      "kind": "command",
+      "question": "With access to the Docker daemon, build the current directory as image sensor:1.0 using docker build and -t.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker build -t sensor:1.0 .",
+        "docker image build -t sensor:1.0 ."
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-176",
+      "kind": "command",
+      "question": "With access to the Docker daemon, start an ephemeral interactive Alpine 3.21 shell using docker run --rm -it and sh.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker run --rm -it alpine:3.21 sh",
+        "docker run --rm -ti alpine:3.21 sh"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-177",
+      "kind": "command",
+      "question": "With access to the Docker daemon, follow logs of existing container sensor using docker logs -f.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker logs -f sensor",
+        "docker container logs -f sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-178",
+      "kind": "command",
+      "question": "With access to the Docker daemon, inspect existing container sensor using docker inspect or docker container inspect without formatting options. Assume no other Docker object shares that name.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker inspect sensor",
+        "docker container inspect sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-179",
+      "kind": "command",
+      "question": "With Docker Compose v2 installed and daemon access, create and start services from compose.yaml in the current directory in detached mode. Assume no COMPOSE_FILE override and all required images, configuration and resources are available.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker compose up -d",
+        "docker compose up --detach"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-180",
+      "kind": "command",
+      "question": "With Docker Compose v2 installed and daemon access, use the current compose.yaml project to stop and remove its service containers and Compose-managed networks while keeping named volumes. External networks remain. Do not use -v.",
+      "section": "Package Management & Docker",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "docker compose down"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-181",
+      "kind": "command",
+      "question": "As root, display the kernel ring buffer using dmesg without extra options.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "dmesg"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-182",
+      "kind": "command",
+      "question": "On a target where /var/log/messages exists and is readable, show its last 100 lines using tail -n.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "tail -n 100 /var/log/messages"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-183",
+      "kind": "command",
+      "question": "Search /var/log/app.log for the literal case-sensitive string ERROR and show line numbers, using grep -nF.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "grep -nF ERROR /var/log/app.log",
+        "grep -Fn ERROR /var/log/app.log",
+        "grep -n -F ERROR /var/log/app.log"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-184",
+      "kind": "command",
+      "question": "Recursively search /etc/app for the literal string timeout, with line numbers, using GNU grep -rnF.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "grep -rnF timeout /etc/app",
+        "grep -r -n -F timeout /etc/app"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-185",
+      "kind": "command",
+      "question": "Identify the MIME type of ./sensor using file --mime-type. Keep the default filename prefix and omit the encoding field.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "file --mime-type ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-186",
+      "kind": "command",
+      "question": "Display the ELF header of ./sensor using readelf -h; do not execute the file.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "readelf -h ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-187",
+      "kind": "command",
+      "question": "Display the dynamic section of ELF file ./sensor using readelf -d; do not execute the file.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "basic",
+      "grading": "shell_exact",
+      "answers": [
+        "readelf -d ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-188",
+      "kind": "command",
+      "question": "Run the executable ./sensor under strace to trace its system calls, without extra options. Assume strace is installed and tracing is permitted.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "strace ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-189",
+      "kind": "command",
+      "question": "Trace ./sensor and its future children, saving the trace to /tmp/sensor.trace using strace -f -o.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "strace -f -o /tmp/sensor.trace ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-190",
+      "kind": "command",
+      "question": "As root with ptrace permitted, attach strace to PID 1234 using -p.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "strace -p 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-191",
+      "kind": "command",
+      "question": "Run executable ./sensor under strace and trace only file-related system calls using -e trace=file. Assume strace is installed and tracing is permitted.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "strace -e trace=file ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-192",
+      "kind": "command",
+      "question": "Open ./sensor in GDB without running it immediately.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "gdb ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-193",
+      "kind": "command",
+      "question": "At an already-open GDB prompt with the program stopped, print backtraces for every thread with local-variable details using thread apply all bt full. Assume debug information is available; enter the GDB command only.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "thread apply all bt full"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-194",
+      "kind": "command",
+      "question": "As root with perf installed and permitted, collect hardware/software performance counters for ./sensor using perf stat.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "intermediate",
+      "grading": "shell_exact",
+      "answers": [
+        "perf stat ./sensor"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-195",
+      "kind": "command",
+      "question": "Using procps vmstat, produce five reports with a one-second delay between reports. Keep the initial report, whose rate and CPU averages cover time since boot; subsequent reports cover each interval. Supply delay and count explicitly.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "vmstat 1 5"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-196",
+      "kind": "command",
+      "question": "With sysstat installed, use iostat -x to display CPU and extended device statistics with a one-second interval and three reports total. Keep the first report covering time since boot; later reports cover each interval.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "iostat -x 1 3"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-197",
+      "kind": "command",
+      "question": "List open files for PID 1234 using lsof -p; assume sufficient privileges.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "lsof -p 1234"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-198",
+      "kind": "command",
+      "question": "With lsof installed, list unlinked open files using +L1; assume sufficient privileges.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "lsof +L1"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-199",
+      "kind": "command",
+      "question": "Validate ./deploy.sh syntax with Bash without executing its commands.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "bash -n ./deploy.sh"
+      ],
+      "placeholder": "Enter a Linux command…"
+    },
+    {
+      "id": "embedded-linux-cmd-200",
+      "kind": "command",
+      "question": "Verify firmware.bin using sha256sum -c firmware.sha256. Assume the readable manifest contains one SHA-256 entry for firmware.bin, with its path relative to the current directory.",
+      "section": "Troubleshooting & Debugging",
+      "difficulty": "advanced",
+      "grading": "shell_exact",
+      "answers": [
+        "sha256sum -c firmware.sha256"
+      ],
+      "placeholder": "Enter a Linux command…"
+    }
+  ],
+  "grading_note": "Enter one command or one-line shell statement. Answers are compared with the listed reference forms after ignoring whitespace between words; quoting, spacing inside quotes and option order must match an accepted form. Commands are never executed. Assume GNU/Linux tools unless the prompt names BusyBox or another platform. Root privileges are assumed only where stated.",
+  "references": [
+    {
+      "title": "GNU Coreutils manual",
+      "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+    },
+    {
+      "title": "GNU Bash manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "title": "BusyBox applets",
+      "url": "https://www.busybox.net/downloads/BusyBox.html"
+    },
+    {
+      "title": "systemctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+    },
+    {
+      "title": "journalctl",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    },
+    {
+      "title": "Kernel GPIO userspace API",
+      "url": "https://www.kernel.org/doc/html/latest/userspace-api/gpio/chardev.html"
+    },
+    {
+      "title": "libgpiod command-line tools",
+      "url": "https://libgpiod.readthedocs.io/en/stable/gpio_tools.html"
+    },
+    {
+      "title": "iproute2 ip",
+      "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+    },
+    {
+      "title": "Docker CLI",
+      "url": "https://docs.docker.com/reference/cli/docker/"
+    }
+  ]
+}
